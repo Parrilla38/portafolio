@@ -133,6 +133,104 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .e-est{background:var(--n-azul)}.e-test{background:var(--n-verde)}.e-rep{background:var(--n-amarillo)}.e-sim{background:var(--n-rosa)}
 .dias p{font-size:.93rem;color:var(--suave)}
 .calendario__pie{padding:10px 18px;font-size:.82rem;color:var(--suave);background:#f4f5f0;border-top:1.5px solid #e1e3e6}
+/* Escaparate del pack: piezas recreadas con datos reales (LO 3/2007, comprobados en el BOE) */
+.escaparate .cabeza{max-width:700px}
+.escaparate .encima{font-size:1.25rem;color:var(--rojo);transform:rotate(-1.5deg);display:inline-block;margin-bottom:.2rem}
+.claves{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:4px 0 30px}
+.mk{font-weight:700;font-size:.95rem;padding:.2rem .55rem;border-radius:4px;color:#1d1b3a}
+.mk-azul,.k{background:rgba(61,139,255,.42)}.mk-verde,.c{background:rgba(61,190,78,.45)}.mk-rosa,.e{background:rgba(255,90,165,.42)}
+.k,.c,.e{padding:0 3px;border-radius:2px}
+.sello{display:inline-flex;align-items:center;gap:10px;background:#fff3d6;border:2.5px solid #26215c;border-left-width:8px;border-radius:10px;padding:.4rem .9rem .4rem .55rem;color:#26215c;box-shadow:3px 3px 0 #26215c}
+.sello i{flex:none;width:26px;height:26px;border-radius:50%;background:#26215c;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}
+.sello b{font-family:var(--f-t);font-size:.95rem;letter-spacing:.04em}
+.sello small{display:block;font-size:.72rem;font-weight:600;color:#5f5e5a;letter-spacing:0}
+.demos{display:grid;gap:30px}
+@media(min-width:940px){.demos{grid-template-columns:1fr 1fr;align-items:start}}
+.demo{position:relative;background:#fffdf5;border:2.5px solid #26215c;border-radius:18px;padding:20px 22px 22px 34px;box-shadow:8px 8px 0 var(--sombra,#26215c);color:#2c2c2a;overflow:hidden}
+.demo::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:#f09595;opacity:.7}
+.demo__pest{position:absolute;right:0;top:56px;width:30px;height:74px;border-radius:6px 0 0 6px;display:grid;place-items:center;color:#fff;font-family:var(--f-t);font-weight:800;font-size:1.05rem}
+.demo__num{font-family:var(--f-m);font-size:1.05rem;color:var(--rojo);display:block;transform:rotate(-1deg);margin-bottom:.2rem}
+.demo__kicker{display:block;padding-right:34px;font-weight:800;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#534ab7}
+.demo h3{font-size:1.4rem;color:#26215c;margin:.15rem 0 .9rem;padding-right:28px}
+.demo__pie{margin-top:16px;padding-top:12px;border-top:1.5px dashed #d8d4c4;font-size:.9rem;color:var(--suave)}
+.demo__pie b{color:#26215c}
+.art{display:grid;grid-template-columns:52px 1fr;gap:12px;margin-bottom:12px}
+.art>span{font-weight:800;color:#993556;font-size:.9rem;text-align:right;padding-top:2px}
+.art>div{border-left:2px solid #f09595;padding-left:12px;font-size:.98rem;line-height:1.6}
+.cita{border-left:3px solid #afa9ec;padding-left:10px;margin-top:8px;font-style:italic;color:#5f5e5a;font-size:.92rem}
+.ojo{margin:14px 0 4px 64px;background:#fff0a8;padding:12px 14px;font-family:var(--f-m);font-size:1rem;line-height:1.45;transform:rotate(-.8deg);box-shadow:0 8px 14px -10px rgba(0,0,0,.4)}
+.ojo b{font-family:var(--f-x)}
+.demo .sello{margin:2px 0 12px 64px}
+@media(max-width:520px){.ojo,.demo .sello{margin-left:0}.art{grid-template-columns:1fr;gap:4px}.art>span{text-align:left}}
+.preg{font-weight:700;color:#26215c;line-height:1.45;margin-bottom:12px}
+.preg .trampa{display:inline-block;font-size:.72rem;font-weight:800;color:#fff;background:#d4537e;border-radius:6px;padding:.1rem .45rem;margin-left:.3rem;vertical-align:.1em}
+.ops{list-style:none;display:grid;gap:8px}
+.op{width:100%;text-align:left;font:inherit;font-size:.97rem;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#fff;border:2px solid #d8d4c4;border-radius:12px;padding:9px 12px;cursor:pointer;color:#2c2c2a;transition:border-color .15s,transform .15s}
+.op:hover:not(:disabled){border-color:#26215c;transform:translateX(3px)}
+.op b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#efedf9;color:#26215c}
+.op em{grid-column:2;font-style:normal;font-size:.86rem;color:#8a2d4d;display:none}
+.op.ok{border-color:#1d9e75;background:#e3f7ec}.op.ok b{background:#1d9e75;color:#fff}
+.op.mal{border-color:#d4537e;background:#ffe6ef}.op.mal b{background:#d4537e;color:#fff}
+.op.visto em{display:block}
+.op:disabled{cursor:default}
+.solucion{margin-top:14px;background:#fff;border:2px solid #1d9e75;border-radius:12px;padding:12px 14px}
+.solucion summary{font-family:var(--f-t);font-weight:800;color:#1d9e75}
+.solucion summary::after{color:#1d9e75}
+.ref{display:inline-block;font-size:.78rem;font-weight:800;background:#26215c;color:#fff;border-radius:6px;padding:.15rem .5rem;margin:8px 0 6px}
+.solucion p{color:#2c2c2a;font-size:.93rem;margin-top:.35rem}
+.repetir{margin-top:10px;font:inherit;font-weight:800;font-size:.85rem;background:none;border:0;color:#534ab7;cursor:pointer;text-decoration:underline}
+.mapa{display:grid;gap:12px}
+.mapa__raiz{justify-self:center;text-align:center;background:#fff;border:2.5px solid #26215c;border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 #26215c;font-family:var(--f-t);font-weight:800;color:#26215c;line-height:1.25}
+.mapa__raiz small{display:block;font-family:var(--f-m);font-weight:400;color:#993556;margin-top:2px}
+.ramas{display:grid;gap:10px}
+@media(min-width:560px){.ramas{grid-template-columns:1fr 1fr}}
+.rama{background:#fff;border:2px solid var(--r);border-top-width:7px;border-radius:12px;padding:10px 12px}
+.rama b{display:block;color:#26215c;font-family:var(--f-t);font-size:1rem}
+.rama span{font-size:.9rem;color:#44464e}
+.rama i{display:inline-block;font-style:normal;font-size:.74rem;font-weight:800;color:var(--r);border:1.5px solid var(--r);border-radius:6px;padding:0 .4rem;margin-top:6px}
+.tarjeta{display:block;perspective:1200px;cursor:pointer}
+.tarjeta input{position:absolute;opacity:0}
+.tarjeta__in{position:relative;display:grid;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:190px}
+.tarjeta input:checked+.tarjeta__in{transform:rotateY(180deg)}
+.tarjeta input:focus-visible+.tarjeta__in{outline:3px solid var(--azul);outline-offset:4px;border-radius:14px}
+.cara{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2.5px solid #26215c;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.cara--a{background:#fff}
+.cara--b{background:#cdf3dd;transform:rotateY(180deg)}
+.cara small{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#534ab7}
+.cara p{font-family:var(--f-t);font-weight:800;font-size:1.15rem;color:#26215c;line-height:1.3}
+.cara--b p{font-size:2rem}
+.cara span{font-size:.85rem;color:var(--suave)}
+@media(prefers-reduced-motion:reduce){.tarjeta__in{transition:none}}
+.reales{margin-top:34px}
+.reales h3{font-size:1.15rem;margin-bottom:12px}
+.reales ul{list-style:none;display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px}
+.reales li{flex:0 0 200px}
+.reales span{display:block;font-size:.85rem;color:var(--suave);margin-top:8px}
+.recorte{display:block;position:relative;background:#fffdf5;border-radius:10px;overflow:hidden;box-shadow:0 10px 20px -10px rgba(38,33,92,.45);outline:1px solid #e7e3d4;transition:transform .15s}
+.recorte:hover,.recorte:focus-visible{transform:translateY(-3px)}
+.recorte img{width:100%;height:130px;object-fit:cover;object-position:top left}
+.escaparate__aviso{font-size:.85rem;color:var(--suave);margin-top:10px}
+.versus{display:grid;gap:18px;margin-top:46px}
+@media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
+.versus>div{border-radius:16px;padding:22px 22px 24px;border:2.5px solid var(--tinta)}
+.versus h3{font-size:1.25rem;margin-bottom:12px}
+.versus ul{list-style:none;display:grid;gap:10px}
+.versus li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
+.versus__no{background:#f1f0ea;color:var(--suave)}
+.versus__no li::before{content:"✗";color:var(--rojo);font-weight:900}
+.versus__si{background:#fff;box-shadow:8px 8px 0 var(--verde)}
+.versus__si li{font-weight:700}
+.versus__si li::before{content:"✔";color:var(--verde);font-weight:900}
+.aval{display:grid;gap:16px;align-items:center;margin-top:40px;background:var(--n-amarillo);border:2.5px solid var(--tinta);border-radius:16px;padding:22px;transform:rotate(-.6deg)}
+@media(min-width:640px){.aval{grid-template-columns:96px 1fr}}
+.aval img{width:96px;height:96px;object-fit:cover;object-position:center 20%;border-radius:50%;border:3px solid var(--tinta)}
+.aval p{font-family:var(--f-t);font-weight:800;font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.25}
+.aval small{display:block;font-family:var(--f-x);font-weight:400;font-size:.88rem;color:var(--suave);margin-top:.4rem}
+.visor{border:0;padding:0;background:transparent;max-width:min(96vw,1000px);max-height:96vh;margin:auto}
+.visor::backdrop{background:rgba(10,12,16,.85)}
+.visor img{width:100%;height:auto;max-height:84vh;object-fit:contain;background:#fffdf5;border-radius:8px}
+.visor__pie{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:10px 2px 0;font-size:.92rem}
+.visor__pie button{font:inherit;font-weight:800;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;padding:.45rem .9rem;cursor:pointer}
 /* Asistente */
 .ia{background:#1d2a5c;color:#fff;border:3px solid var(--tinta);border-radius:20px;padding:clamp(22px,4vw,38px);box-shadow:8px 8px 0 var(--rosa);position:relative}
 .ia .celo{top:-14px;left:12%}
@@ -250,6 +348,131 @@ details p{color:var(--suave);margin-top:.5rem}
       </div>
     </section>
 
+    <section class="bloque escaparate" id="muestra">
+      <div class="cabeza">
+        <span class="mano encima">no te lo cuento, te lo enseño ↓</span>
+        <h2>Así funciona tu pack por dentro</h2>
+        <p>Estas piezas están hechas igual que en el pack y con datos de verdad de la ley. Cada color y cada marca significan siempre lo mismo, para que lo veas de un vistazo y se te quede.</p>
+      </div>
+      <div class="claves" aria-label="Las marcas del temario">
+        <span class="mk mk-azul">Palabra clave</span>
+        <span class="mk mk-verde">Fecha, plazo o cifra</span>
+        <span class="mk mk-rosa">Excepción</span>
+        <span class="sello"><i>?</i><b>PREGUNTA DE EXAMEN</b></span>
+      </div>
+
+      <div class="demos">
+        <article class="demo" style="--sombra:#378ADD">
+          <span class="demo__pest" style="background:#1D9E75">2</span>
+          <span class="demo__num">01 · el temario</span>
+          <span class="demo__kicker">Tema 2 · Igualdad efectiva de mujeres y hombres</span>
+          <h3>El principio de igualdad y la tutela contra la discriminación</h3>
+          <div class="art"><span>Art. 3</span><div>Supone que no hay <mark class="k">discriminación</mark> por razón de sexo, ni directa ni indirecta. La ley destaca la que viene de tres causas: la <mark class="k">maternidad</mark>, la asunción de <mark class="k">obligaciones familiares</mark> y el <mark class="k">estado civil</mark>.
+            <p class="cita">«supone la ausencia de toda discriminación, directa o indirecta, por razón de sexo, y, especialmente, las derivadas de la maternidad, la asunción de obligaciones familiares y el estado civil»</p></div></div>
+          <span class="sello"><i>?</i><span><b>PREGUNTA DE EXAMEN · año</b><small>ya cayó en un examen oficial: estúdialo primero</small></span></span>
+          <div class="art"><span>Art. 5</span><div>Excepción: no es discriminación en el acceso al empleo una diferencia de trato basada en una característica relacionada con el sexo cuando esa característica sea un <mark class="e">requisito profesional esencial y determinante</mark>, el objetivo sea legítimo y el requisito proporcionado.</div></div>
+          <p class="ojo"><b>¡Ojo!</b> La excepción pide tres cosas a la vez: requisito esencial y determinante, objetivo legítimo y requisito proporcionado. Si falta una, sigue siendo discriminación.</p>
+          <p class="demo__pie"><b>En tu pack:</b> la ley explicada con palabras normales, el artículo al margen, la cita literal y los mismos colores en todos los temas. Lo que ya cayó en un examen oficial lleva el sello con su año.</p>
+        </article>
+
+        <article class="demo" id="demo-test" style="--sombra:#D4537E">
+          <span class="demo__pest" style="background:#D4537E">T</span>
+          <span class="demo__num">02 · el test · pruébalo</span>
+          <span class="demo__kicker">Test · Tema 2 · pregunta 3</span>
+          <p class="preg" style="margin-top:.6rem">¿A partir de cuántos trabajadores están obligadas las empresas, por razón de su tamaño, a elaborar y aplicar un plan de igualdad?<span class="trampa">▲ trampa típica</span></p>
+          <ul class="ops">
+            <li><button type="button" class="op"><b>a</b><span>Más de cien trabajadores</span><em>✗ El artículo no fija cien trabajadores: fija cincuenta o más.</em></button></li>
+            <li><button type="button" class="op" data-ok><b>b</b><span>Cincuenta o más trabajadores</span><em style="color:#13684e">✓ Es la cifra del art. 45.2.</em></button></li>
+            <li><button type="button" class="op"><b>c</b><span>Más de doscientos cincuenta trabajadores</span><em>✗ Doscientos cincuenta no es la cifra del artículo vigente: es cincuenta o más.</em></button></li>
+            <li><button type="button" class="op"><b>d</b><span>Más de quinientos trabajadores</span><em>✗ El artículo no fija quinientos trabajadores: basta con cincuenta o más.</em></button></li>
+          </ul>
+          <details class="solucion">
+            <summary>Ver solución</summary>
+            <p style="margin-top:.4rem"><b>Respuesta correcta: b</b></p>
+            <span class="ref">Art. 45 · BOE-A-2007-6115</span>
+            <p class="cita">«En el caso de las empresas de cincuenta o más trabajadores»</p>
+            <p>Las empresas de <mark class="c">cincuenta o más trabajadores</mark> deben dirigir sus medidas de igualdad a elaborar y aplicar un <mark class="k">plan de igualdad</mark>, que también se negocia en la forma que fije la legislación laboral.</p>
+          </details>
+          <button type="button" class="repetir" hidden>Probar otra vez</button>
+          <p class="demo__pie"><b>En tu pack:</b> cada solución trae la letra buena, el artículo con su BOE, la cita literal y por qué fallan las otras. Las trampas típicas van marcadas.</p>
+        </article>
+
+        <article class="demo" style="--sombra:#1D9E75">
+          <span class="demo__pest" style="background:#1D9E75">2</span>
+          <span class="demo__num">03 · el esquema</span>
+          <span class="demo__kicker">Esquema · Tema 2 · Título I</span>
+          <h3>El tema, de un vistazo</h3>
+          <div class="mapa">
+            <div class="mapa__raiz">Igualdad efectiva de mujeres y hombres<small>LO 3/2007</small></div>
+            <div class="ramas">
+              <div class="rama" style="--r:#7F77DD"><b>Principio de igualdad de trato</b><span>Ninguna discriminación, directa ni indirecta.</span><br><i>arts. 3-5</i></div>
+              <div class="rama" style="--r:#D85A30"><b>Figuras</b><span>Discriminación directa e indirecta, acoso, embarazo y represalias.</span><br><i>arts. 6-9</i></div>
+              <div class="rama" style="--r:#378ADD"><b>Consecuencias</b><span>Nulidad e indemnización; acciones positivas.</span><br><i>arts. 10-11</i></div>
+              <div class="rama" style="--r:#1D9E75"><b>Defensa</b><span>Tutela judicial y reparto de la prueba.</span><br><i>arts. 12-13</i></div>
+            </div>
+          </div>
+          <p class="demo__pie"><b>En tu pack:</b> un mapa por tema y una cara de repaso con lo que más cae, las trampas de test y cómo te lo preguntan.</p>
+        </article>
+
+        <article class="demo" style="--sombra:#7F77DD">
+          <span class="demo__pest" style="background:#7F77DD">?</span>
+          <span class="demo__num">04 · tarjetas de repaso · tócala</span>
+          <span class="demo__kicker">Tarjeta · Tema 2</span>
+          <h3>Pregúntate, gira y comprueba</h3>
+          <label class="tarjeta">
+            <input type="checkbox" aria-label="Girar la tarjeta">
+            <span class="tarjeta__in">
+              <span class="cara cara--a"><small>Anverso</small><p>¿Qué parte mínima de las plazas de los cursos de formación de la Administración General del Estado se reserva a las empleadas públicas para su promoción?</p><span>Piensa la respuesta y toca para girar ↻</span></span>
+              <span class="cara cara--b"><small>Reverso</small><p><mark class="c">Al menos un 40 %</mark></p><span>Art. 60 · LO 3/2007 · BOE-A-2007-6115</span></span>
+            </span>
+          </label>
+          <p class="demo__pie"><b>En tu pack:</b> tarjetas de cada tema para repasar, con el método de cajas para repetir más lo que más te cuesta.</p>
+        </article>
+      </div>
+
+      <div class="reales">
+        <h3>Y así queda en el PDF que recibes</h3>
+        <ul>
+          <li><a class="recorte" href="assets/pack/temario-colores.webp" data-pie="Temario real, tema 2: artículo a artículo, palabras clave en azul y la cita literal."><img src="assets/pack/temario-colores.webp" alt="Página real del temario con palabras clave en azul" width="1200" height="598" loading="lazy"></a><span>Temario</span></li>
+          <li><a class="recorte" href="assets/pack/temario-ojo.webp" data-pie="Temario real, tema 2: la excepción en rosa y la caja «¡Ojo!» con la confusión típica."><img src="assets/pack/temario-ojo.webp" alt="Página real del temario con la excepción en rosa y la caja ¡Ojo!" width="1200" height="425" loading="lazy"></a><span>Caja «¡Ojo!»</span></li>
+          <li><a class="recorte" href="assets/pack/planning.webp" data-pie="Planning real: cada día, tema, tipo de tarea y minutos."><img src="assets/pack/planning.webp" alt="Página real del planning semanal" width="1200" height="964" loading="lazy"></a><span>Planning</span></li>
+        </ul>
+        <p class="escaparate__aviso">Páginas de un pack de ejemplo de Guardia Civil, con un opositor ficticio. Toca para verlas en grande. El tuyo se hace con tu oposición, tus horas y tu fecha.</p>
+      </div>
+
+      <div class="versus">
+        <div class="versus__no">
+          <h3>Con un temario genérico</h3>
+          <ul>
+            <li>Todos los temas parecen igual de importantes</li>
+            <li>Cada día decides tú qué estudiar</li>
+            <li>No sabes si la ley está al día</li>
+            <li>El test solo te dice si aciertas</li>
+            <li>Un plan pensado para cualquiera</li>
+          </ul>
+        </div>
+        <div class="versus__si">
+          <h3>Con tu pack</h3>
+          <ul>
+            <li>Primero lo que más cae en los exámenes oficiales</li>
+            <li>Cada día ya sabes qué tema y cuánto tiempo</li>
+            <li>Cada ley con su versión del BOE y la fecha de consulta</li>
+            <li>Cada respuesta con su artículo y por qué fallan las demás</li>
+            <li>Tus horas, tus días libres y tu fecha de examen</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aval">
+        <img src="assets/yo-pasamontanas.jpg" alt="Parrilla, con pasamontañas negro" width="96" height="96" loading="lazy">
+        <p>Es lo que me sirvió a mí para aprobar mi oposición. Ahora lo hago con la tuya.<small>No te prometo el aprobado, nadie puede. Te doy el método y el material; estudiar lo pones tú.</small></p>
+      </div>
+      <dialog class="visor" id="visor" aria-label="Trozo del pack en grande">
+        <img src="" alt="">
+        <div class="visor__pie"><span></span><button type="button">Cerrar</button></div>
+      </dialog>
+    </section>
+
     <section class="bloque ia" id="asistente" aria-labelledby="ia-titulo">
       <span class="celo" aria-hidden="true"></span>
       <div class="ia__cab">
@@ -354,6 +577,17 @@ details p{color:var(--suave);margin-top:.5rem}
 // Origen de la visita (ref=tt|ig|web, contrato entre webs). Sin cookies ni almacenamiento.
 (function(){var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
 document.querySelectorAll('a[data-ref]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',r);a.href=u.href;});})();
+// Visor de páginas del pack. Sin JS o sin <dialog>, el enlace abre la imagen tal cual.
+// Test de muestra: al elegir, marca la buena en verde, la elegida en rosa si falla y enseña la solución.
+(function(){var d=document.getElementById('demo-test');if(!d)return;var ops=d.querySelectorAll('.op'),sol=d.querySelector('.solucion'),rep=d.querySelector('.repetir');
+ops.forEach(function(b){b.addEventListener('click',function(){ops.forEach(function(o){o.disabled=true;if(o.hasAttribute('data-ok'))o.classList.add('ok','visto');});if(!b.hasAttribute('data-ok'))b.classList.add('mal','visto');ops.forEach(function(o){o.classList.add('visto');});sol.open=true;rep.hidden=false;});});
+rep.addEventListener('click',function(){ops.forEach(function(o){o.disabled=false;o.classList.remove('ok','mal','visto');});sol.open=false;rep.hidden=true;});})();
+// En móvil se abre la imagen sola: así se puede ampliar con los dedos.
+(function(){var v=document.getElementById('visor');if(!v||!v.showModal||!matchMedia('(min-width:700px)').matches)return;
+var img=v.querySelector('img'),pie=v.querySelector('span');
+document.querySelectorAll('.recorte').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();img.src=a.getAttribute('href');img.alt=a.querySelector('img').alt;pie.textContent=a.dataset.pie||'';v.showModal();});});
+v.querySelector('button').addEventListener('click',function(){v.close();});
+v.addEventListener('click',function(e){if(e.target===v)v.close();});})();
 </script>
 </body>
 </html>
