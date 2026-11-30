@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parrilla · Te preparo tu oposición de 0 a 100</title>
-<meta name="description" content="Pack personalizado para tu oposición: planning hasta el examen, temas que más caen, exámenes de otros años, ficha de tu convocatoria, temario, esquemas, test y 3 meses de Coposita Intensivo.">
+<meta name="description" content="Pack personalizado para tu oposición: planning hasta el examen, temas que más caen, exámenes de otros años, ficha de tu convocatoria, temario, esquemas, test y 3 meses de Coposita Pro Intensivo.">
 <link rel="canonical" href="https://www.parrillaopos.es/">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Parrilla">
 <meta property="og:title" content="Parrilla · Te preparo tu oposición de 0 a 100">
-<meta property="og:description" content="Pack personalizado para cualquier oposición: planning hasta el examen, temas que más caen, temario, esquemas, test y 3 meses de Coposita Intensivo.">
+<meta property="og:description" content="Pack personalizado para cualquier oposición: planning hasta el examen, temas que más caen, temario, esquemas, test y 3 meses de Coposita Pro Intensivo.">
 <meta property="og:url" content="https://www.parrillaopos.es/">
 <meta property="og:image" content="https://www.parrillaopos.es/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Parrilla · Te preparo tu oposición de 0 a 100">
-<meta name="twitter:description" content="Pack personalizado para cualquier oposición: planning hasta el examen, temas que más caen, temario, esquemas, test y 3 meses de Coposita Intensivo.">
+<meta name="twitter:description" content="Pack personalizado para cualquier oposición: planning hasta el examen, temas que más caen, temario, esquemas, test y 3 meses de Coposita Pro Intensivo.">
 <meta name="twitter:image" content="https://www.parrillaopos.es/og.png">
 <link rel="preload" href="assets/fuentes/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fuentes/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -118,6 +118,16 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .ficha .boton{width:100%;justify-content:center}
 
 .subraya{background:linear-gradient(transparent 62%,var(--n-rosa) 62%);padding:0 .1em}
+/* Tramos de precio */
+.tramos{display:grid;gap:26px;margin-top:8px}
+@media(min-width:880px){.tramos{grid-template-columns:repeat(3,1fr)}}
+.tramo .temas{font-weight:800;font-size:1.05rem;margin-top:.2rem}
+.tramo--b{box-shadow:8px 8px 0 var(--verde)}
+.tramo--c{box-shadow:8px 8px 0 var(--amarillo)}
+.tramo .cifra{font-size:2.5rem;white-space:nowrap}
+.tramo .hueco{font-size:.74rem}
+.tramo .ej{color:var(--suave);font-size:.93rem}
+.tramos__nota{margin-top:22px;color:var(--suave);font-size:.95rem;max-width:62ch}
 /* Método */
 .metodo{display:grid;gap:28px;align-items:start}
 @media(min-width:880px){.metodo{grid-template-columns:.95fr 1.05fr}}
@@ -341,7 +351,7 @@ details p{color:var(--suave);margin-top:.5rem}
       <div class="notas">
         <article class="nota n3"><span class="num">07</span><h3>Ficha de tu convocatoria</h3><p>Requisitos, plazos, tasas, documentos, pruebas, cómo puntúa, si resta el error y notas de corte de otros años si son públicas.</p></article>
         <article class="nota n1"><span class="num">08</span><h3>Cómo hacer los test</h3><p>Cuándo dejar en blanco, cómo repasar los fallos y cómo no perder tiempo.</p></article>
-        <article class="nota n4"><span class="num">09</span><h3>3 meses de Coposita Intensivo</h3><p>Tu IA para opositar, en su plan más completo (valor 60 €). <a href="#asistente">Qué hace ↓</a></p></article>
+        <article class="nota n4"><span class="num">09</span><h3>3 meses de Coposita Pro Intensivo</h3><p>Tu IA para opositar, plan Pro Intensivo (valor 60 €). <a href="#asistente">Qué hace ↓</a></p></article>
         <article class="nota n2"><span class="num">10</span><h3>Prompts de tu oposición</h3><p>Con tus temas y tu temario ya puestos: copias, pegas y la IA te pregunta, te explica o te hace tarjetas.</p></article>
         <article class="nota n6"><span class="num">11</span><h3>Técnicas para memorizar</h3><p>Repaso espaciado y reglas para recordar lo difícil.</p></article>
         <article class="nota n5"><span class="num">12</span><h3>Último mes y día D</h3><p>Repaso final y qué hacer la víspera y el día del examen.</p></article>
@@ -477,9 +487,9 @@ details p{color:var(--suave);margin-top:.5rem}
       <span class="celo" aria-hidden="true"></span>
       <div class="ia__cab">
         <h2 id="ia-titulo">Y 3 meses de tu IA para opositar</h2>
-        <span class="ia__valor">Coposita Intensivo · valor 60 €</span>
+        <span class="ia__valor">Coposita Pro Intensivo · valor 60 €</span>
       </div>
-      <p class="ia__intro">El asistente de Coposita en su plan más completo. Subes tu temario en PDF y estudia contigo con él, no con lo que se inventa.</p>
+      <p class="ia__intro">El asistente de Coposita, plan Pro Intensivo. Subes tu temario en PDF y estudia contigo con él, no con lo que se inventa.</p>
       <ul class="ia__lista">
         <li><span class="ia__n" style="background:var(--n-amarillo)">1</span><div><b>Te responde con tu temario</b><span>Le preguntas una duda y te dice de qué tema y apartado sale cada dato.</span></div></li>
         <li><span class="ia__n" style="background:var(--n-verde)">2</span><div><b>Te pone test y te corrige</b><span>Test de tus PDF, con la respuesta buena y el porqué de cada una.</span></div></li>
@@ -488,13 +498,46 @@ details p{color:var(--suave);margin-top:.5rem}
         <li><span class="ia__n" style="background:var(--n-naranja)">5</span><div><b>Supuestos prácticos con corrección</b><span>Casos sacados de tu temario para practicar como en el examen.</span></div></li>
         <li><span class="ia__n" style="background:var(--n-lila)">6</span><div><b>«Hoy te toca» cada día</b><span>Tu plan hasta el examen y tu progreso, siempre a mano.</span></div></li>
       </ul>
+      <!-- BORRADOR 2026-11-30: cifras de Intensivo (27-11) quitadas hasta confirmar que valen para Pro Intensivo.
       <div class="ia__cifras">
         <span><b>Unas 3.500</b> preguntas al mes</span>
         <span><b>6.000</b> páginas de temario</span>
         <span><b>2.000</b> cosas guardadas</span>
         <span>Recuerda <b>50</b> cosas de ti</span>
       </div>
+      -->
       <p class="ia__nota">Funciona en el móvil y en el ordenador. Más en <a data-ref href="https://coposita.es/asistente">coposita.es/asistente</a>.</p>
+    </section>
+
+    <section class="bloque" id="precio" aria-labelledby="precio-titulo">
+      <div class="cabeza">
+        <h2 id="precio-titulo">Elige tu tramo</h2>
+        <p>El precio depende de cuántos temas tiene el programa oficial de tu convocatoria. Cada tema lleva su temario y su test hechos para ti, así que más temas es más trabajo. Todo lo demás es igual en los tres.</p>
+      </div>
+      <div class="tramos">
+        <article class="ficha tramo">
+          <span class="etiqueta">pequeño</span>
+          <p class="temas">Hasta 25 temas</p>
+          <p class="cifra">165 € <small>+ IVA</small></p>
+          <span class="hueco">199,65 € con IVA · 1 pago o 3 pagos</span>
+          <p class="ej">Por ejemplo: Correos, Guardia Civil, Maestros de Primaria en Madrid.</p>
+        </article>
+        <article class="ficha tramo tramo--b">
+          <span class="etiqueta">mediano</span>
+          <p class="temas">De 26 a 40 temas</p>
+          <p class="cifra">179 € <small>+ IVA</small></p>
+          <span class="hueco">216,59 € con IVA · 1 pago o 3 pagos</span>
+          <p class="ej">Por ejemplo: Auxilio Judicial, Auxiliar del Estado, Tramitación Procesal, Policía Municipal de Madrid.</p>
+        </article>
+        <article class="ficha tramo tramo--c">
+          <span class="etiqueta">grande</span>
+          <p class="temas">41 temas o más</p>
+          <p class="cifra">189 € <small>+ IVA</small></p>
+          <span class="hueco">228,69 € con IVA · 1 pago o 3 pagos</span>
+          <p class="ej">Por ejemplo: Policía Nacional Escala Básica, Administrativo del Estado, Gestión del Estado, Gestión Procesal.</p>
+        </article>
+      </div>
+      <p class="tramos__nota">Cuento los temas del programa oficial de tu convocatoria, no los de una editorial. Antes de pagar te digo qué tramo te toca. Puedes pagarlo de una vez o dividirlo en 3 pagos, con tarjeta (Stripe) o por transferencia. En esta web no se paga nada.</p>
     </section>
 
     <section class="bloque dos-columnas">
@@ -509,15 +552,14 @@ details p{color:var(--suave);margin-top:.5rem}
       </div>
       <aside class="ficha">
         <span class="celo" aria-hidden="true"></span>
-        <span class="etiqueta">el precio</span>
-        <p class="cifra">149 € <small>+ IVA</small></p>
-        <span class="hueco">un solo pago · 180,29 € con IVA</span>
+        <span class="etiqueta">lo que entra en los tres</span>
         <ul>
-          <li>Planning hasta el examen</li>
-          <li>Exámenes de otros años y ficha de tu convocatoria</li>
-          <li>Temario, esquemas y test</li>
-          <li>Prompts para estudiar con IA</li>
-          <li>3 meses de Coposita Intensivo (valor 60 €)</li>
+          <li>Temario hecho para ti, según tu oposición, tu nivel y tu fecha de examen. No un libro genérico</li>
+          <li>Tests de cada tema</li>
+          <li>Asistente 24/7 hasta tu examen, que te resuelve dudas de tu propio temario</li>
+          <li>3 meses de Coposita Pro Intensivo incluidos (valor 60 €)</li>
+          <li>Un temario que se va mejorando con lo que pides</li>
+          <li>Planning hasta el examen, exámenes de otros años y ficha de tu convocatoria</li>
           <li>Arranque en 72 h, el resto en 5 días laborables</li>
         </ul>
         <a class="boton boton--rojo" href="https://ig.me/m/parrilla_opos">Háblame y vemos si encaja</a>
@@ -529,13 +571,13 @@ details p{color:var(--suave);margin-top:.5rem}
       <div class="preguntas">
         <details><summary>¿Vale para cualquier oposición?</summary><p>Para casi todas. Necesito su programa oficial y su convocatoria o sus bases. Si a la tuya le falta algo, te lo digo antes de que pagues nada.</p></details>
         <details><summary>¿Cuándo lo tengo y cómo me llega?</summary><p>En 72 horas tienes la ficha de tu convocatoria y tus 2 primeras semanas. El resto, en 5 días laborables. Te lo mando todo para descargar, por fases.</p></details>
-        <details><summary>¿Cómo se paga?</summary><p>Cuando vemos que encaja, te paso un enlace de pago y la factura. 149 € + IVA (180,29 €), en un solo pago. En esta web no se paga nada.</p></details>
+        <details><summary>¿Cómo se paga?</summary><p>Cuando vemos que encaja, te paso un enlace de pago y la factura. Según los temas de tu programa oficial: 165 € + IVA (199,65 €) hasta 25 temas, 179 € + IVA (216,59 €) de 26 a 40 y 189 € + IVA (228,69 €) con 41 o más. Puedes pagarlo de una vez o dividirlo en 3 pagos, con tarjeta (Stripe) o por transferencia. En esta web no se paga nada.</p></details>
         <details><summary>¿Y si no me sirve?</summary><p>Recibes primero la ficha de tu convocatoria y tus 2 primeras semanas. Si al verlas no te sirve, me lo dices por escrito antes de que te envíe el resto y te devuelvo todo el dinero. Esto es además de tus derechos legales.</p></details>
         <details><summary>No sé usar la IA. ¿Me sirve?</summary><p>Sí. Los prompts y el asistente vienen con instrucciones paso a paso. No hace falta saber nada.</p></details>
         <details><summary>¿Y si no hay exámenes de otros años?</summary><p>Busco en el BOE, en el boletín de tu comunidad y en la web del organismo que convoca. Si no hay exámenes publicados, te lo digo y ordeno los temas por otra vía, sin inventar.</p></details>
         <details><summary>¿Tengo que pagar antes de hablar?</summary><p>No. Primero me hablas por Instagram y vemos si encaja contigo. Sin compromiso.</p></details>
         <details><summary>¿Me aseguras que apruebo?</summary><p>No, y nadie puede. Yo te doy el método y todo el material. Estudiar lo pones tú.</p></details>
-        <details><summary>¿En qué se diferencia de Coposita?</summary><p>Con Coposita estudias tú por tu cuenta. El pack es solo para ti: tu planning, tu orden de temas y tu material, hechos por mí con mi método. Y trae 3 meses de Coposita Intensivo.</p></details>
+        <details><summary>¿En qué se diferencia de Coposita?</summary><p>Con Coposita estudias tú por tu cuenta. El pack es solo para ti: tu planning, tu orden de temas y tu material, hechos por mí con mi método. Y trae 3 meses de Coposita Pro Intensivo.</p></details>
       </div>
     </section>
 
