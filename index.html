@@ -63,18 +63,23 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 /* Cabecera */
 .cabecera{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
 .marca{font-family:var(--f-t);font-weight:800;font-size:1.35rem;text-decoration:none}
-.fecha{font-size:1rem;color:var(--suave)}
+.boton--mini{padding:.5rem .8rem;font-size:.85rem;border-radius:10px;box-shadow:3px 3px 0 var(--tinta);text-align:center;line-height:1.2}
 
 /* Portada */
 .portada{display:grid;gap:36px;align-items:center;margin-bottom:70px}
 @media(min-width:860px){.portada{grid-template-columns:1.2fr .8fr}}
 .portada .mano.encima{font-size:1.3rem;color:var(--azul);transform:rotate(-2deg);display:inline-block;margin-bottom:.3rem}
-.portada h1{font-size:clamp(2.4rem,7.5vw,4.2rem);margin-bottom:1rem}
+.portada h1{font-size:clamp(2.4rem,6vw,3.4rem);margin-bottom:.8rem}
+@media(min-width:760px){.dentro .cabecera{margin-bottom:14px}.portada .entrada{max-width:44ch;margin-bottom:1rem}.portada .precio-hero{margin-bottom:1rem}}
 .marcador{background:linear-gradient(100deg,transparent 2%,var(--n-amarillo) 4% 96%,transparent 98%);padding:0 .15em}
+.portada h1 .marcador,.portada h1 .subraya{padding:0 .03em}
 .tachado{position:relative;white-space:nowrap;color:var(--suave)}
 .tachado::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:4px;background:var(--rojo);border-radius:4px;transform:rotate(-3deg)}
 .portada .entrada{font-size:1.18rem;color:var(--suave);max-width:36ch;margin-bottom:1.5rem}
 .acciones{display:flex;flex-wrap:wrap;gap:14px}
+.precio-hero{display:inline-block;background:#fff;border:2.5px solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--azul);padding:.65rem .9rem;margin-bottom:1.2rem;max-width:44ch;font-size:.98rem}
+.precio-hero b{font-family:var(--f-t);font-size:1.15rem}
+.micro{font-size:.9rem;color:var(--suave);margin-top:14px}
 .polaroid{background:#fff;padding:12px 12px 48px;box-shadow:0 14px 30px -10px rgba(0,0,0,.35);transform:rotate(3deg);max-width:300px;margin:0 auto;position:relative}
 .polaroid img{aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 20%;width:100%}
 .polaroid figcaption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--f-m);font-size:1.1rem}
@@ -93,13 +98,9 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .nota:nth-child(3n){transform:rotate(-.4deg)}
 .nota h3{font-size:1.15rem;margin-bottom:.3rem}
 .nota p{font-size:.96rem;color:#2c2d33}
-.nota .num{font-family:var(--f-m);font-size:1.5rem;line-height:1;display:block;margin-bottom:.4rem}
 .n1{background:var(--n-amarillo)}.n2{background:var(--n-rosa)}.n3{background:var(--n-verde)}.n4{background:var(--n-azul)}.n5{background:var(--n-naranja)}.n6{background:var(--n-lila)}
-.flecha{font-family:var(--f-m);font-size:1.2rem;color:var(--rojo);margin:34px 0 18px;display:block;transform:rotate(-1deg)}
 
 /* Pasos como checklist */
-.dos-columnas{display:grid;gap:34px;align-items:start}
-@media(min-width:880px){.dos-columnas{grid-template-columns:1.1fr .9fr}}
 .checklist{list-style:none;display:grid;gap:16px}
 .checklist li{display:flex;gap:14px;align-items:flex-start}
 .caja{flex:none;width:30px;height:30px;border:2.5px solid var(--tinta);border-radius:6px;display:grid;place-items:center;background:#fff;font-weight:900;color:var(--verde);font-size:1.2rem}
@@ -128,32 +129,12 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .tramo .hueco{font-size:.74rem}
 .tramo .ej{color:var(--suave);font-size:.93rem}
 .tramos__nota{margin-top:22px;color:var(--suave);font-size:.95rem;max-width:62ch}
-.temario-producto{max-width:680px}
-.temario-producto h3{font-size:1.45rem;margin:.25rem 0 .55rem}
-.temario-producto > p{color:#2c2d33}
 .muestra-pack{margin-top:1.15rem}
 .muestra-pack[data-muestra="off"]{display:none}
-.ficha .grupo{display:block;margin:-.55rem 0 .2rem}
-.ficha .plazo{color:var(--suave);font-size:.93rem;margin:0 0 1.1rem}
-/* Método */
-.metodo{display:grid;gap:28px;align-items:start}
-@media(min-width:880px){.metodo{grid-template-columns:.95fr 1.05fr}}
-.metodo .frase{font-family:var(--f-m);font-size:1.35rem;color:var(--azul);transform:rotate(-1.5deg);display:block;margin-top:1rem;line-height:1.4}
-.calendario{background:#fff;border:2.5px solid var(--tinta);border-radius:16px;box-shadow:8px 8px 0 var(--verde);overflow:hidden}
-.calendario__cab{background:var(--tinta);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;font-weight:800;font-size:.95rem}
-.calendario__cab span:last-child{color:var(--amarillo)}
-.dias{list-style:none}
-.dias li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:12px 18px;border-top:1.5px dashed #d3d6dc;align-items:center}
-.dias li:first-child{border-top:0}
-.dias b{font-family:var(--f-t);font-size:.95rem}
-.etq{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:.15rem .5rem;border-radius:6px;margin-right:.35rem;color:var(--tinta)}
-.e-est{background:var(--n-azul)}.e-test{background:var(--n-verde)}.e-rep{background:var(--n-amarillo)}.e-sim{background:var(--n-rosa)}
-.dias p{font-size:.93rem;color:var(--suave)}
-.calendario__pie{padding:10px 18px;font-size:.82rem;color:var(--suave);background:#f4f5f0;border-top:1.5px solid #e1e3e6}
 /* Escaparate del pack: piezas recreadas con datos reales (LO 3/2007, comprobados en el BOE) */
 .escaparate .cabeza{max-width:700px}
 .escaparate .encima{font-size:1.25rem;color:var(--rojo);transform:rotate(-1.5deg);display:inline-block;margin-bottom:.2rem}
-.claves{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:4px 0 30px}
+.claves{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:16px 0 0}
 .mk{font-weight:700;font-size:.95rem;padding:.2rem .55rem;border-radius:4px;color:#1d1b3a}
 .mk-azul,.k{background:rgba(61,139,255,.42)}.mk-verde,.c{background:rgba(61,190,78,.45)}.mk-rosa,.e{background:rgba(255,90,165,.42)}
 .k,.c,.e{padding:0 3px;border-radius:2px}
@@ -227,17 +208,6 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .recorte:hover,.recorte:focus-visible{transform:translateY(-3px)}
 .recorte img{width:100%;height:130px;object-fit:cover;object-position:top left}
 .escaparate__aviso{font-size:.85rem;color:var(--suave);margin-top:10px}
-.versus{display:grid;gap:18px;margin-top:46px}
-@media(min-width:820px){.versus{grid-template-columns:1fr 1fr}}
-.versus>div{border-radius:16px;padding:22px 22px 24px;border:2.5px solid var(--tinta)}
-.versus h3{font-size:1.25rem;margin-bottom:12px}
-.versus ul{list-style:none;display:grid;gap:10px}
-.versus li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
-.versus__no{background:#f1f0ea;color:var(--suave)}
-.versus__no li::before{content:"✗";color:var(--rojo);font-weight:900}
-.versus__si{background:#fff;box-shadow:8px 8px 0 var(--verde)}
-.versus__si li{font-weight:700}
-.versus__si li::before{content:"✔";color:var(--verde);font-weight:900}
 .aval{display:grid;gap:16px;align-items:center;margin-top:40px;background:var(--n-amarillo);border:2.5px solid var(--tinta);border-radius:16px;padding:22px;transform:rotate(-.6deg)}
 @media(min-width:640px){.aval{grid-template-columns:96px 1fr}}
 .aval img{width:96px;height:96px;object-fit:cover;object-position:center 20%;border-radius:50%;border:3px solid var(--tinta)}
@@ -264,6 +234,7 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .ia__cifras{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .ia__cifras span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:.5rem .8rem;font-size:.92rem}
 .ia__cifras b{color:var(--amarillo)}
+.ia__lista .ia__n{color:var(--tinta);font-size:1rem}
 .ia__nota{margin-top:16px;font-size:.85rem;color:#aab4dc}
 .ia__nota a{color:#fff}
 /* Preguntas */
@@ -281,6 +252,65 @@ details p{color:var(--suave);margin-top:.5rem}
 .cierre .acciones{justify-content:center}
 .pie{max-width:1100px;margin:18px auto 0;color:#e2efe7;font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .pie a{color:#fff}
+.sigue{margin-top:24px}
+/* Lo que recibes */
+.miedos+.sigue{margin-top:22px}
+.piezas{list-style:none;display:grid;gap:14px;counter-reset:pieza}
+@media(min-width:760px){.piezas{grid-template-columns:1fr 1fr}.pieza--compra{grid-column:1/-1}}
+.pieza{background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:16px 18px;counter-increment:pieza}
+.pieza--compra{border-width:2.5px;box-shadow:6px 6px 0 var(--azul)}
+.pieza h3{font-size:1.15rem;margin:.1rem 0 .2rem}
+.pieza h3::before{content:counter(pieza) ". "}
+.pieza p{color:#2c2d33;font-size:.96rem}
+.pieza__tag{font-family:var(--f-m);color:var(--azul);font-size:.95rem;display:block;line-height:1.2}
+.tambien{margin-top:16px}
+.tambien ul{list-style:none;display:grid;gap:8px;margin-top:10px;font-size:.93rem}
+/* Pestañas del ejemplo */
+.pestanas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:720px;margin-bottom:18px}
+.pestanas[hidden]{display:none}
+.pestanas button{font:inherit;font-weight:800;font-size:.86rem;padding:.6rem .2rem;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;cursor:pointer}
+.pestanas button[aria-selected=true]{background:var(--tinta);color:#fff}
+.demos.demos--tabs{grid-template-columns:minmax(0,720px)}
+.demo[hidden]{display:none}
+.demo.recogida{max-height:480px}
+.demo.recogida::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(transparent,#fffdf5 65%)}
+.abrir{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font:inherit;font-weight:800;font-size:.9rem;background:#fff;color:#26215c;border:2px solid #26215c;border-radius:10px;padding:.5rem .9rem;cursor:pointer}
+.ia__mas{margin-top:14px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.ia__mas ul{margin-top:12px}
+.como{max-width:680px}
+/* Barra fija del móvil */
+.barra{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--papel);border-top:2.5px solid var(--tinta);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.barra .boton{width:100%;justify-content:center;padding:.7rem 1rem}
+.barra--on{transform:none;visibility:visible}
+@media(min-width:760px){.barra{display:none}}
+@media(max-width:600px){
+  .cabecera{margin-bottom:18px;gap:8px}.marca{font-size:1.1rem}
+  .boton--mini{font-size:.78rem;padding:.45rem .6rem}
+  .portada{gap:30px;margin-bottom:40px}
+  .portada .mano.encima{font-size:1.05rem}
+  .portada h1{font-size:clamp(1.9rem,8.4vw,2.4rem);margin-bottom:.7rem}
+  .portada .entrada{font-size:1rem;margin-bottom:.9rem}
+  .precio-hero{font-size:.92rem;margin-bottom:.9rem}
+  .portada .acciones{gap:12px}.portada .acciones .boton{width:100%;justify-content:center;padding:.75rem 1rem}
+  .polaroid{max-width:158px;padding:8px 8px 38px}.polaroid figcaption{bottom:9px;font-size:.95rem}.polaroid .celo{width:80px}
+  body{padding:10px}.dentro{padding:14px 14px 32px 32px}.hoja::before{left:20px}
+  h2{font-size:1.5rem}
+  .bloque{margin-bottom:30px}.bloque .cabeza{margin-bottom:14px}
+  
+  .sigue .boton{width:100%;justify-content:center}
+  .miedos{gap:10px}.nota{padding:11px 13px}.nota h3{font-size:1rem;margin-bottom:.15rem}.nota p{font-size:.88rem;line-height:1.45}.miedos+.sigue{margin-top:16px}
+  .sigue{margin-top:14px}.sigue .boton{padding:.7rem 1rem}
+  .piezas{gap:7px}.pieza{padding:8px 12px 9px}.pieza h3{font-size:1rem;margin-bottom:.1rem}.pieza p{font-size:.87rem;line-height:1.4}.pieza__tag{font-size:.86rem}
+  .tambien{margin-top:10px;padding:10px 14px}
+  .escaparate .cabeza p{font-size:.87rem;line-height:1.45}.escaparate .encima{font-size:1rem}
+  .pestanas{margin-bottom:12px}.demo.recogida{max-height:430px}
+  .demo{padding:16px 14px 18px 28px}.demo::before{left:13px}.demo__pest{display:none}.demo h3,.demo__kicker{padding-right:0}
+  .reales{margin-top:14px}.reales h3{font-size:.98rem;margin-bottom:6px}.reales ul{gap:8px;padding:4px 2px 8px}.reales li{flex:1 0 88px}.recorte img{height:58px}.reales span{font-size:.76rem;margin-top:4px}.escaparate__aviso{font-size:.76rem;margin-top:2px;line-height:1.4}
+  .claves{gap:6px;margin:12px 0 0}.claves .mk{font-size:.8rem}.claves .sello{padding:.2rem .6rem .2rem .4rem}
+  .ia.bloque{padding:18px 14px}.ia h2{font-size:1.35rem}.ia__valor{font-size:.76rem}.ia__intro{margin-bottom:10px;font-size:.88rem;line-height:1.45}.ia__lista{gap:8px}.ia__lista li{gap:9px;line-height:1.4}.ia__lista b{font-size:.94rem}.ia__lista span{font-size:.86rem}.ia__n{width:25px;height:25px;font-size:.85rem}.ia__mas{margin-top:10px;padding:9px 12px}.ia__nota{margin-top:9px;font-size:.78rem}
+  .tramos{gap:18px}.tramo.ficha{padding:14px 18px}.tramo .cifra{font-size:2.1rem;margin:.1rem 0}.tramo .hueco{margin-bottom:.4rem}.tramo .ej{font-size:.86rem;line-height:1.45}
+  .tramos__nota{margin-top:16px;font-size:.88rem}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -292,64 +322,52 @@ details p{color:var(--suave);margin-top:.5rem}
   <div class="dentro">
 
     <header class="cabecera">
-      <a class="marca" href="#">Parrilla</a>
-      <span class="fecha mano">mi cuaderno de opositor</span>
+      <a class="marca" href="#">Parrilla_Opos</a>
+      <a class="boton boton--rojo boton--mini" href="#cuentame" data-evento="cta_hero">Cuéntame tu oposición</a>
     </header>
 
     <main>
     <section class="portada">
       <div>
-        <span class="mano encima">temario personalizado · cualquier oposición ↓</span>
-        <h1>Te preparo <span class="marcador">tu oposición</span> de 0 a 100. Tú pones <span class="subraya">las ganas</span>.</h1>
-        <p class="entrada">Lo que compras es el temario de tu oposición, adaptado a ti, con el método que me ha servido a mí. De regalo van el planning hasta el examen, los temas que más caen y el resto del material, listo para descargar.</p>
+        <span class="mano encima">temario a medida · cualquier oposición</span>
+        <h1>El temario de <span class="marcador">tu oposición</span>, hecho para ti y <span class="subraya">siempre al día</span>.</h1>
+        <p class="entrada">Lo preparo yo, tema a tema, desde las bases oficiales, con tus horas y tu fecha de examen. De regalo van el test de cada tema y 3 meses de Coposita con Copo, tu tutor 24/7.</p>
+        <p class="precio-hero"><b>Desde 199,65 € con IVA</b> · un pago o 3 pagos con Klarna · tus 2 primeras semanas en 72 horas</p>
         <div class="acciones">
-          <a class="boton boton--rojo" href="https://ig.me/m/parrilla_opos">Háblame por Instagram</a>
-          <a class="boton boton--papel" href="#metodo">Cómo lo hago</a>
+          <a class="boton boton--rojo" href="#cuentame" data-evento="cta_hero">Cuéntame tu oposición</a>
+          <a class="boton boton--papel" href="#muestra" data-evento="ver_por_dentro">Ver cómo es por dentro</a>
         </div>
+        <p class="micro">Te respondo yo. No pagas nada hasta que veamos que encaja.</p>
+        <!-- TODO-JESUS D1: línea de prueba. Con dato: «[OPOSICIÓN] aprobada en [AÑO]. Ahora preparo la tuya.»
+             Alternativa solo con la cifra verificada el día de publicar: «Me siguen más de 7.000 opositores en @parrilla_opos (TikTok e Instagram, dic 2026).» -->
       </div>
       <figure class="polaroid">
         <span class="celo" aria-hidden="true"></span>
-        <img src="assets/yo-pasamontanas.jpg" alt="Parrilla, con pasamontañas negro" width="464" height="832">
+        <img src="assets/yo-pasamontanas.jpg" alt="Parrilla_Opos, con pasamontañas negro" width="464" height="832">
         <figcaption>yo te lo preparo</figcaption>
       </figure>
     </section>
 
-    <section class="bloque metodo" id="metodo">
-      <div>
-        <h2>Mi método, hecho para ti</h2>
-        <p style="color:var(--suave)">Con Coposita estudias por tu cuenta. Esto es otra cosa: tu temario, hecho a mano por mí con la técnica que a mí me ha valido para opositar. El planning va de regalo.</p>
-        <ul class="checklist" style="margin-top:22px">
-          <li><span class="caja">✓</span><div><h3>Qué estudiar cada día</h3><p>Desde hoy hasta el examen, sin pensar qué toca.</p></div></li>
-          <li><span class="caja">✓</span><div><h3>Los temas que más caen, primero</h3><p>Ordenados según los exámenes de otros años.</p></div></li>
-          <li><span class="caja">✓</span><div><h3>Cuándo y cómo hacer test</h3><p>Qué días, cuántas preguntas y cómo repasar los fallos.</p></div></li>
-          <li><span class="caja">✓</span><div><h3>Todo listo para descargar</h3><p>Lo descargas y lo sigues. Nada que buscar.</p></div></li>
-        </ul>
-        <span class="frase">tú solo pones las ganas de estudiar, el resto te lo doy yo</span>
+    <section class="bloque" aria-labelledby="miedos-titulo">
+      <h2 id="miedos-titulo">Si te suena alguno de estos tres</h2>
+      <div class="notas miedos">
+        <article class="nota n1"><h3>«No me da tiempo.»</h3><p>Tu plan parte de tus horas reales y de tu fecha de examen. Cada día sabes qué te toca.</p></article>
+        <article class="nota n4"><h3>«¿Y si el temario está viejo?»</h3><p>Cada tema sale de la ley vigente, con su versión del BOE y la fecha en que la consulté.</p></article>
+        <article class="nota n3"><h3>«¿Y si tiro el dinero?»</h3><p>Recibes primero la ficha de tu convocatoria y tus 2 primeras semanas. Si al verlas no te sirve, me lo dices por escrito antes de que te envíe el resto y te devuelvo todo el dinero. Esto es además de tus derechos legales.</p></article>
       </div>
-      <div class="calendario" aria-label="Ejemplo de una semana del planning">
-        <div class="calendario__cab"><span>Tu planning · semana 3</span><span>ejemplo</span></div>
-        <ul class="dias">
-          <li><b>Lunes</b><p><span class="etq e-est">Estudio</span>Tema 4 (cae mucho) · esquema y resumen</p></li>
-          <li><b>Martes</b><p><span class="etq e-est">Estudio</span>Tema 4 · segunda parte</p></li>
-          <li><b>Miércoles</b><p><span class="etq e-test">Test</span>Temas 1 a 4 · repasar fallos</p></li>
-          <li><b>Jueves</b><p><span class="etq e-est">Estudio</span>Tema 7 · esquema y resumen</p></li>
-          <li><b>Viernes</b><p><span class="etq e-rep">Repaso</span>Esquemas de la semana</p></li>
-          <li><b>Sábado</b><p><span class="etq e-sim">Simulacro</span>Con el tiempo del examen</p></li>
-          <li><b>Domingo</b><p>Descanso</p></li>
-        </ul>
-        <div class="calendario__pie">Ejemplo para enseñar la idea. El tuyo se hace con tu oposición, tus horas y tu fecha.</div>
-      </div>
+      <p class="sigue"><a class="boton boton--rojo" href="#cuentame" data-evento="cta_miedos">Cuéntame tu oposición</a></p>
     </section>
 
-    <section class="bloque" id="incluye">
+    <section class="bloque" id="incluye" aria-labelledby="incluye-titulo">
       <div class="cabeza">
-        <h2>Lo que compras es el temario</h2>
-        <p>Adaptado a tu oposición: tema a tema, desde la ley oficial (BOE y boletines). Lo importante, sin paja.</p>
+        <h2 id="incluye-titulo">Lo que recibes</h2>
+        <p>Cinco cosas, todas para tu oposición. Lo que compras es el temario.</p>
       </div>
-      <article class="ficha temario-producto">
-        <span class="etiqueta">tu temario</span>
-        <h3>Hecho para tu oposición</h3>
-        <p>Según tu oposición, tu nivel y tu fecha de examen. No es un libro genérico. Y se va mejorando con lo que pides.</p>
+      <ol class="piezas">
+        <li class="pieza pieza--compra">
+          <span class="pieza__tag">lo que compras</span>
+          <h3>Tu temario, tema a tema</h3>
+          <p>Sale de las bases y del programa oficial de tu convocatoria, con la ley explicada en palabras normales y el artículo al margen. Se va mejorando con lo que pides.</p>
         <!--
           Muestra descargable del pack. El PDF todavía no existe: no subas un archivo vacío.
           Para enseñar el botón cuando el PDF esté:
@@ -360,25 +378,30 @@ details p{color:var(--suave);margin-top:.5rem}
         <p class="muestra-pack" data-muestra="off">
           <a class="boton boton--papel" href="assets/pack/muestra-pack.pdf">Ver muestra del pack (PDF)</a>
         </p>
-      </article>
-      <span class="flecha">de regalo →</span>
-      <div class="cabeza">
-        <h2>De regalo con tu temario</h2>
+        </li>
+        <li class="pieza"><span class="pieza__tag">de regalo</span><h3>Test de cada tema</h3><p>Con la respuesta, el artículo y por qué fallan las otras opciones. Las trampas típicas van marcadas.</p></li>
+        <li class="pieza"><span class="pieza__tag">de regalo</span><h3>Copo, tu tutor 24/7, durante 3 meses</h3><p>Responde con tu temario, te hace test, esquemas y tarjetas y te dice qué te toca hoy. <a href="#asistente">Qué hace ↓</a></p></li>
+        <li class="pieza"><span class="pieza__tag">de regalo</span><h3>3 meses de Coposita Pro Intensivo</h3><p>Donde vive Copo, con tu plan diario y tu progreso.</p></li>
+        <!-- TODO-JESUS D2: cuánto tiempo se mantiene la ley al día y cómo avisas. Sin respuesta, solo la fecha de consulta. -->
+        <li class="pieza"><span class="pieza__tag">tu temario</span><h3>Temario al día</h3><p>Cada ley lleva su fecha de consulta.</p></li>
+      </ol>
+      <details class="tambien">
+        <summary>También incluye, de regalo</summary>
         <p>Va con el temario. No se paga aparte.</p>
-      </div>
-      <div class="notas">
-        <article class="nota n1"><span class="num">01</span><h3>Planning hasta el examen</h3><p>Día a día, con tus horas: qué estudiar, cuándo repasar, cuándo hacer test y qué hacer si un día no llegas.</p></article>
-        <article class="nota n2"><span class="num">02</span><h3>Temas que más caen</h3><p>Miro los exámenes de otros años y ordeno los temas por lo que más se pregunta.</p></article>
-        <article class="nota n3"><span class="num">03</span><h3>Exámenes de otros años</h3><p>Los exámenes oficiales publicados de tu oposición, juntos y con sus soluciones si existen.</p></article>
-        <article class="nota n5"><span class="num">04</span><h3>Pack de esquemas</h3><p>Un esquema por tema para repasar de un vistazo.</p></article>
-        <article class="nota n6"><span class="num">05</span><h3>Material de test</h3><p>Preguntas por tema y simulacros con el tiempo de tu examen.</p></article>
-        <article class="nota n3"><span class="num">06</span><h3>Ficha de tu convocatoria</h3><p>Requisitos, plazos, tasas, documentos, pruebas, cómo puntúa, si resta el error y notas de corte de otros años si son públicas.</p></article>
-        <article class="nota n1"><span class="num">07</span><h3>Cómo hacer los test</h3><p>Cuándo dejar en blanco, cómo repasar los fallos y cómo no perder tiempo.</p></article>
-        <article class="nota n4"><span class="num">08</span><h3>3 meses de Coposita Pro Intensivo</h3><p>Tu IA para opositar, plan Pro Intensivo. <a href="#asistente">Qué hace ↓</a></p></article>
-        <article class="nota n2"><span class="num">09</span><h3>Prompts de tu oposición</h3><p>Con tus temas y tu temario ya puestos: copias, pegas y la IA te pregunta, te explica o te hace tarjetas.</p></article>
-        <article class="nota n6"><span class="num">10</span><h3>Técnicas para memorizar</h3><p>Repaso espaciado y reglas para recordar lo difícil.</p></article>
-        <article class="nota n5"><span class="num">11</span><h3>Último mes y día D</h3><p>Repaso final y qué hacer la víspera y el día del examen.</p></article>
-      </div>
+        <ul>
+          <li><b>Planning hasta el examen.</b> Día a día, con tus horas: qué estudiar, cuándo repasar, cuándo hacer test y qué hacer si un día no llegas.</li>
+          <li><b>Temas que más caen.</b> Miro los exámenes de otros años y ordeno los temas por lo que más se pregunta.</li>
+          <li><b>Exámenes de otros años.</b> Los exámenes oficiales publicados de tu oposición, juntos y con sus soluciones si existen.</li>
+          <li><b>Ficha de tu convocatoria.</b> Requisitos, plazos, tasas, documentos, pruebas, cómo puntúa, si resta el error y notas de corte de otros años si son públicas.</li>
+          <li><b>Pack de esquemas.</b> Un esquema por tema para repasar de un vistazo.</li>
+          <li><b>Material de test.</b> Preguntas por tema y simulacros con el tiempo de tu examen.</li>
+          <li><b>Cómo hacer los test.</b> Cuándo dejar en blanco, cómo repasar los fallos y cómo no perder tiempo.</li>
+          <li><b>Técnicas para memorizar.</b> Repaso espaciado y reglas para recordar lo difícil.</li>
+          <li><b>Prompts de tu oposición.</b> Con tus temas y tu temario ya puestos: copias, pegas y la IA te pregunta, te explica o te hace tarjetas.</li>
+          <li><b>Último mes y día D.</b> Repaso final y qué hacer la víspera y el día del examen.</li>
+        </ul>
+      </details>
+      <p class="sigue"><a class="boton boton--rojo" href="#cuentame" data-evento="cta_oferta">Cuéntame tu oposición</a></p>
     </section>
 
     <section class="bloque escaparate" id="muestra">
@@ -387,30 +410,37 @@ details p{color:var(--suave);margin-top:.5rem}
         <h2>Así funciona tu pack por dentro</h2>
         <p>El temario es lo que compras. El test, el esquema y las tarjetas van de regalo, hechos igual que en el pack y con datos de verdad de la ley. Cada color y cada marca significan siempre lo mismo, para que lo veas de un vistazo y se te quede.</p>
       </div>
-      <div class="claves" aria-label="Las marcas del temario">
-        <span class="mk mk-azul">Palabra clave</span>
-        <span class="mk mk-verde">Fecha, plazo o cifra</span>
-        <span class="mk mk-rosa">Excepción</span>
-        <span class="sello"><i>?</i><b>PREGUNTA DE EXAMEN</b></span>
+      <div class="pestanas" role="tablist" aria-label="Piezas del pack de ejemplo" hidden>
+        <button type="button" role="tab" id="tab-temario" aria-controls="demo-temario">Temario</button>
+        <button type="button" role="tab" id="tab-test" aria-controls="demo-test">Test</button>
+        <button type="button" role="tab" id="tab-esquema" aria-controls="demo-esquema">Esquema</button>
+        <button type="button" role="tab" id="tab-tarjetas" aria-controls="demo-tarjetas">Tarjetas</button>
       </div>
 
       <div class="demos">
-        <article class="demo" style="--sombra:#378ADD">
+        <article class="demo" id="demo-temario" style="--sombra:#378ADD">
           <span class="demo__pest" style="background:#1D9E75">2</span>
-          <span class="demo__num">01 · el temario</span>
+          <span class="demo__num">01 · el temario · ejemplo</span>
           <span class="demo__kicker">Tema 2 · Igualdad efectiva de mujeres y hombres</span>
           <h3>El principio de igualdad y la tutela contra la discriminación</h3>
+
           <div class="art"><span>Art. 3</span><div>Supone que no hay <mark class="k">discriminación</mark> por razón de sexo, ni directa ni indirecta. La ley destaca la que viene de tres causas: la <mark class="k">maternidad</mark>, la asunción de <mark class="k">obligaciones familiares</mark> y el <mark class="k">estado civil</mark>.
             <p class="cita">«supone la ausencia de toda discriminación, directa o indirecta, por razón de sexo, y, especialmente, las derivadas de la maternidad, la asunción de obligaciones familiares y el estado civil»</p></div></div>
           <span class="sello"><i>?</i><span><b>PREGUNTA DE EXAMEN · año</b><small>ya cayó en un examen oficial: estúdialo primero</small></span></span>
           <div class="art"><span>Art. 5</span><div>Excepción: no es discriminación en el acceso al empleo una diferencia de trato basada en una característica relacionada con el sexo cuando esa característica sea un <mark class="e">requisito profesional esencial y determinante</mark>, el objetivo sea legítimo y el requisito proporcionado.</div></div>
           <p class="ojo"><b>¡Ojo!</b> La excepción pide tres cosas a la vez: requisito esencial y determinante, objetivo legítimo y requisito proporcionado. Si falta una, sigue siendo discriminación.</p>
+          <div class="claves" aria-label="Las marcas del temario">
+        <span class="mk mk-azul">Palabra clave</span>
+        <span class="mk mk-verde">Fecha, plazo o cifra</span>
+        <span class="mk mk-rosa">Excepción</span>
+        <span class="sello"><i>?</i><b>PREGUNTA DE EXAMEN</b></span>
+      </div>
           <p class="demo__pie"><b>En tu pack:</b> la ley explicada con palabras normales, el artículo al margen, la cita literal y los mismos colores en todos los temas. Lo que ya cayó en un examen oficial lleva el sello con su año.</p>
         </article>
 
         <article class="demo" id="demo-test" style="--sombra:#D4537E">
           <span class="demo__pest" style="background:#D4537E">T</span>
-          <span class="demo__num">02 · el test · pruébalo</span>
+          <span class="demo__num">02 · el test · pruébalo · ejemplo</span>
           <span class="demo__kicker">Test · Tema 2 · pregunta 3</span>
           <p class="preg" style="margin-top:.6rem">¿A partir de cuántos trabajadores están obligadas las empresas, por razón de su tamaño, a elaborar y aplicar un plan de igualdad?<span class="trampa">▲ trampa típica</span></p>
           <ul class="ops">
@@ -430,9 +460,9 @@ details p{color:var(--suave);margin-top:.5rem}
           <p class="demo__pie"><b>En tu pack:</b> cada solución trae la letra buena, el artículo con su BOE, la cita literal y por qué fallan las otras. Las trampas típicas van marcadas.</p>
         </article>
 
-        <article class="demo" style="--sombra:#1D9E75">
+        <article class="demo" id="demo-esquema" style="--sombra:#1D9E75">
           <span class="demo__pest" style="background:#1D9E75">2</span>
-          <span class="demo__num">03 · el esquema</span>
+          <span class="demo__num">03 · el esquema · ejemplo</span>
           <span class="demo__kicker">Esquema · Tema 2 · Título I</span>
           <h3>El tema, de un vistazo</h3>
           <div class="mapa">
@@ -447,9 +477,9 @@ details p{color:var(--suave);margin-top:.5rem}
           <p class="demo__pie"><b>En tu pack:</b> un mapa por tema y una cara de repaso con lo que más cae, las trampas de test y cómo te lo preguntan.</p>
         </article>
 
-        <article class="demo" style="--sombra:#7F77DD">
+        <article class="demo" id="demo-tarjetas" style="--sombra:#7F77DD">
           <span class="demo__pest" style="background:#7F77DD">?</span>
-          <span class="demo__num">04 · tarjetas de repaso · tócala</span>
+          <span class="demo__num">04 · tarjetas de repaso · tócala · ejemplo</span>
           <span class="demo__kicker">Tarjeta · Tema 2</span>
           <h3>Pregúntate, gira y comprueba</h3>
           <label class="tarjeta">
@@ -466,42 +496,15 @@ details p{color:var(--suave);margin-top:.5rem}
       <div class="reales">
         <h3>Y así queda en el PDF que recibes</h3>
         <ul>
-          <li><a class="recorte" href="assets/pack/temario-colores.webp" data-pie="Temario real, tema 2: artículo a artículo, palabras clave en azul y la cita literal."><img src="assets/pack/temario-colores.webp" alt="Página real del temario con palabras clave en azul" width="1200" height="598" loading="lazy"></a><span>Temario</span></li>
-          <li><a class="recorte" href="assets/pack/temario-ojo.webp" data-pie="Temario real, tema 2: la excepción en rosa y la caja «¡Ojo!» con la confusión típica."><img src="assets/pack/temario-ojo.webp" alt="Página real del temario con la excepción en rosa y la caja ¡Ojo!" width="1200" height="425" loading="lazy"></a><span>Caja «¡Ojo!»</span></li>
-          <li><a class="recorte" href="assets/pack/planning.webp" data-pie="Planning real: cada día, tema, tipo de tarea y minutos."><img src="assets/pack/planning.webp" alt="Página real del planning semanal" width="1200" height="964" loading="lazy"></a><span>Planning</span></li>
+          <li><a class="recorte" href="assets/pack/temario-colores.webp" data-pie="Temario real, tema 2: artículo a artículo, palabras clave en azul y la cita literal."><img src="assets/pack/temario-colores-mini.webp" alt="Página real del temario con palabras clave en azul" width="400" height="199" loading="lazy"></a><span>Temario</span></li>
+          <li><a class="recorte" href="assets/pack/temario-ojo.webp" data-pie="Temario real, tema 2: la excepción en rosa y la caja «¡Ojo!» con la confusión típica."><img src="assets/pack/temario-ojo-mini.webp" alt="Página real del temario con la excepción en rosa y la caja ¡Ojo!" width="400" height="142" loading="lazy"></a><span>Caja «¡Ojo!»</span></li>
+          <li><a class="recorte" href="assets/pack/planning.webp" data-pie="Planning real: cada día, tema, tipo de tarea y minutos."><img src="assets/pack/planning-mini.webp" alt="Página real del planning semanal" width="400" height="321" loading="lazy"></a><span>Planning</span></li>
         </ul>
         <p class="escaparate__aviso">Páginas de un pack de ejemplo de Guardia Civil, con un opositor ficticio. Toca para verlas en grande. El tuyo se hace con tu oposición, tus horas y tu fecha.</p>
       </div>
 
-      <div class="versus">
-        <div class="versus__no">
-          <h3>Con un temario genérico</h3>
-          <ul>
-            <li>Todos los temas parecen igual de importantes</li>
-            <li>Cada día decides tú qué estudiar</li>
-            <li>No sabes si la ley está al día</li>
-            <li>El test solo te dice si aciertas</li>
-            <li>Un plan pensado para cualquiera</li>
-          </ul>
-        </div>
-        <div class="versus__si">
-          <h3>Con tu pack</h3>
-          <ul>
-            <li>Primero lo que más cae en los exámenes oficiales</li>
-            <li>Cada día ya sabes qué tema y cuánto tiempo</li>
-            <li>Cada ley con su versión del BOE y la fecha de consulta</li>
-            <li>Cada respuesta con su artículo y por qué fallan las demás</li>
-            <li>Tus horas, tus días libres y tu fecha de examen</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="aval">
-        <img src="assets/yo-pasamontanas.jpg" alt="Parrilla, con pasamontañas negro" width="96" height="96" loading="lazy">
-        <p>Es lo que me sirvió a mí para aprobar mi oposición. Ahora lo hago con la tuya.<small>No te prometo el aprobado, nadie puede. Te doy el método y el material; estudiar lo pones tú.</small></p>
-      </div>
       <dialog class="visor" id="visor" aria-label="Trozo del pack en grande">
-        <img src="" alt="">
+        <img alt="">
         <div class="visor__pie"><span></span><button type="button">Cerrar</button></div>
       </dialog>
     </section>
@@ -509,18 +512,24 @@ details p{color:var(--suave);margin-top:.5rem}
     <section class="bloque ia" id="asistente" aria-labelledby="ia-titulo">
       <span class="celo" aria-hidden="true"></span>
       <div class="ia__cab">
-        <h2 id="ia-titulo">Y 3 meses de tu IA para opositar</h2>
+        <h2 id="ia-titulo">Y Copo, tu tutor 24/7</h2>
         <span class="ia__valor">de regalo con tu temario</span>
       </div>
-      <p class="ia__intro">El asistente de Coposita, plan Pro Intensivo. Subes tu temario en PDF y estudia contigo con él, no con lo que se inventa.</p>
-      <ul class="ia__lista">
+      <p class="ia__intro">El tutor de Coposita, 3 meses con el plan Pro Intensivo. Subes tu temario en PDF y estudia contigo con él, no con lo que se inventa.</p>
+      <ul class="ia__lista ia__lista--3">
         <li><span class="ia__n" style="background:var(--n-amarillo)">1</span><div><b>Te responde con tu temario</b><span>Le preguntas una duda y te dice de qué tema y apartado sale cada dato.</span></div></li>
         <li><span class="ia__n" style="background:var(--n-verde)">2</span><div><b>Te pone test y te corrige</b><span>Test de tus PDF, con la respuesta buena y el porqué de cada una.</span></div></li>
         <li><span class="ia__n" style="background:var(--n-rosa)">3</span><div><b>Sabe tus puntos flojos</b><span>Mira tus test, te dice en qué temas fallas más y te prepara el repaso.</span></div></li>
+      </ul>
+      <details class="ia__mas">
+        <summary>Más cosas que hace</summary>
+        <ul class="ia__lista">
         <li><span class="ia__n" style="background:var(--n-azul)">4</span><div><b>Esquemas, tarjetas e infografías</b><span>De tu temario, con colores que significan siempre lo mismo.</span></div></li>
         <li><span class="ia__n" style="background:var(--n-naranja)">5</span><div><b>Supuestos prácticos con corrección</b><span>Casos sacados de tu temario para practicar como en el examen.</span></div></li>
         <li><span class="ia__n" style="background:var(--n-lila)">6</span><div><b>«Hoy te toca» cada día</b><span>Tu plan hasta el examen y tu progreso, siempre a mano.</span></div></li>
-      </ul>
+        </ul>
+      </details>
+      <!-- TODO-JESUS B4: captura real del tutor en uso, con datos de prueba. -->
       <!-- BORRADOR 2026-11-30: cifras de Intensivo (27-11) quitadas hasta confirmar que valen para Pro Intensivo.
       <div class="ia__cifras">
         <span><b>Unas 3.500</b> preguntas al mes</span>
@@ -529,8 +538,12 @@ details p{color:var(--suave);margin-top:.5rem}
         <span>Recuerda <b>50</b> cosas de ti</span>
       </div>
       -->
-      <p class="ia__nota">Funciona en el móvil y en el ordenador. Más en <a data-ref href="https://coposita.es/asistente">coposita.es/asistente</a>.</p>
+      <p class="ia__nota">Funciona en el móvil y en el ordenador. Más en <a data-ref data-evento="tutor_probar" href="https://www.coposita.es/tutor">coposita.es/tutor</a>.</p>
+      <p class="sigue"><a class="boton boton--rojo" href="#cuentame" data-evento="cta_oferta">Cuéntame tu oposición</a></p>
     </section>
+
+    <!-- TODO-JESUS D2 (PR B, bloque 6 «Siempre al día»): política de ley al día e imagen real del sello. -->
+    <!-- PR B (bloque 7): comparativa de tres columnas. -->
 
     <section class="bloque" id="precio" aria-labelledby="precio-titulo">
       <div class="cabeza">
@@ -561,35 +574,28 @@ details p{color:var(--suave);margin-top:.5rem}
         </article>
       </div>
       <p class="tramos__nota">Cuento los temas del programa oficial de tu convocatoria, no los de una editorial. Antes de pagar te digo qué tramo te toca. Puedes pagarlo de una vez, con tarjeta o por transferencia, o dividirlo en 3 pagos con Klarna. En esta web no se paga nada.</p>
+      <p class="sigue"><a class="boton boton--rojo" href="#cuentame" data-evento="cta_precio">Cuéntame tu oposición</a></p>
     </section>
 
-    <section class="bloque dos-columnas">
+    <section class="bloque como" id="metodo">
       <div>
         <h2>Cómo funciona</h2>
         <ol class="checklist" style="margin-top:20px">
-          <li><span class="caja">✓</span><div><h3>Me hablas por Instagram o por correo</h3><p>Tu oposición, tus horas al día y la fecha del examen. <a href="#cuentame">Usa la plantilla ↓</a></p></div></li>
+          <li><span class="caja">✓</span><div><h3>Me hablas por Instagram o por correo</h3><p>Tu oposición, tus horas al día y la fecha del examen. <a href="#cuentame" data-evento="cta_cierre">Usa la plantilla ↓</a></p></div></li>
           <li><span class="caja">✓</span><div><h3>Vemos si encaja contigo</h3><p>Te cuento cómo trabajo. Si no encaja, te lo digo. Si encaja, te paso el enlace de pago y la factura.</p></div></li>
           <li><span class="caja"></span><div><h3>En 72 horas, tu arranque</h3><p>La ficha de tu convocatoria y tus 2 primeras semanas de planning, para empezar ya.</p></div></li>
           <li><span class="caja"></span><div><h3>En 5 días laborables, el resto</h3><p>El temario y, de regalo, esquemas, test y todo lo demás, listo para descargar y seguir hasta el examen.</p></div></li>
         </ol>
+        <p class="sigue"><a class="boton boton--rojo" href="#cuentame" data-evento="cta_precio">Cuéntame tu oposición</a></p>
       </div>
-      <aside class="ficha">
-        <span class="celo" aria-hidden="true"></span>
-        <span class="etiqueta">el temario, en los tres</span>
-        <ul>
-          <li>Hecho para ti, según tu oposición, tu nivel y tu fecha de examen. No un libro genérico</li>
-          <li>Se va mejorando con lo que pides</li>
-        </ul>
-        <span class="etiqueta grupo">de regalo con tu temario</span>
-        <ul>
-          <li>Tests de cada tema</li>
-          <li>Asistente 24/7 hasta tu examen, que te resuelve dudas de tu propio temario</li>
-          <li>3 meses de Coposita Pro Intensivo</li>
-          <li>Planning hasta el examen, exámenes de otros años y ficha de tu convocatoria</li>
-        </ul>
-        <p class="plazo">Arranque en 72 h, el resto en 5 días laborables.</p>
-        <a class="boton boton--rojo" href="https://ig.me/m/parrilla_opos">Háblame y vemos si encaja</a>
-      </aside>
+    </section>
+
+    <!-- TODO-JESUS D1 (PR B, bloque 10 «Quién soy»): oposición aprobada y año, quién factura y cifras con fecha. -->
+    <section class="bloque">
+      <div class="aval">
+        <img src="assets/yo-pasamontanas.jpg" alt="Parrilla_Opos, con pasamontañas negro" width="96" height="96" loading="lazy">
+        <p>Es lo que me sirvió a mí para aprobar mi oposición. Ahora lo hago con la tuya.<small>No te prometo el aprobado, nadie puede. Te doy el método y el material; estudiar lo pones tú.</small></p>
+      </div>
     </section>
 
     <section class="bloque">
@@ -599,7 +605,7 @@ details p{color:var(--suave);margin-top:.5rem}
         <details><summary>¿Cuándo lo tengo y cómo me llega?</summary><p>En 72 horas tienes la ficha de tu convocatoria y tus 2 primeras semanas. El resto, en 5 días laborables. Te lo mando todo para descargar, por fases.</p></details>
         <details><summary>¿Cómo se paga?</summary><p>Cuando vemos que encaja, te paso un enlace de pago y la factura. Según los temas de tu programa oficial: 199,65 € hasta 25 temas, 216,59 € de 26 a 40 y 228,69 € con 41 o más, IVA incluido. Puedes pagarlo de una vez, con tarjeta o por transferencia, o dividirlo en 3 pagos con Klarna. En esta web no se paga nada.</p></details>
         <details><summary>¿Y si no me sirve?</summary><p>Recibes primero la ficha de tu convocatoria y tus 2 primeras semanas. Si al verlas no te sirve, me lo dices por escrito antes de que te envíe el resto y te devuelvo todo el dinero. Esto es además de tus derechos legales.</p></details>
-        <details><summary>No sé usar la IA. ¿Me sirve?</summary><p>Sí. Los prompts y el asistente vienen con instrucciones paso a paso. No hace falta saber nada.</p></details>
+        <details><summary>No sé usar la IA. ¿Me sirve?</summary><p>Sí. Los prompts y Copo vienen con instrucciones paso a paso. No hace falta saber nada.</p></details>
         <details><summary>¿Y si no hay exámenes de otros años?</summary><p>Busco en el BOE, en el boletín de tu comunidad y en la web del organismo que convoca. Si no hay exámenes publicados, te lo digo y ordeno los temas por otra vía, sin inventar.</p></details>
         <details><summary>¿Tengo que pagar antes de hablar?</summary><p>No. Primero me hablas por Instagram y vemos si encaja contigo. Sin compromiso.</p></details>
         <details><summary>¿Me aseguras que apruebo?</summary><p>No, y nadie puede. Yo te doy el método y todo el material. Estudiar lo pones tú.</p></details>
@@ -621,7 +627,10 @@ details p{color:var(--suave);margin-top:.5rem}
           <li><b>Temario:</b> si ya tienes o empiezas de cero</li>
         </ul>
         <p style="font-size:.88rem;color:var(--suave);margin-bottom:1rem">No me cuentes datos de salud ni nada que no haga falta para tu plan.</p>
-        <a class="boton boton--rojo" href="mailto:parrilla38apps@gmail.com?subject=Pack%20para%20mi%20oposici%C3%B3n&amp;body=Oposici%C3%B3n%3A%20%0AFecha%20del%20examen%20(o%20%C2%ABa%C3%BAn%20no%20hay%20convocatoria%C2%BB)%3A%20%0AHoras%20al%20d%C3%ADa%3A%20%0AHorario%20(fijo%20o%20a%20turnos%2C%20d%C3%ADas%20libres)%3A%20%0ATemario%20(ya%20tengo%20%2F%20empiezo%20de%20cero)%3A%20%0A">Escribir con la plantilla</a>
+        <div class="acciones">
+          <a class="boton boton--rojo" href="https://ig.me/m/parrilla_opos" data-evento="pack_instagram">Escríbeme por Instagram</a>
+          <a class="boton boton--papel" data-evento="pack_correo" href="mailto:parrilla38apps@gmail.com?subject=Pack%20para%20mi%20oposici%C3%B3n&amp;body=Oposici%C3%B3n%3A%20%0AFecha%20del%20examen%20(o%20%C2%ABa%C3%BAn%20no%20hay%20convocatoria%C2%BB)%3A%20%0AHoras%20al%20d%C3%ADa%3A%20%0AHorario%20(fijo%20o%20a%20turnos%2C%20d%C3%ADas%20libres)%3A%20%0ATemario%20(ya%20tengo%20%2F%20empiezo%20de%20cero)%3A%20%0A">Escribir con la plantilla</a>
+        </div>
       </div>
     </section>
 
@@ -629,27 +638,50 @@ details p{color:var(--suave);margin-top:.5rem}
       <h2>¿Abrimos tu cuaderno?</h2>
       <p>Háblame por Instagram, cuéntame qué preparas y cuándo es el examen, y vemos si encaja contigo.</p>
       <div class="acciones">
-        <a class="boton boton--papel" style="color:var(--tinta)" href="https://ig.me/m/parrilla_opos">Escríbeme por Instagram</a>
-        <a class="boton boton--papel" style="color:var(--tinta)" href="mailto:parrilla38apps@gmail.com?subject=Pack%20para%20mi%20oposici%C3%B3n">Por correo</a>
+        <a class="boton boton--papel" style="color:var(--tinta)" href="https://ig.me/m/parrilla_opos" data-evento="cta_cierre">Escríbeme por Instagram</a>
+        <a class="boton boton--papel" style="color:var(--tinta)" data-evento="pack_correo" href="mailto:parrilla38apps@gmail.com?subject=Pack%20para%20mi%20oposici%C3%B3n">Por correo</a>
       </div>
     </section>
     </main>
 
   </div>
 </div>
+<div class="barra" id="barra">
+  <a class="boton boton--rojo" href="#cuentame" data-evento="cta_barra_fija">Cuéntame tu oposición</a>
+</div>
 <footer class="pie">
-  <span>Parrilla · parrillaopos.es</span>
+  <span>Parrilla_Opos · parrillaopos.es</span>
   <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></span>
 </footer>
 <script>
 // Origen de la visita (ref=tt|ig|web, contrato entre webs). Sin cookies ni almacenamiento.
 (function(){var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
 document.querySelectorAll('a[data-ref]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',r);a.href=u.href;});})();
+// Clics en compra, contacto y tutor (Vercel Web Analytics, sin cookies ni almacenamiento). Sin va no hace nada.
+(function(){var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-evento]');if(!el||typeof window.va!=='function')return;
+try{window.va('event',{name:el.getAttribute('data-evento'),data:{ref:r}});}catch(err){}});})();
 // Visor de páginas del pack. Sin JS o sin <dialog>, el enlace abre la imagen tal cual.
 // Test de muestra: al elegir, marca la buena en verde, la elegida en rosa si falla y enseña la solución.
 (function(){var d=document.getElementById('demo-test');if(!d)return;var ops=d.querySelectorAll('.op'),sol=d.querySelector('.solucion'),rep=d.querySelector('.repetir');
 ops.forEach(function(b){b.addEventListener('click',function(){ops.forEach(function(o){o.disabled=true;if(o.hasAttribute('data-ok'))o.classList.add('ok','visto');});if(!b.hasAttribute('data-ok'))b.classList.add('mal','visto');ops.forEach(function(o){o.classList.add('visto');});sol.open=true;rep.hidden=false;});});
 rep.addEventListener('click',function(){ops.forEach(function(o){o.disabled=false;o.classList.remove('ok','mal','visto');});sol.open=false;rep.hidden=true;});})();
+// Piezas del pack en pestañas. Sin JS se ven las cuatro seguidas.
+(function(){var l=document.querySelector('.pestanas');if(!l)return;var tabs=[].slice.call(l.querySelectorAll('[role=tab]'));
+var pans=tabs.map(function(t){var p=document.getElementById(t.getAttribute('aria-controls'));p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);return p;});
+function ver(n,foco){tabs.forEach(function(t,i){var on=i===n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;pans[i].hidden=!on;});if(foco)tabs[n].focus();}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){ver(i);});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();ver((i+d+tabs.length)%tabs.length,true);}});});
+l.hidden=false;l.parentNode.querySelector('.demos').classList.add('demos--tabs');ver(0);
+// En móvil el temario de ejemplo empieza recogido.
+var p=pans[0];if(!matchMedia('(max-width:700px)').matches)return;p.classList.add('recogida');
+var b=document.createElement('button');b.type='button';b.className='abrir';b.textContent='Ver el ejemplo entero';
+b.addEventListener('click',function(){p.classList.remove('recogida');p.tabIndex=-1;p.focus({preventScroll:true});b.remove();});p.appendChild(b);})();
+// Barra fija en móvil: sale al pasar el hero y se esconde en el cierre y el pie.
+(function(){var b=document.getElementById('barra');if(!b||!('IntersectionObserver' in window))return;
+var els=['.portada','#cuentame','#contacto','.pie'].map(function(s){return document.querySelector(s);}),vis=[true,false,false,false];
+var o=new IntersectionObserver(function(es){es.forEach(function(e){vis[els.indexOf(e.target)]=e.isIntersecting;});
+var hero=els[0].getBoundingClientRect();b.classList.toggle('barra--on',!vis.some(Boolean)&&hero.bottom<0);});
+els.forEach(function(e){o.observe(e);});})();
 // En móvil se abre la imagen sola: así se puede ampliar con los dedos.
 (function(){var v=document.getElementById('visor');if(!v||!v.showModal||!matchMedia('(min-width:700px)').matches)return;
 var img=v.querySelector('img'),pie=v.querySelector('span');
