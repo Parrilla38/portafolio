@@ -33,4 +33,25 @@ Sitio estático (HTML + CSS + JS, sin build). Vercel lo sirve tal cual: framewor
 - `og.png`: imagen al compartir el enlace. `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 - `robots.txt` y `sitemap.xml`: los genera el script con el dominio.
 
-Sin cookies, sin analítica y sin llamadas a terceros al cargar.
+Sin cookies y sin llamadas a terceros al cargar. La única analítica es Vercel Web Analytics (sin cookies), servida desde el propio dominio.
+
+## Eventos de clic
+
+Cada botón de compra, contacto o tutor de `index.html` lleva `data-evento`. Al hacer clic se envía `window.va('event', {name, data: {ref}})`, donde `ref` es el de la URL o `web`.
+
+| Evento | Qué mide |
+|---|---|
+| `cta_hero` | Botón de compra de la cabecera y del hero |
+| `cta_miedos` | Botón al final de «Si te suena alguno de estos tres» |
+| `cta_oferta` | Botón al final de «Lo que recibes» y del bloque del tutor |
+| `cta_precio` | Botón del precio y de «Cómo funciona» |
+| `cta_cierre` | Cierre y enlace a la plantilla |
+| `cta_barra_fija` | Barra fija del móvil |
+| `pack_instagram` | Instagram desde el bloque de la plantilla |
+| `pack_correo` | Cualquier botón de correo |
+| `ver_por_dentro` | «Ver cómo es por dentro» |
+| `tutor_probar` | Enlace al tutor en Coposita |
+| `plantilla_copiada` | Reservado (copiar plantilla, todavía no existe) |
+| `selector_tramo` | Reservado (selector de tramo, todavía no existe) |
+
+Los eventos personalizados de Vercel Web Analytics pueden requerir plan de pago. Sin él no se verán en el panel y habrá que contar los clics por fuera (mensajes que llegan a ig.me y al correo).
