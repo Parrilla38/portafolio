@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parrilla · Mis enlaces</title>
+<title>Parrilla · ¿En qué punto estás?</title>
 <meta name="description" content="Los enlaces de Parrilla (@parrilla_opos): Coposita, el tutor 24 horas, el temario para tu oposición y mis redes.">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,6 +54,22 @@ a{color:inherit}
 .redes span{color:var(--suave);font-size:.95rem}
 .pie{max-width:520px;margin:16px auto 0;color:#e2efe7;font-size:.85rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .pie a{color:#fff}
+.pregunta{font-family:var(--f-t);font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.ayuda{color:var(--suave);font-size:1rem;margin:0 0 16px}
+.opciones{list-style:none;display:grid;gap:12px;margin-bottom:22px}
+.opcion{width:100%;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--tinta);background:#fff;border:2.5px solid var(--tinta);border-radius:14px;padding:14px 16px;min-height:64px;box-shadow:4px 4px 0 var(--tinta);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.opcion:hover,.opcion:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+.opcion:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.opcion[aria-pressed="true"]{background:var(--n-amarillo)}
+.opcion .ico{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;font-size:1.25rem;background:var(--papel)}
+.opcion b{display:block;font-family:var(--f-t);font-size:1.15rem;line-height:1.2}
+.opcion small{display:block;color:var(--suave);font-size:1rem;margin-top:2px}
+.resultado{margin:0 0 30px;scroll-margin-top:12px}
+.resultado[hidden]{display:none}
+.resultado .para{font-family:var(--f-m);color:var(--azul);font-size:1.15rem;margin:0 0 10px}
+.otra{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:12px;font-weight:700;color:var(--tinta);min-height:44px;line-height:1.4;padding:6px 8px}
+.separa{border:0;border-top:2px dashed rgba(0,0,0,.18);margin:6px 0 24px}
+.todo{font-family:var(--f-t);font-weight:800;font-size:1.15rem;margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -70,6 +86,60 @@ a{color:inherit}
         <p>Te ayudo a preparar tu oposición, con método y con IA.</p>
       </div>
     </header>
+
+    <section aria-labelledby="pregunta">
+      <h2 class="pregunta" id="pregunta">¿En qué punto estás?</h2>
+      <p class="ayuda">Toca una opción y te enseño lo que te sirve.</p>
+      <ul class="opciones">
+        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-cero" data-evento="punto_cero"><span class="ico" aria-hidden="true">✏️</span><span><b>Empiezo de cero</b><small>Aún no tengo temario ni plan</small></span></button></li>
+        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-orden" data-evento="punto_orden"><span class="ico" aria-hidden="true">🗂️</span><span><b>Estudio, pero sin orden</b><small>Me falta un plan que pueda cumplir</small></span></button></li>
+        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-final" data-evento="punto_final"><span class="ico" aria-hidden="true">⏳</span><span><b>Me queda poco para el examen</b><small>Quiero aprovechar las últimas semanas</small></span></button></li>
+        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-gratis" data-evento="punto_gratis"><span class="ico" aria-hidden="true">🎁</span><span><b>Solo quiero probar gratis</b><small>Sin pagar y sin compromiso</small></span></button></li>
+      </ul>
+
+      <div class="resultado" id="r-cero" hidden tabindex="-1">
+        <p class="para">Para ti:</p>
+        <a class="enlace e-rojo" data-ref data-evento="rec_cero_pack" href="/">
+          <span class="sello">Hecho para ti</span>
+          <b>Te preparo tu oposición de 0 a 100</b>
+          <span class="txt">El temario de tu oposición resumido desde el BOE, con tus horas y tu fecha de examen. De regalo, el planning, los test y 3 meses de Copo.</span>
+          <span class="accion">Ver qué incluye</span></a>
+        <a class="otra" data-evento="rec_cero_dm" href="https://ig.me/m/parrilla_opos">O cuéntame tu oposición por Instagram</a>
+      </div>
+
+      <div class="resultado" id="r-orden" hidden tabindex="-1">
+        <p class="para">Para ti:</p>
+        <a class="enlace e-rojo" data-ref data-evento="rec_orden_pack" href="/">
+          <span class="sello">Hecho para ti</span>
+          <b>Un plan día a día que encaja con tu vida</b>
+          <span class="txt">Con tus horas reales, tus turnos y tu fecha de examen, y con el temario de tu oposición ya ordenado. Si un día no llegas, el plan dice qué hacer.</span>
+          <span class="accion">Ver qué incluye</span></a>
+        <a class="otra" data-ref data-evento="rec_orden_tutor" href="https://coposita.es/asistente">O empieza gratis con el tutor</a>
+      </div>
+
+      <div class="resultado" id="r-final" hidden tabindex="-1">
+        <p class="para">Para ti:</p>
+        <a class="enlace e1" data-evento="rec_final_lista" href="mailto:parrilla38apps@gmail.com?subject=Lista%20de%20espera%3A%20Recta%20final&amp;body=Oposici%C3%B3n%3A%20%0A">
+          <span class="sello">Próximamente</span>
+          <b>Recta final</b>
+          <span class="txt">El plan de tus últimas semanas, simulacros con el tiempo real del examen y qué hacer el último mes y el día del examen. Aún no está listo: escríbeme y te aviso.</span>
+          <span class="accion">Avísame</span></a>
+        <a class="otra" data-ref data-evento="rec_final_tutor" href="https://coposita.es/asistente">Mientras, haz test de tu temario con el tutor gratis</a>
+      </div>
+
+      <div class="resultado" id="r-gratis" hidden tabindex="-1">
+        <p class="para">Para ti:</p>
+        <a class="enlace e2" data-ref data-evento="rec_gratis_coposita" href="https://coposita.es/">
+          <span class="sello">Gratis · sin cuenta</span>
+          <b>Coposita</b>
+          <span class="txt">Temario oficial en PDF, exámenes de otros años, planificador de estudio y prompts para estudiar con IA.</span>
+          <span class="accion">Entrar en Coposita</span></a>
+        <a class="otra" data-ref data-evento="rec_gratis_tutor" href="https://coposita.es/asistente">Y prueba gratis el tutor 24 horas</a>
+      </div>
+    </section>
+
+    <hr class="separa">
+    <h2 class="todo">O mira todo lo que hago</h2>
 
     <h2 class="paso"><i>1</i>Todo para tu oposición, gratis</h2>
     <ul class="lista">
@@ -111,9 +181,17 @@ a{color:inherit}
   <span><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
 </footer>
 <script>
+// Selector «¿En qué punto estás?»: muestra una tarjeta y oculta las demás. Sin JS se ve la lista completa de abajo.
+(function(){var bs=document.querySelectorAll('.opcion');bs.forEach(function(b){b.addEventListener('click',function(){
+bs.forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
+var r=document.getElementById(b.getAttribute('aria-controls'));r.focus({preventScroll:true});r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});});})();
+</script>
+<script>
 // Origen de la visita (ref=tt|ig|web, contrato entre webs). Sin cookies ni almacenamiento.
 (function(){var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
-document.querySelectorAll('a[data-ref]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',r);a.href=u.href;});})();
+document.querySelectorAll('a[data-ref]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',r);a.href=u.href;});
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-evento]');if(!el||typeof window.va!=='function')return;
+try{window.va('event',{name:el.getAttribute('data-evento'),data:{ref:r}});}catch(err){}});})();
 </script>
 </body>
 </html>
