@@ -228,6 +228,9 @@ dialog.visor::backdrop{background:#101311}
 .visor .cerrar{position:static;flex:none;color:var(--tinta)}
 .visor .abajo{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));font-size:.88rem;color:#c9d2cc;z-index:2;align-items:center;background:linear-gradient(rgba(16,19,17,0),#101311 40%)}
 .visor .flecha{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.1);color:#fff;font-size:1.2rem;cursor:pointer}
+.aviso-ley{display:flex;gap:8px;align-items:flex-start;background:var(--n-naranja);border:2px solid var(--tinta);border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.35;margin-bottom:12px}
+.aviso-ley b{display:block}
+.pista-ley{font-size:.9rem;text-align:center;margin:-26px 0 34px;color:var(--suave)}
 .mas{display:block;text-align:center;font-weight:700;font-size:.95rem;min-height:44px;line-height:44px}
 
 @media(prefers-reduced-motion:reduce){
@@ -284,6 +287,7 @@ dialog.visor::backdrop{background:#101311}
           <small>Cuéntamelo y lo vemos</small></a></li>
       </ul>
       <p class="pista">Toca un producto para ver el ejemplo</p>
+      <p class="pista-ley">⚖️ Temario, test y esquemas: solo de los temas que salen de leyes (BOE).</p>
     </section>
 
     <section class="bloque aparece" aria-labelledby="como-titulo">
@@ -322,6 +326,7 @@ dialog.visor::backdrop{background:#101311}
       </div>
       <h2 id="faq-titulo" class="sr">Preguntas rápidas</h2>
       <div class="preguntas">
+        <details><summary>¿Qué temas entran?</summary><p>El temario, los test y los esquemas se hacen solo de los temas que salen de leyes (BOE). Si tu programa tiene temas sin ley detrás, te digo antes de pagar cuáles no entran.</p></details>
         <details><summary>¿Qué tiene de personalizado?</summary><p>Antes de prepararlo te pregunto tu oposición, tu fecha de examen y tus horas. Solo entra lo de tu oposición, desde la ley vigente.</p></details>
         <details><summary>¿Cómo pago?</summary><p>Cuando vemos que encaja, te mando un enlace de pago. Precios con IVA incluido.</p></details>
         <details><summary>¿Cuánto tarda?</summary><p>El pack completo: arranque en 72 horas y el resto en 5 días laborables. En los sueltos te digo el plazo antes de pagar.</p></details>
@@ -390,6 +395,7 @@ dialog.visor::backdrop{background:#101311}
     <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
     <ul class="datos"><li><b>53</b>preguntas solo del tema 1</li><li><b>45</b>temas</li><li><b>1.865</b>páginas de test</li></ul>
     <ul class="incluye"><li>Banco de test de cada tema</li><li>Trampas típicas señaladas</li><li>Solución con su artículo</li><li>Por qué no son las otras opciones</li></ul>
+    <p class="aviso-ley"><span aria-hidden="true">⚖️</span> <span><b>Solo temas con leyes.</b> Se hace de los temas de tu programa que salen de leyes (BOE). Si tu programa tiene temas sin ley detrás, te digo antes de pagar cuáles no entran.</span></p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="TEST" data-evento="quiero_test">Lo quiero</a>
       <span class="palabra">Escríbeme <b>TEST</b> por Instagram</span>
@@ -418,6 +424,7 @@ dialog.visor::backdrop{background:#101311}
     <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
     <ul class="datos"><li><b>6</b>páginas el tema 1</li><li><b>45</b>temas</li><li><b>292</b>páginas de esquemas</li></ul>
     <ul class="incluye"><li>Órganos, cifras y plazos</li><li>Lo que más se confunde, frente a frente</li><li>Listas cerradas y excepciones</li><li>Las trampas del test</li></ul>
+    <p class="aviso-ley"><span aria-hidden="true">⚖️</span> <span><b>Solo temas con leyes.</b> Se hace de los temas de tu programa que salen de leyes (BOE). Si tu programa tiene temas sin ley detrás, te digo antes de pagar cuáles no entran.</span></p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="ESQUEMAS" data-evento="quiero_esquemas">Lo quiero</a>
       <span class="palabra">Escríbeme <b>ESQUEMAS</b> por Instagram</span>
@@ -446,6 +453,7 @@ dialog.visor::backdrop{background:#101311}
     <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
     <ul class="datos"><li><b>45</b>temas</li><li><b>46</b>páginas el tema 1</li><li><b>2.456</b>páginas en total</li></ul>
     <ul class="incluye"><li>Solo lo que entra en tu oposición</li><li>Cómo lo preguntan en el examen</li><li>Claves y excepciones en colores</li><li>Chuleta y datos clave al final de cada tema</li></ul>
+    <p class="aviso-ley"><span aria-hidden="true">⚖️</span> <span><b>Solo temas con leyes.</b> Se hace de los temas de tu programa que salen de leyes (BOE). Si tu programa tiene temas sin ley detrás, te digo antes de pagar cuáles no entran.</span></p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="TEMARIO" data-evento="quiero_temario">Lo quiero</a>
       <span class="palabra">Escríbeme <b>TEMARIO</b> por Instagram</span>
@@ -480,6 +488,7 @@ dialog.visor::backdrop{background:#101311}
     <ul class="datos"><li><b>2.456</b>págs. de temario</li><li><b>1.865</b>págs. de test</li><li><b>292</b>págs. de esquemas</li><li><b>212</b>págs. de tarjetas</li><li><b>4</b>simulacros de 70 preguntas</li><li><b>6</b>exámenes oficiales con plantilla</li></ul>
     <h3 class="sub">Lo que te llega</h3>
     <ul class="carpetas"><li><span aria-hidden="true">📅</span>Tu plan y el calendario</li><li><span aria-hidden="true">📚</span>Cada tema: temario, esquema y test</li><li><span aria-hidden="true">🃏</span>Tarjetas de repaso</li><li><span aria-hidden="true">⏱️</span>Simulacros</li><li><span aria-hidden="true">📝</span>Exámenes de otros años</li><li><span aria-hidden="true">📈</span>Temas que más caen</li><li><span aria-hidden="true">🧭</span>Guías de estudio</li><li><span aria-hidden="true">🖨️</span>Todo junto para imprimir</li><li><span aria-hidden="true">🤖</span>3 meses de Copo, tutor 24&nbsp;h</li></ul>
+    <p class="aviso-ley"><span aria-hidden="true">⚖️</span> <span><b>Solo temas con leyes.</b> El temario, los test y los esquemas se hacen de los temas de tu programa que salen de leyes (BOE). Si tu programa tiene temas sin ley detrás, te digo antes de pagar cuáles no entran.</span></p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="PACK" data-evento="quiero_pack">Lo quiero</a>
       <span class="palabra">Escríbeme <b>PACK</b> por Instagram</span>
