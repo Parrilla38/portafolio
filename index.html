@@ -87,8 +87,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .casilla{position:relative;display:flex;flex-direction:column;height:100%;text-decoration:none;border:2.5px solid var(--tinta);border-radius:16px;box-shadow:4px 4px 0 var(--tinta);padding:10px 10px 12px;overflow:hidden;transition:transform .2s var(--rebote),box-shadow .2s;background:#fff}
 .casilla:hover{transform:translate(-2px,-3px) rotate(-.6deg);box-shadow:6px 7px 0 var(--tinta)}
 .casilla:active{transform:scale(.97);box-shadow:2px 2px 0 var(--tinta)}
-.casilla .foto{position:relative;height:92px;margin:-10px -10px 8px;border-bottom:2px solid var(--tinta);overflow:hidden;background:var(--fondo,var(--n-azul))}
-.casilla .foto img{position:absolute;left:50%;top:12px;width:62%;max-width:150px;transform:translateX(-50%) rotate(-4deg);border:1.5px solid var(--tinta);border-radius:4px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4);background:#fff;transition:transform .35s var(--rebote)}
+.casilla .foto{position:relative;height:150px;margin:-10px -10px 8px;border-bottom:2px solid var(--tinta);overflow:hidden;background:var(--fondo,var(--n-azul))}
+.casilla .foto img{position:absolute;left:50%;top:12px;width:78%;max-width:190px;transform:translateX(-50%) rotate(-4deg);border:1.5px solid var(--tinta);border-radius:4px;box-shadow:0 6px 14px -6px rgba(0,0,0,.4);background:#fff;transition:transform .35s var(--rebote)}
 .casilla:hover .foto img{transform:translateX(-50%) translateY(-6px) rotate(0)}
 .casilla .ico{position:absolute;right:8px;bottom:6px;width:34px;height:34px;border-radius:50%;border:2px solid var(--tinta);background:#fff;display:grid;place-items:center;font-size:1.1rem}
 .casilla b{font-family:var(--f-t);font-size:1.12rem;line-height:1.15}
@@ -96,8 +96,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .casilla .precio strong{font-family:var(--f-t);font-size:1.2rem}
 .casilla .ver{font-size:.82rem;font-weight:800;background:var(--tinta);color:#fff;border-radius:999px;padding:.2rem .55rem;white-space:nowrap}
 .casilla--pack{background:var(--rojo-osc);color:#fff}
-.casilla--pack .foto{height:120px;background:#ff8a7a}
-.casilla--pack .foto img{width:34%;max-width:120px;top:14px}
+.casilla--pack .foto{height:170px;background:#ff8a7a}
+.casilla--pack .foto img{width:36%;max-width:170px;top:14px}
 .casilla--pack .foto img:nth-child(1){transform:translateX(-120%) rotate(-9deg)}
 .casilla--pack .foto img:nth-child(2){transform:translateX(-50%) rotate(0);z-index:1;top:8px}
 .casilla--pack .foto img:nth-child(3){transform:translateX(20%) rotate(9deg)}
@@ -170,7 +170,7 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
 .ficha.cierra .panel{transform:translateY(100%);transition:transform .25s ease-in}
 @keyframes sube{from{transform:translateY(100%)}}
 @media(min-width:760px){
-  .ficha .panel{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);max-height:90vh;border-radius:20px;border-bottom:2.5px solid var(--tinta);transform:translate(-50%,-50%);animation:aparece-c .35s var(--rebote);padding:10px 22px 22px}
+  .ficha .panel{left:50%;right:auto;bottom:auto;top:50%;width:min(780px,94vw);max-height:92vh;border-radius:20px;border-bottom:2.5px solid var(--tinta);transform:translate(-50%,-50%);animation:aparece-c .35s var(--rebote);padding:10px 22px 22px}
   .ficha.cierra .panel{transform:translate(-50%,-46%);opacity:0;transition:transform .2s,opacity .2s}
   @keyframes aparece-c{from{transform:translate(-50%,-44%) scale(.96);opacity:0}}
 }
@@ -185,13 +185,13 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
 .ficha .frase{font-size:1.02rem;margin-bottom:12px}
 .carrusel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 6px}
 .carrusel::-webkit-scrollbar{display:none}
-.carrusel figure{flex:0 0 auto;width:min(78%,calc(40dvh * 900 / 1274));scroll-snap-align:center}
-@media(min-width:760px){.carrusel{margin:0 -22px;padding:4px 22px 6px}}
-.carrusel img{width:100%;height:auto;aspect-ratio:900/1274;border:1.5px solid var(--tinta);border-radius:8px;background:#fff linear-gradient(90deg,#f1f1ec 0,#fafaf6 40%,#f1f1ec 80%) 0 0/200% 100%;animation:carga 1.2s linear infinite}
+.carrusel figure{flex:0 0 auto;width:min(80%,calc(52dvh * 600 / 849));scroll-snap-align:center}
+@media(min-width:760px){.carrusel{margin:0 -22px;padding:4px 22px 6px}.carrusel figure{width:min(48%,calc(60dvh * 600 / 849))}}
+.carrusel img{width:100%;height:auto;aspect-ratio:600/849;border:1.5px solid var(--tinta);border-radius:8px;background:#fff linear-gradient(90deg,#f1f1ec 0,#fafaf6 40%,#f1f1ec 80%) 0 0/200% 100%;animation:carga 1.2s linear infinite}
 .carrusel img.listo{animation:none;background:#fff}
 @keyframes carga{to{background-position:-200% 0}}
 .carrusel figcaption{font-size:.85rem;color:var(--suave);margin-top:4px;text-align:center}
-.carrusel .roto{display:grid;place-items:center;aspect-ratio:900/1274;border:1.5px dashed var(--suave);border-radius:8px;color:var(--suave);font-size:.9rem;text-align:center;padding:10px}
+.carrusel .roto{display:grid;place-items:center;aspect-ratio:600/849;border:1.5px dashed var(--suave);border-radius:8px;color:var(--suave);font-size:.9rem;text-align:center;padding:10px}
 .puntos{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}
 .puntos i{width:8px;height:8px;border-radius:4px;background:#c7cad1;transition:width .3s var(--muelle),background .3s}
 .puntos i.activo{width:22px;background:var(--tinta)}
@@ -206,6 +206,30 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
 .copiado{display:block;text-align:center;font-size:.88rem;font-weight:700;color:var(--verde);min-height:1.3em}
 .cta{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:0 -16px;padding:12px 16px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--papel) 14px)}
 @media(min-width:760px){.cta{bottom:-22px;margin:0 -22px;padding:12px 22px 6px}}
+.ampliar{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;position:relative}
+.ampliar::after{content:"🔍";position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--tinta);display:grid;place-items:center;font-size:.95rem}
+.datos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.datos li{background:#fff;border:2px solid var(--tinta);border-radius:12px;padding:8px 6px;text-align:center;font-size:.8rem;line-height:1.2;color:var(--suave)}
+.datos b{display:block;font-family:var(--f-t);font-size:1.3rem;color:var(--tinta);line-height:1.1;margin-bottom:2px}
+.sub{font-size:1.15rem;margin-bottom:8px}
+.carpetas{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.carpetas li{display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--tinta);border-radius:10px;padding:6px 8px;font-size:.88rem;font-weight:700;line-height:1.2}
+.carpetas span{font-size:1.1rem}
+/* Visor a pantalla completa */
+dialog.visor{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#101311;color:#fff;overflow:hidden}
+dialog.visor::backdrop{background:#101311}
+.visor .pasar{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.visor .pasar::-webkit-scrollbar{display:none}
+.visor .pag{flex:0 0 100%;height:100%;scroll-snap-align:center;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 8px 64px}
+.visor .pag img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:4px;cursor:zoom-in}
+.visor .pag.zoom{justify-content:flex-start;align-items:flex-start}
+.visor .pag.zoom img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+@media(min-width:760px){.visor .pag.zoom img{width:150%}}
+.visor .arriba{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(#101311,rgba(16,19,17,0));z-index:2;gap:10px}
+.visor .arriba span{font-weight:700;font-size:.95rem}
+.visor .cerrar{position:static;flex:none;color:var(--tinta)}
+.visor .abajo{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));font-size:.88rem;color:#c9d2cc;z-index:2;align-items:center;background:linear-gradient(rgba(16,19,17,0),#101311 40%)}
+.visor .flecha{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.1);color:#fff;font-size:1.2rem;cursor:pointer}
 .mas{display:block;text-align:center;font-weight:700;font-size:.95rem;min-height:44px;line-height:44px}
 
 @media(prefers-reduced-motion:reduce){
@@ -237,23 +261,23 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <section id="tienda" aria-label="Productos">
       <ul class="escaparate">
         <li style="--i:0"><a class="casilla" href="#planning" style="--fondo:var(--n-azul)" data-abre="planning" data-evento="casilla_planning">
-          <span class="foto"><img src="assets/tienda/planning-1-mini.webp" alt="" width="360" height="510"><span class="ico" aria-hidden="true">📅</span></span>
+          <span class="foto"><img src="assets/tienda/planning-2-mini.webp" srcset="assets/tienda/planning-2-mini.webp 360w, assets/tienda/planning-2.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><span class="ico" aria-hidden="true">📅</span></span>
           <b>Planning hasta tu examen</b>
           <span class="precio"><strong>29&nbsp;€</strong><span class="ver">Ver</span></span></a></li>
         <li style="--i:1"><a class="casilla" href="#test" style="--fondo:var(--n-verde)" data-abre="test" data-evento="casilla_test">
-          <span class="foto"><img src="assets/tienda/test-2-mini.webp" alt="" width="360" height="510"><span class="ico" aria-hidden="true">✅</span></span>
+          <span class="foto"><img src="assets/tienda/test-2-mini.webp" srcset="assets/tienda/test-2-mini.webp 360w, assets/tienda/test-2.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><span class="ico" aria-hidden="true">✅</span></span>
           <b>Pack de test</b>
           <span class="precio"><strong>49&nbsp;€</strong><span class="ver">Ver</span></span></a></li>
         <li style="--i:2"><a class="casilla" href="#esquemas" style="--fondo:var(--n-rosa)" data-abre="esquemas" data-evento="casilla_esquemas">
-          <span class="foto"><img src="assets/tienda/esquema-2-mini.webp" alt="" width="360" height="510"><span class="ico" aria-hidden="true">🧠</span></span>
+          <span class="foto"><img src="assets/tienda/esquema-5-mini.webp" srcset="assets/tienda/esquema-5-mini.webp 360w, assets/tienda/esquema-5.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><span class="ico" aria-hidden="true">🧠</span></span>
           <b>Pack de esquemas</b>
           <span class="precio"><strong>59&nbsp;€</strong><span class="ver">Ver</span></span></a></li>
         <li style="--i:3"><a class="casilla" href="#temario" style="--fondo:var(--n-lila)" data-abre="temario" data-evento="casilla_temario">
-          <span class="foto"><img src="assets/tienda/temario-1-mini.webp" alt="" width="360" height="510"><span class="ico" aria-hidden="true">📚</span></span>
+          <span class="foto"><img src="assets/tienda/temario-2-mini.webp" srcset="assets/tienda/temario-2-mini.webp 360w, assets/tienda/temario-2.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><span class="ico" aria-hidden="true">📚</span></span>
           <b>Solo el temario</b>
           <span class="precio"><strong>149&nbsp;€</strong><span class="ver">Ver</span></span></a></li>
         <li class="li-pack" style="--i:4"><a class="casilla casilla--pack" href="#pack" data-abre="pack" data-evento="casilla_pack">
-          <span class="foto"><img src="assets/tienda/planning-1-mini.webp" alt="" width="360" height="510"><img src="assets/tienda/temario-1-mini.webp" alt="" width="360" height="510"><img src="assets/tienda/esquema-2-mini.webp" alt="" width="360" height="510"><span class="sello">Todo junto</span></span>
+          <span class="foto"><img src="assets/tienda/planning-1-mini.webp" srcset="assets/tienda/planning-1-mini.webp 360w, assets/tienda/planning-1.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><img src="assets/tienda/temario-2-mini.webp" srcset="assets/tienda/temario-2-mini.webp 360w, assets/tienda/temario-2.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><img src="assets/tienda/esquema-5-mini.webp" srcset="assets/tienda/esquema-5-mini.webp 360w, assets/tienda/esquema-5.webp 600w" sizes="(min-width:860px) 190px, 40vw" alt="" width="360" height="509"><span class="sello">Todo junto</span></span>
           <b>Pack completo: todo lo anterior + tutor 24&nbsp;h</b>
           <span class="precio"><span><strong>Desde 199,65&nbsp;€</strong><br><span class="tachado">Por separado <s>286&nbsp;€</s></span></span><span class="ver">Ver</span></span></a></li>
         <li style="--i:5"><a class="casilla casilla--otra" href="#otra" data-abre="otra" data-evento="casilla_otra">
@@ -319,7 +343,7 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
   <a class="boton boton--papel" href="#tienda" data-evento="barra_tienda" aria-label="Volver a los productos">🛍️</a>
 </div>
 
-<!-- Fichas de producto: se abren al tocar una casilla o con el enlace directo (/#planning, /#test...). -->
+<!-- FICHAS:INICIO (generadas; se abren al tocar una casilla o con /#planning, /#test...) -->
 <dialog class="ficha" id="planning" aria-labelledby="t-planning">
   <div class="panel">
     <button class="asa" type="button" data-cerrar aria-label="Cerrar"></button>
@@ -329,18 +353,18 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <p class="linea"><strong>29&nbsp;€</strong><small>con IVA</small></p>
     <p class="frase">Tu plan día a día hasta el examen, con tus horas y tu fecha.</p>
     <div class="carrusel" tabindex="0" aria-label="Páginas de ejemplo">
-      <figure><img src="assets/tienda/planning-1.webp" alt="Portada del planning con la fecha del examen, los días de plan y las fases" width="900" height="1274" loading="lazy"><figcaption>Fecha, días y fases</figcaption></figure>
-      <figure><img src="assets/tienda/planning-2.webp" alt="Tu plan en una página: horas por semana, temas y simulacros" width="900" height="1274" loading="lazy"><figcaption>Tu plan en una página</figcaption></figure>
-      <figure><img src="assets/tienda/planning-3.webp" alt="Ficha de la convocatoria: plazas, plazo y tasa" width="900" height="1274" loading="lazy"><figcaption>Tu convocatoria</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Portada: fecha, días y fases"><img src="assets/tienda/planning-1.webp" srcset="assets/tienda/planning-1.webp 600w, assets/tienda/planning-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-1-g.webp" alt="Portada del planning con la fecha del examen, los días de plan y las fases" width="600" height="849" loading="lazy"></button><figcaption>Portada: fecha, días y fases</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tu plan en una página"><img src="assets/tienda/planning-2.webp" srcset="assets/tienda/planning-2.webp 600w, assets/tienda/planning-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-2-g.webp" alt="Resumen del plan: horas por semana, temas, simulacros y veredicto" width="600" height="849" loading="lazy"></button><figcaption>Tu plan en una página</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Por qué tema empiezas"><img src="assets/tienda/planning-3.webp" srcset="assets/tienda/planning-3.webp 600w, assets/tienda/planning-3-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-3-g.webp" alt="Lista de temas con el orden en que se empiezan" width="600" height="849" loading="lazy"></button><figcaption>Por qué tema empiezas</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: La ficha de tu convocatoria"><img src="assets/tienda/planning-4.webp" srcset="assets/tienda/planning-4.webp 600w, assets/tienda/planning-4-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-4-g.webp" alt="Ficha de la convocatoria: plazas, plazo, tasa y requisitos" width="600" height="849" loading="lazy"></button><figcaption>La ficha de tu convocatoria</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Cómo funciona tu plan"><img src="assets/tienda/planning-5.webp" srcset="assets/tienda/planning-5.webp 600w, assets/tienda/planning-5-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-5-g.webp" alt="Explicación de las fases del plan y de las horas de cada una" width="600" height="849" loading="lazy"></button><figcaption>Cómo funciona tu plan</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Semana 1, día a día"><img src="assets/tienda/planning-6.webp" srcset="assets/tienda/planning-6.webp 600w, assets/tienda/planning-6-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-6-g.webp" alt="Semana 1 del plan con las tareas de cada día" width="600" height="849" loading="lazy"></button><figcaption>Semana 1, día a día</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Semana 2, día a día"><img src="assets/tienda/planning-7.webp" srcset="assets/tienda/planning-7.webp 600w, assets/tienda/planning-7-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-7-g.webp" alt="Semana 2 del plan con las tareas de cada día" width="600" height="849" loading="lazy"></button><figcaption>Semana 2, día a día</figcaption></figure>
     </div>
     <div class="puntos" aria-hidden="true"></div>
-    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE)</p>
-    <ul class="incluye">
-      <li>Qué estudiar cada día</li>
-      <li>Repasos y simulacros ya colocados</li>
-      <li>La ficha de tu convocatoria</li>
-      <li>Calendario para tu móvil</li>
-    </ul>
+    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
+    <ul class="datos"><li><b>53</b>páginas</li><li><b>📆</b>semana a semana</li><li><b>📲</b>calendario para el móvil</li></ul>
+    <ul class="incluye"><li>Qué estudiar cada día, semana a semana</li><li>Repasos y simulacros ya colocados</li><li>La ficha de tu convocatoria</li><li>Calendario para importar en el móvil</li></ul>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="PLANNING" data-evento="quiero_planning">Lo quiero</a>
       <span class="palabra">Escríbeme <b>PLANNING</b> por Instagram</span>
@@ -356,18 +380,18 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <span class="etiqueta">Oposiciones de la lista</span>
     <h2 id="t-test">✅ Pack de test</h2>
     <p class="linea"><strong>49&nbsp;€</strong><small>con IVA</small></p>
-    <p class="frase">Test de cada tema, con la trampa típica marcada.</p>
+    <p class="frase">Test de cada tema, con la trampa típica marcada y la solución explicada.</p>
     <div class="carrusel" tabindex="0" aria-label="Páginas de ejemplo">
-      <figure><img src="assets/tienda/test-2.webp" alt="Preguntas del tema 1 con la trampa típica señalada" width="900" height="1274" loading="lazy"><figcaption>Preguntas del tema 1</figcaption></figure>
-      <figure><img src="assets/tienda/test-1.webp" alt="Portada del banco de test: 53 preguntas del tema 1" width="900" height="1274" loading="lazy"><figcaption>53 preguntas solo del tema 1</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Cómo usarlo"><img src="assets/tienda/test-1.webp" srcset="assets/tienda/test-1.webp 600w, assets/tienda/test-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/test-1-g.webp" alt="Portada del banco de test del tema 1: 53 preguntas, 33 con trampa típica" width="600" height="849" loading="lazy"></button><figcaption>Cómo usarlo</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Preguntas del tema 1"><img src="assets/tienda/test-2.webp" srcset="assets/tienda/test-2.webp 600w, assets/tienda/test-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/test-2-g.webp" alt="Preguntas del tema 1 con etiquetas de trampa típica" width="600" height="849" loading="lazy"></button><figcaption>Preguntas del tema 1</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Más preguntas, con su trampa"><img src="assets/tienda/test-3.webp" srcset="assets/tienda/test-3.webp 600w, assets/tienda/test-3-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/test-3-g.webp" alt="Más preguntas del tema 1" width="600" height="849" loading="lazy"></button><figcaption>Más preguntas, con su trampa</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Soluciones: por qué no son las otras"><img src="assets/tienda/test-4.webp" srcset="assets/tienda/test-4.webp 600w, assets/tienda/test-4-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/test-4-g.webp" alt="Soluciones con el artículo, lo que dice la ley y por qué fallan las otras opciones" width="600" height="849" loading="lazy"></button><figcaption>Soluciones: por qué no son las otras</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Cada solución, con su artículo"><img src="assets/tienda/test-5.webp" srcset="assets/tienda/test-5.webp 600w, assets/tienda/test-5-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/test-5-g.webp" alt="Más soluciones explicadas del tema 1" width="600" height="849" loading="lazy"></button><figcaption>Cada solución, con su artículo</figcaption></figure>
     </div>
     <div class="puntos" aria-hidden="true"></div>
-    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE)</p>
-    <ul class="incluye">
-      <li>Banco de test por tema</li>
-      <li>Trampas típicas señaladas</li>
-      <li>Solución con su artículo</li>
-    </ul>
+    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
+    <ul class="datos"><li><b>53</b>preguntas solo del tema 1</li><li><b>45</b>temas</li><li><b>1.865</b>páginas de test</li></ul>
+    <ul class="incluye"><li>Banco de test de cada tema</li><li>Trampas típicas señaladas</li><li>Solución con su artículo</li><li>Por qué no son las otras opciones</li></ul>
     <p class="lista-op"><b>Disponible para:</b>Guardia Civil · Administrativo del Estado (AGE) · Agentes de Hacienda · TIC Junta de Andalucía</p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="TEST" data-evento="quiero_test">Lo quiero</a>
@@ -384,19 +408,19 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <span class="etiqueta">Oposiciones de la lista</span>
     <h2 id="t-esquemas">🧠 Pack de esquemas</h2>
     <p class="linea"><strong>59&nbsp;€</strong><small>con IVA</small></p>
-    <p class="frase">Cada tema en esquemas, para repasar rápido.</p>
+    <p class="frase">Cada tema en esquemas, para repasar rápido y no confundir datos.</p>
     <div class="carrusel" tabindex="0" aria-label="Páginas de ejemplo">
-      <figure><img src="assets/tienda/esquema-2.webp" alt="Tablero de cifras del tema 1" width="900" height="1274" loading="lazy"><figcaption>Tablero de cifras</figcaption></figure>
-      <figure><img src="assets/tienda/esquema-1.webp" alt="Fichas de órganos y estructura de la Constitución" width="900" height="1274" loading="lazy"><figcaption>Fichas de órganos</figcaption></figure>
-      <figure><img src="assets/tienda/esquema-3.webp" alt="Repaso: lo que cae en el test y sus trampas" width="900" height="1274" loading="lazy"><figcaption>Lo que cae y sus trampas</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Fichas de órganos"><img src="assets/tienda/esquema-1.webp" srcset="assets/tienda/esquema-1.webp 600w, assets/tienda/esquema-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-1-g.webp" alt="Fichas de órganos y estructura de la Constitución" width="600" height="849" loading="lazy"></button><figcaption>Fichas de órganos</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Esto o aquello"><img src="assets/tienda/esquema-2.webp" srcset="assets/tienda/esquema-2.webp 600w, assets/tienda/esquema-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-2-g.webp" alt="Tabla de lo que más se confunde, frente a frente" width="600" height="849" loading="lazy"></button><figcaption>Esto o aquello</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Quién hace qué"><img src="assets/tienda/esquema-3.webp" srcset="assets/tienda/esquema-3.webp 600w, assets/tienda/esquema-3-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-3-g.webp" alt="Tablas de alarma, excepción y sitio y de quién acude al Tribunal Constitucional" width="600" height="849" loading="lazy"></button><figcaption>Quién hace qué</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Listas cerradas y excepciones"><img src="assets/tienda/esquema-4.webp" srcset="assets/tienda/esquema-4.webp 600w, assets/tienda/esquema-4-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-4-g.webp" alt="Listas cerradas y reglas con sus excepciones" width="600" height="849" loading="lazy"></button><figcaption>Listas cerradas y excepciones</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tablero de cifras"><img src="assets/tienda/esquema-5.webp" srcset="assets/tienda/esquema-5.webp 600w, assets/tienda/esquema-5-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-5-g.webp" alt="Tablero con las cifras del tema 1" width="600" height="849" loading="lazy"></button><figcaption>Tablero de cifras</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Lo que cae en el test y sus trampas"><img src="assets/tienda/esquema-6.webp" srcset="assets/tienda/esquema-6.webp 600w, assets/tienda/esquema-6-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-6-g.webp" alt="Repaso final con lo que cae en el test y las trampas típicas" width="600" height="849" loading="lazy"></button><figcaption>Lo que cae en el test y sus trampas</figcaption></figure>
     </div>
     <div class="puntos" aria-hidden="true"></div>
-    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE)</p>
-    <ul class="incluye">
-      <li>Órganos, cifras y plazos</li>
-      <li>Lo que más se confunde, frente a frente</li>
-      <li>Las trampas del test</li>
-    </ul>
+    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
+    <ul class="datos"><li><b>6</b>páginas el tema 1</li><li><b>45</b>temas</li><li><b>292</b>páginas de esquemas</li></ul>
+    <ul class="incluye"><li>Órganos, cifras y plazos</li><li>Lo que más se confunde, frente a frente</li><li>Listas cerradas y excepciones</li><li>Las trampas del test</li></ul>
     <p class="lista-op"><b>Disponible para:</b>Guardia Civil · Administrativo del Estado (AGE) · Agentes de Hacienda · TIC Junta de Andalucía</p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="ESQUEMAS" data-evento="quiero_esquemas">Lo quiero</a>
@@ -413,19 +437,19 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <span class="etiqueta">Oposiciones de la lista</span>
     <h2 id="t-temario">📚 Solo el temario</h2>
     <p class="linea"><strong>149&nbsp;€</strong><small>con IVA</small></p>
-    <p class="frase">Tu temario completo, desde el BOE vigente.</p>
+    <p class="frase">Tu temario completo, tema a tema, desde el BOE vigente.</p>
     <div class="carrusel" tabindex="0" aria-label="Páginas de ejemplo">
-      <figure><img src="assets/tienda/temario-1.webp" alt="Inicio del tema 1: índice, programa y cómo lo preguntan en el examen" width="900" height="1274" loading="lazy"><figcaption>Cómo lo preguntan</figcaption></figure>
-      <figure><img src="assets/tienda/temario-2.webp" alt="Desarrollo del tema con palabras clave en colores" width="900" height="1274" loading="lazy"><figcaption>Claves en colores</figcaption></figure>
-      <figure><img src="assets/tienda/temario-3.webp" alt="Desarrollo con avisos de lo que más se confunde" width="900" height="1274" loading="lazy"><figcaption>Avisos de confusiones</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Portada de cada tema"><img src="assets/tienda/temario-1.webp" srcset="assets/tienda/temario-1.webp 600w, assets/tienda/temario-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-1-g.webp" alt="Portada del tema 1, la Constitución Española de 1978" width="600" height="849" loading="lazy"></button><figcaption>Portada de cada tema</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Índice y cómo lo preguntan"><img src="assets/tienda/temario-2.webp" srcset="assets/tienda/temario-2.webp 600w, assets/tienda/temario-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-2-g.webp" alt="Primera página: índice, lo que dice el programa y cómo lo preguntan en el examen" width="600" height="849" loading="lazy"></button><figcaption>Índice y cómo lo preguntan</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: El tema en 30 segundos"><img src="assets/tienda/temario-3.webp" srcset="assets/tienda/temario-3.webp 600w, assets/tienda/temario-3-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-3-g.webp" alt="Resumen del tema y esquema del apartado, con claves en colores" width="600" height="849" loading="lazy"></button><figcaption>El tema en 30 segundos</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tablas para no confundir"><img src="assets/tienda/temario-4.webp" srcset="assets/tienda/temario-4.webp 600w, assets/tienda/temario-4-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-4-g.webp" alt="Tablas de alarma, excepción y sitio dentro del tema" width="600" height="849" loading="lazy"></button><figcaption>Tablas para no confundir</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: La chuleta del tema"><img src="assets/tienda/temario-5.webp" srcset="assets/tienda/temario-5.webp 600w, assets/tienda/temario-5-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-5-g.webp" alt="Chuleta del tema 1 con las claves y los datos" width="600" height="849" loading="lazy"></button><figcaption>La chuleta del tema</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Todos los datos clave"><img src="assets/tienda/temario-6.webp" srcset="assets/tienda/temario-6.webp 600w, assets/tienda/temario-6-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-6-g.webp" alt="Tabla con todos los datos clave del tema 1" width="600" height="849" loading="lazy"></button><figcaption>Todos los datos clave</figcaption></figure>
     </div>
     <div class="puntos" aria-hidden="true"></div>
-    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE)</p>
-    <ul class="incluye">
-      <li>Solo lo que entra en tu oposición</li>
-      <li>Cómo lo preguntan en el examen</li>
-      <li>Claves y excepciones en colores</li>
-    </ul>
+    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
+    <ul class="datos"><li><b>45</b>temas</li><li><b>46</b>páginas el tema 1</li><li><b>2.456</b>páginas en total</li></ul>
+    <ul class="incluye"><li>Solo lo que entra en tu oposición</li><li>Cómo lo preguntan en el examen</li><li>Claves y excepciones en colores</li><li>Chuleta y datos clave al final de cada tema</li></ul>
     <p class="lista-op"><b>Disponible para:</b>Guardia Civil · Administrativo del Estado (AGE) · Agentes de Hacienda · TIC Junta de Andalucía</p>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="TEMARIO" data-evento="quiero_temario">Lo quiero</a>
@@ -442,21 +466,25 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <span class="etiqueta">Para cualquier oposición</span>
     <h2 id="t-pack">🎒 Pack completo</h2>
     <p class="linea"><strong>Desde 199,65&nbsp;€</strong><small>con IVA · 1 pago o 3 con Klarna · por separado, 286&nbsp;€</small></p>
-    <p class="frase">Todo junto y hecho para ti, de 0 a 100.</p>
+    <p class="frase">Todo junto y hecho para ti, de 0 a 100. Así es el pack de Administrativo del Estado (AGE):</p>
     <div class="carrusel" tabindex="0" aria-label="Páginas de ejemplo">
-      <figure><img src="assets/tienda/planning-1.webp" alt="Portada del planning" width="900" height="1274" loading="lazy"><figcaption>Tu planning</figcaption></figure>
-      <figure><img src="assets/tienda/temario-1.webp" alt="Inicio de un tema del temario" width="900" height="1274" loading="lazy"><figcaption>Tu temario</figcaption></figure>
-      <figure><img src="assets/tienda/esquema-2.webp" alt="Tablero de cifras de los esquemas" width="900" height="1274" loading="lazy"><figcaption>Tus esquemas</figcaption></figure>
-      <figure><img src="assets/tienda/test-2.webp" alt="Preguntas del banco de test" width="900" height="1274" loading="lazy"><figcaption>Tus test</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tu planning"><img src="assets/tienda/planning-1.webp" srcset="assets/tienda/planning-1.webp 600w, assets/tienda/planning-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/planning-1-g.webp" alt="Portada del planning" width="600" height="849" loading="lazy"></button><figcaption>Tu planning</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tu temario"><img src="assets/tienda/temario-2.webp" srcset="assets/tienda/temario-2.webp 600w, assets/tienda/temario-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/temario-2-g.webp" alt="Primera página de un tema del temario" width="600" height="849" loading="lazy"></button><figcaption>Tu temario</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tus esquemas"><img src="assets/tienda/esquema-5.webp" srcset="assets/tienda/esquema-5.webp 600w, assets/tienda/esquema-5-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/esquema-5-g.webp" alt="Tablero de cifras de los esquemas" width="600" height="849" loading="lazy"></button><figcaption>Tus esquemas</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tus test"><img src="assets/tienda/test-2.webp" srcset="assets/tienda/test-2.webp 600w, assets/tienda/test-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/test-2-g.webp" alt="Preguntas del banco de test" width="600" height="849" loading="lazy"></button><figcaption>Tus test</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Tarjetas de repaso para recortar"><img src="assets/tienda/tarjetas-1.webp" srcset="assets/tienda/tarjetas-1.webp 600w, assets/tienda/tarjetas-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/tarjetas-1-g.webp" alt="Tarjetas de repaso con pregunta y respuesta" width="600" height="849" loading="lazy"></button><figcaption>Tarjetas de repaso para recortar</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Simulacros con el tiempo real"><img src="assets/tienda/simulacros-1.webp" srcset="assets/tienda/simulacros-1.webp 600w, assets/tienda/simulacros-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/simulacros-1-g.webp" alt="Portada de los simulacros: 4 simulacros, 70 preguntas, 100 minutos" width="600" height="849" loading="lazy"></button><figcaption>Simulacros con el tiempo real</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Simulacro 1"><img src="assets/tienda/simulacros-2.webp" srcset="assets/tienda/simulacros-2.webp 600w, assets/tienda/simulacros-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/simulacros-2-g.webp" alt="Preguntas del simulacro 1" width="600" height="849" loading="lazy"></button><figcaption>Simulacro 1</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Los temas que más caen"><img src="assets/tienda/caen-1.webp" srcset="assets/tienda/caen-1.webp 600w, assets/tienda/caen-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/caen-1-g.webp" alt="Ranking de los temas que más caen en 8 exámenes oficiales" width="600" height="849" loading="lazy"></button><figcaption>Los temas que más caen</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Cuánto cae cada tema, año a año"><img src="assets/tienda/caen-2.webp" srcset="assets/tienda/caen-2.webp 600w, assets/tienda/caen-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/caen-2-g.webp" alt="Tabla de preguntas por tema y año" width="600" height="849" loading="lazy"></button><figcaption>Cuánto cae cada tema, año a año</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Técnicas de memoria"><img src="assets/tienda/guias-1.webp" srcset="assets/tienda/guias-1.webp 600w, assets/tienda/guias-1-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/guias-1-g.webp" alt="Guía de técnicas de memoria" width="600" height="849" loading="lazy"></button><figcaption>Técnicas de memoria</figcaption></figure>
+      <figure><button type="button" class="ampliar" aria-label="Ampliar: Prompts para estudiar con IA"><img src="assets/tienda/guias-2.webp" srcset="assets/tienda/guias-2.webp 600w, assets/tienda/guias-2-g.webp 1200w" sizes="(min-width:760px) 360px, 80vw" data-grande="assets/tienda/guias-2-g.webp" alt="Guía con prompts para estudiar con IA" width="600" height="849" loading="lazy"></button><figcaption>Prompts para estudiar con IA</figcaption></figure>
     </div>
     <div class="puntos" aria-hidden="true"></div>
-    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE)</p>
-    <ul class="incluye">
-      <li>Temario, esquemas, test y planning</li>
-      <li>Exámenes y temas que más caen</li>
-      <li>3 meses de Copo, tutor 24&nbsp;h</li>
-      <li>Tu arranque en 72 horas</li>
-    </ul>
+    <p class="ejemplo-de">Ejemplo real · Administrativo del Estado (AGE) · toca una página para verla en grande</p>
+    <ul class="datos"><li><b>2.456</b>págs. de temario</li><li><b>1.865</b>págs. de test</li><li><b>292</b>págs. de esquemas</li><li><b>212</b>págs. de tarjetas</li><li><b>4</b>simulacros de 70 preguntas</li><li><b>6</b>exámenes oficiales con plantilla</li></ul>
+    <h3 class="sub">Lo que te llega</h3>
+    <ul class="carpetas"><li><span aria-hidden="true">📅</span>Tu plan y el calendario</li><li><span aria-hidden="true">📚</span>Cada tema: temario, esquema y test</li><li><span aria-hidden="true">🃏</span>Tarjetas de repaso</li><li><span aria-hidden="true">⏱️</span>Simulacros</li><li><span aria-hidden="true">📝</span>Exámenes de otros años</li><li><span aria-hidden="true">📈</span>Temas que más caen</li><li><span aria-hidden="true">🧭</span>Guías de estudio</li><li><span aria-hidden="true">🖨️</span>Todo junto para imprimir</li><li><span aria-hidden="true">🤖</span>3 meses de Copo, tutor 24&nbsp;h</li></ul>
     <div class="cta">
       <a class="boton boton--rojo boton--ancho" href="https://ig.me/m/parrilla_opos" data-palabra="PACK" data-evento="quiero_pack">Lo quiero</a>
       <span class="palabra">Escríbeme <b>PACK</b> por Instagram</span>
@@ -465,7 +493,6 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     <a class="mas" href="/pack" data-ref data-evento="ver_pack">Ver el pack al detalle →</a>
   </div>
 </dialog>
-
 <dialog class="ficha" id="otra" aria-labelledby="t-otra">
   <div class="panel">
     <button class="asa" type="button" data-cerrar aria-label="Cerrar"></button>
@@ -479,6 +506,12 @@ dialog.ficha.cierra::backdrop{opacity:0;transition:opacity .22s}
     </div>
     <a class="mas" href="mailto:parrilla38apps@gmail.com?subject=Necesito%20algo%20para%20mi%20oposici%C3%B3n" data-evento="otra_correo_ficha">O escríbeme por correo</a>
   </div>
+</dialog>
+
+<dialog class="visor" id="visor" aria-label="Página de ejemplo en grande">
+  <div class="arriba"><span id="visor-pie"></span><button class="cerrar" type="button" data-cerrar-visor aria-label="Cerrar">✕</button></div>
+  <div class="pasar" id="visor-pasar"></div>
+  <div class="abajo"><button class="flecha" type="button" data-mueve="-1" aria-label="Página anterior">‹</button><span><span id="visor-cuenta"></span><small class="toca"> · toca para acercar</small></span><button class="flecha" type="button" data-mueve="1" aria-label="Página siguiente">›</button></div>
 </dialog>
 
 <script>
@@ -523,6 +556,25 @@ document.addEventListener('click',function(e){var el=e.target.closest&&e.target.
   // Enlace directo desde una historia: parrillaopos.es/#test abre la ficha del test.
   var h=location.hash.slice(1);if(h)abrir(h,true);
   window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if(id&&(!abierta||abierta.id!==id))abrir(id,true);});
+})();
+
+// Visor a pantalla completa: toca una página del carrusel para verla en grande; doble toque o clic para acercar.
+(function(){
+  var v=document.getElementById('visor'),pasar=document.getElementById('visor-pasar'),pie=document.getElementById('visor-pie'),cuenta=document.getElementById('visor-cuenta'),lista=[];
+  if(!v||typeof v.showModal!=='function')return;
+  function actual(){return Math.round(pasar.scrollLeft/pasar.clientWidth);}
+  function pinta(){var i=actual();if(!lista[i])return;pie.textContent=lista[i].pie;cuenta.textContent=(i+1)+' de '+lista.length;}
+  document.querySelectorAll('.carrusel').forEach(function(c){c.querySelectorAll('.ampliar').forEach(function(b,i){b.addEventListener('click',function(){
+    lista=[].map.call(c.querySelectorAll('figure'),function(f){var im=f.querySelector('img');return{src:im?im.getAttribute('data-grande'):'',alt:im?im.alt:'',pie:f.querySelector('figcaption').textContent};});
+    pasar.innerHTML='';lista.forEach(function(p){var d=document.createElement('div');d.className='pag';var im=document.createElement('img');im.src=p.src;im.alt=p.alt;
+      im.addEventListener('error',function(){d.textContent='No se pudo cargar esta página. Pídemela por Instagram y te la envío.';});
+      im.addEventListener('click',function(){d.classList.toggle('zoom');});d.appendChild(im);pasar.appendChild(d);});
+    v.showModal();pasar.scrollLeft=i*pasar.clientWidth;pinta();evento('visor_ampliar');});});});
+  pasar.addEventListener('scroll',pinta,{passive:true});
+  v.querySelectorAll('[data-mueve]').forEach(function(b){b.addEventListener('click',function(){pasar.scrollTo({left:(actual()+Number(b.getAttribute('data-mueve')))*pasar.clientWidth,behavior:'smooth'});});});
+  v.querySelector('[data-cerrar-visor]').addEventListener('click',function(){v.close();});
+  v.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pasar.scrollTo({left:(actual()+(e.key==='ArrowRight'?1:-1))*pasar.clientWidth,behavior:'smooth'});}});
+  v.addEventListener('close',function(){pasar.innerHTML='';});
 })();
 
 // «Lo quiero»: copia la palabra del producto para pegarla en el chat de Instagram.
