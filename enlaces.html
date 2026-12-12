@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parrilla · ¿En qué punto estás?</title>
-<meta name="description" content="Los enlaces de Parrilla (@parrilla_opos): Coposita, el tutor 24 horas, el temario para tu oposición y mis redes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parrilla_Opos · ¿En qué punto estás?</title>
+<meta name="description" content="Los enlaces de Parrilla_Opos (@parrilla_opos): planning, test, esquemas, temario, pack completo, Coposita y el tutor 24 horas.">
 <meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#2b6e4f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,61 +17,244 @@
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(assets/fuentes/schibsted-latin.woff2) format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(assets/fuentes/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(assets/fuentes/schibsted-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
-:root{--tinta:#16161a;--suave:#44464e;--papel:#fbfbf7;--renglon:#cfd6e0;--mesa:#2b6e4f;--rojo:#ff3b30;--azul:#2d5bff;--verde:#27b073;
-  --n-amarillo:#fff0a8;--n-rosa:#ffd1e3;--n-verde:#cdf3dd;--n-azul:#d5e0ff;
-  --f-t:"Bricolage Grotesque",system-ui,sans-serif;--f-x:"Schibsted Grotesk",system-ui,sans-serif;--f-m:"Segoe Print","Bradley Hand","Segoe Script",cursive}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--f-x);color:var(--tinta);line-height:1.5;background:var(--mesa) radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/18px 18px;padding:14px;min-height:100vh}
+:root{
+  --tinta:#16161a;
+  --suave:#464852;
+  --papel:#fbfbf7;
+  --papel-suave:#f4f3ec;
+  --renglon:#d7dde6;
+  --mesa:#2b6e4f;
+  --amarillo:#f4c430;
+  --verde:#27b073;
+  --verde-osc:#16794d;
+  --rosa:#ff5c9d;
+  --naranja:#ff6b3d;
+  --azul:#2d5bff;
+  --rojo-osc:#c9241b;
+  --n-amarillo:#fff0a8;
+  --n-rosa:#ffd1e3;
+  --n-verde:#cdf3dd;
+  --n-azul:#d5e0ff;
+  --n-naranja:#ffd9c7;
+  --n-lila:#e6ddff;
+  --f-t:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-x:"Schibsted Grotesk",system-ui,sans-serif;
+  --f-m:"Segoe Print","Bradley Hand","Segoe Script",cursive;
+  --muelle:cubic-bezier(.22,1,.36,1);
+  --rebote:cubic-bezier(.34,1.45,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{
+  font-family:var(--f-x);color:var(--tinta);line-height:1.5;font-size:1.0625rem;
+  background:var(--mesa) radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/18px 18px;
+  padding:10px 10px 30px;min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+@media(min-width:640px){body{padding:26px 20px 44px}}
+img{max-width:100%;display:block}
 a{color:inherit}
-.hoja{max-width:520px;margin:0 auto;background:var(--papel) repeating-linear-gradient(transparent 0 27px,var(--renglon) 27px 28px);border-radius:6px 6px 18px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);position:relative;overflow:hidden}
-.hoja::before{content:"";position:absolute;top:0;bottom:0;left:22px;width:2px;background:rgba(255,59,48,.45)}
-.anillas{height:30px;background:radial-gradient(circle at 50% 60%,var(--mesa) 7px,transparent 8px) 0 0/44px 30px repeat-x;border-bottom:2px dashed rgba(0,0,0,.12)}
-.dentro{padding:26px 22px 34px 40px;position:relative}
-.yo{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.yo img{width:84px;height:84px;object-fit:cover;object-position:center 20%;border-radius:50%;border:3px solid var(--tinta);background:#fff;flex:none}
-.yo h1{font-family:var(--f-t);font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
-.yo p{color:var(--suave);font-size:1rem}
-.paso{display:flex;align-items:center;gap:10px;font-family:var(--f-t);font-weight:800;font-size:1.15rem;margin:0 0 12px}
-.paso i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-size:1rem}
-.lista{list-style:none;display:grid;gap:14px;margin-bottom:30px}
-.enlace{display:block;text-decoration:none;border:2.5px solid var(--tinta);border-radius:14px;padding:16px 16px 14px;box-shadow:4px 4px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
-.enlace:hover,.enlace:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
-.enlace:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-.enlace b{display:block;font-family:var(--f-t);font-size:1.3rem;line-height:1.2}
-.enlace .txt{display:block;font-size:1rem;color:#2c2d33;margin-top:4px}
-.sello{display:inline-block;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--tinta);color:#fff;padding:.25rem .6rem;border-radius:6px;margin:0 0 8px}
-.accion{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:var(--tinta);color:#fff;font-weight:800;font-size:1.05rem;border-radius:10px;padding:.75rem 1rem;min-height:48px}
-.accion::after{content:"→";font-size:1.3rem;line-height:1}
-.e-rojo{background:#d62b20;color:#fff}.e-rojo .txt{color:#fff}
-.e-rojo .sello,.e-rojo .accion{background:#fff;color:var(--tinta)}
-.e1{background:var(--n-amarillo)}.e2{background:var(--n-verde)}.e3{background:var(--n-azul)}
-.simple{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px}
-.simple b{font-size:1.12rem}
-.simple::after{content:"→";font-weight:800;font-size:1.3rem}
-.redes{list-style:none;display:grid;gap:10px}
-.redes a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;text-decoration:none;background:#fff;border:2px solid var(--tinta);border-radius:12px;padding:10px 14px;font-size:1rem}
-.redes a::after{content:"→";font-weight:800;font-size:1.2rem}
-.redes b{font-family:var(--f-t);font-size:1.08rem}
-.redes span{color:var(--suave);font-size:.95rem}
-.pie{max-width:520px;margin:16px auto 0;color:#e2efe7;font-size:.85rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-.pie a{color:#fff}
-.pregunta{font-family:var(--f-t);font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
-.ayuda{color:var(--suave);font-size:1rem;margin:0 0 16px}
-.opciones{list-style:none;display:grid;gap:12px;margin-bottom:22px}
-.opcion{width:100%;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--tinta);background:#fff;border:2.5px solid var(--tinta);border-radius:14px;padding:14px 16px;min-height:64px;box-shadow:4px 4px 0 var(--tinta);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
-.opcion:hover,.opcion:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
-.opcion:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-.opcion[aria-pressed="true"]{background:var(--n-amarillo)}
-.opcion .ico{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;font-size:1.25rem;background:var(--papel)}
-.opcion b{display:block;font-family:var(--f-t);font-size:1.15rem;line-height:1.2}
-.opcion small{display:block;color:var(--suave);font-size:1rem;margin-top:2px}
-.resultado{margin:0 0 30px;scroll-margin-top:12px}
+button{font:inherit;color:inherit}
+svg{display:block;flex:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.svg-ico{width:18px;height:18px}
+
+/* La hoja de cuaderno */
+.hoja{
+  max-width:580px;margin:0 auto;
+  background:var(--papel) repeating-linear-gradient(transparent 0 27px,var(--renglon) 27px 28px);
+  border-radius:8px 8px 20px 20px;
+  box-shadow:0 32px 64px -22px rgba(0,0,0,.52),0 0 0 2px rgba(22,22,26,.12);
+  position:relative;overflow:hidden;
+}
+.hoja::before{content:"";position:absolute;top:0;bottom:0;left:18px;width:2px;background:rgba(201,36,27,.36);pointer-events:none}
+@media(min-width:640px){.hoja::before{left:30px}}
+.anillas{
+  height:26px;
+  background:radial-gradient(circle at 50% 60%,var(--mesa) 6px,transparent 7px) 0 0/40px 26px repeat-x;
+  border-bottom:2px dashed rgba(22,22,26,.12);
+}
+.dentro{padding:16px 14px 32px 28px;position:relative}
+@media(min-width:640px){.dentro{padding:22px 32px 40px 48px}}
+
+/* Cabecera unificada */
+.cabecera{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed rgba(22,22,26,.12);
+}
+.marca{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--f-t);font-weight:800;font-size:1.12rem;text-decoration:none;letter-spacing:-.02em;
+}
+.marca i{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--tinta);color:var(--amarillo);box-shadow:2.5px 2.5px 0 var(--rojo-osc);flex:none;
+}
+.btn-tienda{
+  display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;
+  text-decoration:none;border:2px solid var(--tinta);border-radius:10px;
+  padding:.42rem .75rem;background:#fff;box-shadow:3px 3px 0 var(--tinta);min-height:40px;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn-tienda:hover{background:var(--n-amarillo);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinta)}
+
+/* Perfil y contexto de red (/ig o /tt) */
+.yo{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.yo img{
+  width:72px;height:72px;object-fit:cover;object-position:center 20%;
+  border-radius:50%;border:2.5px solid var(--tinta);background:#fff;flex:none;
+  box-shadow:3px 3px 0 var(--tinta);
+}
+.yo-origen{
+  display:inline-block;font-family:var(--f-m);font-size:.92rem;color:var(--azul);
+  transform:rotate(-1.5deg);margin-bottom:2px;
+}
+.yo h1{font-family:var(--f-t);font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.1;letter-spacing:-.025em}
+.yo p{color:var(--suave);font-size:.94rem;margin-top:2px;line-height:1.35}
+
+/* Selector principal «¿En qué punto estás?» (2 toques máximo) */
+.selector{margin-bottom:24px}
+.pregunta{font-family:var(--f-t);font-size:clamp(1.38rem,5.4vw,1.65rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:4px}
+.ayuda{color:var(--suave);font-size:.94rem;margin-bottom:12px}
+.opciones{list-style:none;display:grid;gap:10px;margin-bottom:16px}
+.opcion{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  background:#fff;border:2.5px solid var(--tinta);border-radius:14px;
+  padding:12px 14px;min-height:64px;box-shadow:4px 4px 0 var(--tinta);cursor:pointer;
+  transition:transform .16s var(--rebote),box-shadow .16s,background .16s;
+}
+.opcion:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+.opcion:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--tinta)}
+.opcion[aria-pressed="true"]{background:var(--n-amarillo);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
+.opcion .ico{
+  flex:none;width:40px;height:40px;border-radius:10px;border:2px solid var(--tinta);
+  display:grid;place-items:center;background:var(--ic,var(--n-azul));color:var(--tinta);
+}
+.opcion b{display:block;font-family:var(--f-t);font-size:1.08rem;line-height:1.18}
+.opcion small{display:block;color:var(--suave);font-size:.9rem;margin-top:1px;line-height:1.28}
+.opcion .flecha-op{margin-left:auto;font-weight:800;font-size:1.15rem;color:var(--suave);flex:none}
+.opcion[aria-pressed="true"] .flecha-op{color:var(--tinta)}
+
+/* Tarjeta recomendada */
+.resultado{margin:14px 0 6px;scroll-margin-top:12px;animation:sube .32s var(--muelle)}
 .resultado[hidden]{display:none}
-.resultado .para{font-family:var(--f-m);color:var(--azul);font-size:1.15rem;margin:0 0 10px}
-.otra{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:12px;font-weight:700;color:var(--tinta);min-height:44px;line-height:1.4;padding:6px 8px}
-.separa{border:0;border-top:2px dashed rgba(0,0,0,.18);margin:6px 0 24px}
-.todo{font-family:var(--f-t);font-weight:800;font-size:1.15rem;margin:0 0 12px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+.resultado .para{
+  font-family:var(--f-m);color:var(--azul);font-size:1.04rem;
+  display:inline-block;transform:rotate(-1deg);margin-bottom:8px;
+}
+.rec-card{
+  display:block;text-decoration:none;border:2.5px solid var(--tinta);border-radius:18px;
+  overflow:hidden;box-shadow:5px 5px 0 var(--tinta);background:#fff;
+  transition:transform .18s var(--rebote),box-shadow .18s;
+}
+.rec-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--tinta)}
+.rec-foto{position:relative;aspect-ratio:16/9;border-bottom:2px solid var(--tinta);overflow:hidden;background:var(--fondo,var(--n-azul))}
+.rec-foto img{width:100%;height:100%;object-fit:cover}
+.rec-foto .sello{
+  position:absolute;top:10px;left:10px;background:var(--amarillo);color:var(--tinta);
+  border:1.5px solid var(--tinta);border-radius:7px;padding:2px 8px;
+  font-size:.76rem;font-weight:800;box-shadow:2px 2px 0 var(--tinta);
+}
+.rec-cuerpo{padding:14px 16px 16px}
+.rec-cuerpo b{display:block;font-family:var(--f-t);font-size:1.28rem;line-height:1.15;margin-bottom:4px}
+.rec-cuerpo .txt{display:block;font-size:.95rem;color:#2c2d33;line-height:1.42}
+.rec-accion{
+  display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+  background:var(--tinta);color:#fff;font-weight:800;font-size:1rem;
+  border-radius:11px;padding:.72rem 1rem;min-height:48px;
+}
+.rec-accion::after{content:"→";font-size:1.25rem;line-height:1}
+.rec-card--rojo{background:var(--rojo-osc);color:#fff}
+.rec-card--rojo .rec-cuerpo .txt{color:rgba(255,255,255,.94)}
+.rec-card--rojo .rec-accion{background:#fff;color:var(--tinta)}
+.rec-card--verde{background:var(--n-verde)}
+.rec-card--azul{background:var(--n-azul)}
+.rec-card--amarillo{background:var(--n-amarillo)}
+.rec-sello-inline{
+  display:inline-block;font-size:.75rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.04em;background:var(--tinta);color:#fff;padding:.2rem .55rem;
+  border-radius:6px;margin-bottom:8px;
+}
+.otra{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  margin-top:8px;font-weight:700;font-size:.94rem;color:var(--tinta);
+  min-height:44px;line-height:1.35;padding:6px 8px;text-decoration-color:var(--rojo-osc);
+}
+
+/* Separador y bloque directo a tienda */
+.separa{border:0;border-top:2px dashed rgba(22,22,26,.16);margin:20px 0 22px}
+.sec-titulo{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;
+}
+.sec-titulo h2{font-family:var(--f-t);font-size:1.22rem;letter-spacing:-.02em}
+.sec-titulo a{font-size:.86rem;font-weight:800;color:var(--azul);text-decoration:none}
+.sec-titulo a:hover{text-decoration:underline}
+
+/* Mini-escaparate ilustrado (igual que la portada) */
+.mini-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.mini-card{
+  display:flex;flex-direction:column;height:100%;text-decoration:none;
+  border:2px solid var(--tinta);border-radius:14px;overflow:hidden;
+  background:#fff;box-shadow:3.5px 3.5px 0 var(--tinta);
+  transition:transform .16s var(--rebote),box-shadow .16s;
+}
+.mini-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tinta)}
+.mini-foto{position:relative;aspect-ratio:4/3;border-bottom:2px solid var(--tinta);overflow:hidden;background:var(--fondo,var(--n-azul))}
+.mini-foto img{width:100%;height:100%;object-fit:cover}
+.mini-cuerpo{display:flex;flex-direction:column;flex:1;padding:9px 10px 10px;gap:3px}
+.mini-cuerpo b{font-family:var(--f-t);font-size:.98rem;line-height:1.15}
+.mini-pie{margin-top:auto;padding-top:5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mini-pie strong{font-family:var(--f-t);font-size:1rem;line-height:1.1}
+.mini-pie span{font-size:.74rem;font-weight:800;background:var(--tinta);color:#fff;border-radius:7px;padding:3px 7px;white-space:nowrap;flex:none}
+
+.mini-li-span{grid-column:span 2}
+.mini-card--pack{background:var(--rojo-osc);color:#fff;display:grid;grid-template-columns:116px 1fr;align-items:stretch}
+.mini-card--pack .mini-foto{aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--tinta);min-height:108px;background:#ff8f7d}
+.mini-card--pack .mini-cuerpo{padding:11px 12px;justify-content:center}
+.mini-card--pack b{font-size:1.04rem}
+.mini-card--pack small{font-size:.82rem;color:rgba(255,255,255,.92);line-height:1.28}
+.mini-card--pack .mini-pie strong{font-size:.96rem}
+.mini-card--pack .mini-pie span{background:#fff;color:var(--tinta)}
+
+.mini-card--otra{background:var(--n-amarillo);display:grid;grid-template-columns:110px 1fr;align-items:stretch}
+.mini-card--otra .mini-foto{aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--tinta);min-height:92px;background:var(--n-amarillo)}
+.mini-card--otra .mini-cuerpo{padding:10px 12px;justify-content:center}
+.mini-card--otra small{font-size:.82rem;color:var(--suave);line-height:1.28}
+
+/* Gratis y Copo */
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.chip{
+  display:flex;flex-direction:column;gap:4px;text-decoration:none;
+  border:2px solid var(--tinta);border-radius:14px;padding:12px;
+  font-weight:800;font-size:.96rem;box-shadow:3.5px 3.5px 0 var(--tinta);
+  transition:transform .15s,box-shadow .15s;
+}
+.chip:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tinta)}
+.chip-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.chip small{font-weight:600;color:var(--suave);font-size:.82rem;line-height:1.3}
+.chip--verde{background:var(--n-verde)}.chip--azul{background:var(--n-azul)}
+
+/* Redes */
+.redes{list-style:none;display:grid;gap:9px}
+.redes a{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;
+  text-decoration:none;background:#fff;border:2px solid var(--tinta);border-radius:12px;
+  padding:9px 13px;font-size:.96rem;box-shadow:3px 3px 0 var(--tinta);
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.redes a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinta);background:var(--n-amarillo)}
+.redes-izq{display:inline-flex;align-items:center;gap:10px}
+.redes b{font-family:var(--f-t);font-size:1.02rem}
+.redes .handle{color:var(--suave);font-size:.9rem}
+.redes .flecha{font-weight:800;font-size:1.15rem}
+
+.pie{
+  max-width:580px;margin:14px auto 0;color:#e2efe7;font-size:.86rem;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+}
+.pie a{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -78,120 +262,261 @@ a{color:inherit}
 <body>
 <div class="hoja">
   <div class="anillas" aria-hidden="true"></div>
-  <main class="dentro">
-    <header class="yo">
-      <img src="assets/yo-busto.jpg" alt="Parrilla, con pasamontañas negro" width="464" height="520">
-      <div>
-        <h1>Parrilla</h1>
-        <p>Te ayudo a preparar tu oposición, con método y con IA.</p>
-      </div>
+  <div class="dentro">
+
+    <header class="cabecera">
+      <a class="marca" href="/" data-ref>
+        <i><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></i>
+        <span>Parrilla_Opos</span>
+      </a>
+      <a class="btn-tienda" href="/" data-ref data-evento="enlaces_ir_tienda">Ver tienda →</a>
     </header>
 
-    <section aria-labelledby="pregunta">
-      <h2 class="pregunta" id="pregunta">¿En qué punto estás?</h2>
-      <p class="ayuda">Toca una opción y te enseño lo que te sirve.</p>
-      <ul class="opciones">
-        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-cero" data-evento="punto_cero"><span class="ico" aria-hidden="true">✏️</span><span><b>Empiezo de cero</b><small>Aún no tengo temario ni plan</small></span></button></li>
-        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-orden" data-evento="punto_orden"><span class="ico" aria-hidden="true">🗂️</span><span><b>Estudio, pero sin orden</b><small>Me falta un plan que pueda cumplir</small></span></button></li>
-        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-final" data-evento="punto_final"><span class="ico" aria-hidden="true">⏳</span><span><b>Me queda poco para el examen</b><small>Quiero aprovechar las últimas semanas</small></span></button></li>
-        <li><button type="button" class="opcion" aria-pressed="false" aria-controls="r-gratis" data-evento="punto_gratis"><span class="ico" aria-hidden="true">🎁</span><span><b>Solo quiero probar gratis</b><small>Sin pagar y sin compromiso</small></span></button></li>
-      </ul>
-
-      <div class="resultado" id="r-cero" hidden tabindex="-1">
-        <p class="para">Para ti:</p>
-        <a class="enlace e-rojo" data-ref data-evento="rec_cero_pack" href="/pack">
-          <span class="sello">Hecho para ti</span>
-          <b>Te preparo tu oposición de 0 a 100</b>
-          <span class="txt">El temario de tu oposición resumido desde el BOE, con tus horas y tu fecha de examen. De regalo, el planning, los test y 3 meses de Copo.</span>
-          <span class="accion">Ver qué incluye</span></a>
-        <a class="otra" data-evento="rec_cero_dm" href="https://ig.me/m/parrilla_opos">O cuéntame tu oposición por Instagram</a>
+    <main>
+      <div class="yo">
+        <img src="assets/yo-busto.jpg" alt="Parrilla_Opos, con pasamontañas negro" width="72" height="72">
+        <div>
+          <span class="yo-origen" id="origen-saludo">hecho a tu medida · cualquier oposición</span>
+          <h1>Te ayudo con tu oposición</h1>
+          <p>Método, material real desde el BOE y herramientas con IA.</p>
+        </div>
       </div>
 
-      <div class="resultado" id="r-orden" hidden tabindex="-1">
-        <p class="para">Para ti:</p>
-        <a class="enlace e-rojo" data-ref data-evento="rec_orden_pack" href="/pack">
-          <span class="sello">Hecho para ti</span>
-          <b>Un plan día a día que encaja con tu vida</b>
-          <span class="txt">Con tus horas reales, tus turnos y tu fecha de examen, y con el temario de tu oposición ya ordenado. Si un día no llegas, el plan dice qué hacer.</span>
-          <span class="accion">Ver qué incluye</span></a>
-        <a class="otra" data-ref data-evento="rec_orden_tutor" href="https://coposita.es/asistente">O empieza gratis con el tutor</a>
-      </div>
+      <section class="selector" aria-labelledby="pregunta">
+        <h2 class="pregunta" id="pregunta">¿En qué punto estás?</h2>
+        <p class="ayuda">Toca tu situación y vas directo al ejemplo real.</p>
+        <ul class="opciones">
+          <li>
+            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-cero" data-evento="punto_cero">
+              <span class="ico" style="--ic:var(--n-lila)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span><b>Empiezo de cero</b><small>Aún no tengo temario ni plan</small></span>
+              <span class="flecha-op" aria-hidden="true">↓</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-orden" data-evento="punto_orden">
+              <span class="ico" style="--ic:var(--n-azul)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <span><b>Estudio, pero sin orden</b><small>Me falta un plan que pueda cumplir</small></span>
+              <span class="flecha-op" aria-hidden="true">↓</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-final" data-evento="punto_final">
+              <span class="ico" style="--ic:var(--n-rosa)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+              <span><b>Me queda poco para el examen</b><small>Quiero repasar fuerte y afinar test</small></span>
+              <span class="flecha-op" aria-hidden="true">↓</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-gratis" data-evento="punto_gratis">
+              <span class="ico" style="--ic:var(--n-verde)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+              <span><b>Solo quiero probar gratis</b><small>Sin pagar y sin registro</small></span>
+              <span class="flecha-op" aria-hidden="true">↓</span>
+            </button>
+          </li>
+        </ul>
 
-      <div class="resultado" id="r-final" hidden tabindex="-1">
-        <p class="para">Para ti:</p>
-        <a class="enlace e1" data-evento="rec_final_lista" href="mailto:parrilla38apps@gmail.com?subject=Lista%20de%20espera%3A%20Recta%20final&amp;body=Oposici%C3%B3n%3A%20%0A">
-          <span class="sello">Próximamente</span>
-          <b>Recta final</b>
-          <span class="txt">El plan de tus últimas semanas, simulacros con el tiempo real del examen y qué hacer el último mes y el día del examen. Aún no está listo: escríbeme y te aviso.</span>
-          <span class="accion">Avísame</span></a>
-        <a class="otra" data-ref data-evento="rec_final_tutor" href="https://coposita.es/asistente">Mientras, haz test de tu temario con el tutor gratis</a>
-      </div>
+        <div class="resultado" id="r-cero" hidden tabindex="-1">
+          <p class="para">Lo que mejor te encaja:</p>
+          <a class="rec-card rec-card--rojo" data-ref data-evento="rec_cero_pack" href="/#pack">
+            <div class="rec-foto" style="--fondo:#ff8f7d">
+              <span class="sello">Desde 199,65 € · ahorra hasta 86 €</span>
+              <img src="assets/ilustraciones/pack-mini.webp" srcset="assets/ilustraciones/pack-mini.webp 640w, assets/ilustraciones/pack.webp 1120w" sizes="(min-width:600px) 520px, 92vw" alt="Ilustración del pack completo de 0 a 100 con temario, planning, esquemas, test y tutor 24 horas" width="640" height="360">
+            </div>
+            <div class="rec-cuerpo">
+              <b>Pack completo de 0 a 100</b>
+              <span class="txt">Temario desde el BOE, planning con tus horas, esquemas, test, tarjetas y 3 meses de Copo. Mira 11 páginas reales antes de pedir nada.</span>
+              <span class="rec-accion">Ver ejemplo real del pack</span>
+            </div>
+          </a>
+          <a class="otra" data-evento="rec_cero_dm" href="https://ig.me/m/parrilla_opos">O cuéntame tu oposición por Instagram</a>
+        </div>
 
-      <div class="resultado" id="r-gratis" hidden tabindex="-1">
-        <p class="para">Para ti:</p>
-        <a class="enlace e2" data-ref data-evento="rec_gratis_coposita" href="https://coposita.es/">
-          <span class="sello">Gratis · sin cuenta</span>
-          <b>Coposita</b>
-          <span class="txt">Temario oficial en PDF, exámenes de otros años, planificador de estudio y prompts para estudiar con IA.</span>
-          <span class="accion">Entrar en Coposita</span></a>
-        <a class="otra" data-ref data-evento="rec_gratis_tutor" href="https://coposita.es/asistente">Y prueba gratis el tutor 24 horas</a>
-      </div>
-    </section>
+        <div class="resultado" id="r-orden" hidden tabindex="-1">
+          <p class="para">Lo que mejor te encaja:</p>
+          <a class="rec-card rec-card--azul" data-ref data-evento="rec_orden_pack" href="/#planning">
+            <div class="rec-foto" style="--fondo:var(--n-azul)">
+              <span class="sello">29 € con IVA · cualquier oposición</span>
+              <img src="assets/ilustraciones/planning-mini.webp" srcset="assets/ilustraciones/planning-mini.webp 480w, assets/ilustraciones/planning.webp 800w" sizes="(min-width:600px) 520px, 92vw" alt="Ilustración del planning semanal con calendario para el móvil" width="480" height="360">
+            </div>
+            <div class="rec-cuerpo">
+              <b>Planning hasta tu examen</b>
+              <span class="txt">Tu calendario día a día con tus horas reales, repasos colocados, ficha de convocatoria y archivo para importar en el móvil.</span>
+              <span class="rec-accion">Ver ejemplo real del planning</span>
+            </div>
+          </a>
+          <a class="otra" data-ref data-evento="rec_orden_tutor" href="https://coposita.es/asistente">O empieza gratis con el tutor 24 horas</a>
+        </div>
 
-    <hr class="separa">
-    <h2 class="todo">O mira todo lo que hago</h2>
+        <div class="resultado" id="r-final" hidden tabindex="-1">
+          <p class="para">Para exprimir las últimas semanas:</p>
+          <a class="rec-card rec-card--verde" data-ref data-evento="rec_final_test" href="/#test">
+            <div class="rec-foto" style="--fondo:var(--n-verde)">
+              <span class="sello">49 € con IVA · con trampas marcadas</span>
+              <img src="assets/ilustraciones/test-mini.webp" srcset="assets/ilustraciones/test-mini.webp 480w, assets/ilustraciones/test.webp 800w" sizes="(min-width:600px) 520px, 92vw" alt="Ilustración del pack de test con trampas marcadas y lupa sobre la ley" width="480" height="360">
+            </div>
+            <div class="rec-cuerpo">
+              <b>Pack de test por tema</b>
+              <span class="txt">Entrena justo donde falla la gente: preguntas con trampas típicas señaladas y soluciones explicadas con su artículo del BOE.</span>
+              <span class="rec-accion">Ver ejemplo real de test</span>
+            </div>
+          </a>
+          <a class="otra" data-evento="rec_final_lista" href="mailto:parrilla38apps@gmail.com?subject=Lista%20de%20espera%3A%20Recta%20final&amp;body=Oposici%C3%B3n%3A%20%0A">O apúntate a «Recta final» (próximamente)</a>
+          <a class="otra" data-ref data-evento="rec_final_tutor" href="https://coposita.es/asistente">Y haz test gratis con el tutor de Coposita</a>
+        </div>
 
-    <h2 class="paso"><i>1</i>Todo para tu oposición, gratis</h2>
-    <ul class="lista">
-      <li><a class="enlace e2" data-ref href="https://coposita.es/">
-        <span class="sello">Gratis · sin cuenta</span>
-        <b>Coposita</b>
-        <span class="txt">Temario oficial en PDF, exámenes de otros años, planificador de estudio y prompts para estudiar con IA. Eliges tu oposición y lo tienes todo.</span>
-        <span class="accion">Entrar en Coposita</span></a></li>
-    </ul>
+        <div class="resultado" id="r-gratis" hidden tabindex="-1">
+          <p class="para">Empieza hoy sin pagar nada:</p>
+          <a class="rec-card rec-card--verde" data-ref data-evento="rec_gratis_coposita" href="https://coposita.es/">
+            <div class="rec-cuerpo">
+              <span class="rec-sello-inline">Gratis · sin cuenta</span>
+              <b>Coposita</b>
+              <span class="txt">Temario oficial en PDF, exámenes de otros años, planificador de estudio y prompts para estudiar con IA.</span>
+              <span class="rec-accion">Entrar en Coposita</span>
+            </div>
+          </a>
+          <a class="otra" data-ref data-evento="rec_gratis_tutor" href="https://coposita.es/asistente">Y prueba gratis a Copo, tu tutor 24 horas</a>
+        </div>
+      </section>
 
-    <h2 class="paso"><i>2</i>Tu tutor 24 horas</h2>
-    <ul class="lista">
-      <li><a class="enlace e3" data-ref href="https://coposita.es/asistente">
-        <span class="sello">Gratis para empezar</span>
-        <b>El tutor de Coposita</b>
-        <span class="txt">Le escribes como a un compañero: te pone test de tu temario, te hace esquemas y te organiza el plan hasta el examen.</span>
-        <span class="accion">Probar el tutor</span></a></li>
-    </ul>
+      <hr class="separa">
 
-    <h2 class="paso"><i>3</i>Te preparo tu oposición</h2>
-    <ul class="lista">
-      <li><a class="enlace e-rojo" data-ref href="/pack">
-        <span class="sello">Hecho para ti</span>
-        <b>De 0 a 100, con mi método</b>
-        <span class="txt">El temario de tu oposición, adaptado a ti. De regalo, el planning y el resto del material.</span>
-        <span class="accion">Ver qué incluye</span></a></li>
-    </ul>
+      <section aria-labelledby="tienda-directa">
+        <div class="sec-titulo">
+          <h2 id="tienda-directa">Entra directo a la tienda</h2>
+          <a href="/" data-ref data-evento="enlaces_ver_todo">Ver todo →</a>
+        </div>
+        <ul class="mini-grid">
+          <li>
+            <a class="mini-card" href="/#planning" data-ref data-evento="enlaces_planning">
+              <span class="mini-foto" style="--fondo:var(--n-azul)"><img src="assets/ilustraciones/planning-mini.webp" alt="Planning hasta tu examen" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Planning</b>
+                <span class="mini-pie"><strong>29&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="mini-card" href="/#test" data-ref data-evento="enlaces_test">
+              <span class="mini-foto" style="--fondo:var(--n-verde)"><img src="assets/ilustraciones/test-mini.webp" alt="Pack de test" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Pack de test</b>
+                <span class="mini-pie"><strong>49&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="mini-card" href="/#esquemas" data-ref data-evento="enlaces_esquemas">
+              <span class="mini-foto" style="--fondo:var(--n-rosa)"><img src="assets/ilustraciones/esquemas-mini.webp" alt="Pack de esquemas" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Esquemas</b>
+                <span class="mini-pie"><strong>59&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="mini-card" href="/#temario" data-ref data-evento="enlaces_temario">
+              <span class="mini-foto" style="--fondo:var(--n-lila)"><img src="assets/ilustraciones/temario-mini.webp" alt="Solo el temario" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Temario</b>
+                <span class="mini-pie"><strong>149&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="mini-li-span">
+            <a class="mini-card mini-card--pack" href="/#pack" data-ref data-evento="enlaces_pack">
+              <span class="mini-foto"><img src="assets/ilustraciones/pack-mini.webp" alt="Pack completo de 0 a 100" width="640" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Pack completo + Copo 24&nbsp;h</b>
+                <small>Todo lo anterior junto, tarjetas y simulacros.</small>
+                <span class="mini-pie"><strong>Desde 199,65&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="mini-li-span">
+            <a class="mini-card mini-card--otra" href="/#otra" data-ref data-evento="enlaces_otra">
+              <span class="mini-foto"><img src="assets/ilustraciones/medida-mini.webp" alt="Parrilla a tu medida" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>¿Necesitas otra cosa?</b>
+                <small>Solo unos temas o dudas sobre tu oposición.</small>
+                <span class="mini-pie"><strong>Hablamos</strong><span>Escribir →</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
 
-    <h2 class="paso"><i>4</i>Mis redes sociales</h2>
-    <ul class="redes">
-      <li><a href="https://www.tiktok.com/@parrilla_opos"><span><b>TikTok</b> · @parrilla_opos</span></a></li>
-      <li><a href="https://instagram.com/parrilla_opos"><span><b>Instagram</b> · @parrilla_opos</span></a></li>
-      <li><a href="https://www.facebook.com/profile.php?id=61596439931023"><span><b>Facebook</b> · Parrilla Opos</span></a></li>
-    </ul>
-  </main>
+      <section aria-labelledby="gratis-enlaces">
+        <div class="sec-titulo">
+          <h2 id="gratis-enlaces">Gratis para empezar</h2>
+        </div>
+        <div class="chips">
+          <a class="chip chip--verde" href="https://coposita.es/" data-ref data-evento="enlaces_coposita">
+            <span class="chip-top"><span>Coposita</span><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            <small>Herramientas gratis, sin cuenta</small>
+          </a>
+          <a class="chip chip--azul" href="https://coposita.es/asistente" data-ref data-evento="enlaces_tutor">
+            <span class="chip-top"><span>Copo, tutor 24&nbsp;h</span><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            <small>Test, esquemas y plan gratis</small>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="redes-enlaces">
+        <div class="sec-titulo">
+          <h2 id="redes-enlaces">Mis redes sociales</h2>
+        </div>
+        <ul class="redes">
+          <li><a href="https://instagram.com/parrilla_opos" data-evento="red_ig"><span class="redes-izq"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span><b>Instagram</b> <span class="handle">· @parrilla_opos</span></span></span><span class="flecha" aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.tiktok.com/@parrilla_opos" data-evento="red_tt"><span class="redes-izq"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg><span><b>TikTok</b> <span class="handle">· @parrilla_opos</span></span></span><span class="flecha" aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61596439931023" data-evento="red_fb"><span class="redes-izq"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><b>Facebook</b> <span class="handle">· Parrilla Opos</span></span></span><span class="flecha" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+    </main>
+
+  </div>
 </div>
 <footer class="pie">
-  <span>Parrilla · parrillaopos.es</span>
-  <span><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
+  <span>Parrilla_Opos · parrillaopos.es</span>
+  <span><a href="/pack" data-ref>El pack al detalle</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
 </footer>
 <script>
-// Selector «¿En qué punto estás?»: muestra una tarjeta y oculta las demás. Sin JS se ve la lista completa de abajo.
-(function(){var bs=document.querySelectorAll('.opcion');bs.forEach(function(b){b.addEventListener('click',function(){
-bs.forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
-var r=document.getElementById(b.getAttribute('aria-controls'));r.focus({preventScroll:true});r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});});})();
-</script>
-<script>
 // Origen de la visita (ref=tt|ig|web, contrato entre webs). Sin cookies ni almacenamiento.
-(function(){var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
-document.querySelectorAll('a[data-ref]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',r);a.href=u.href;});
-document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-evento]');if(!el||typeof window.va!=='function')return;
-try{window.va('event',{name:el.getAttribute('data-evento'),data:{ref:r}});}catch(err){}});})();
+(function(){
+  var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
+  var saludo=document.getElementById('origen-saludo');
+  if(saludo){
+    if(r==='ig')saludo.textContent='vienes de Instagram · elige tu paso';
+    else if(r==='tt')saludo.textContent='vienes de TikTok · elige tu paso';
+  }
+  document.querySelectorAll('a[data-ref]').forEach(function(a){
+    var u=new URL(a.getAttribute('href'),location.href);
+    u.searchParams.set('ref',r);
+    a.href=u.href;
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('[data-evento]');
+    if(!el||typeof window.va!=='function')return;
+    try{window.va('event',{name:el.getAttribute('data-evento'),data:{ref:r}});}catch(err){}
+  });
+})();
+
+// Selector «¿En qué punto estás?»: muestra la tarjeta recomendada y oculta las demás.
+(function(){
+  var bs=document.querySelectorAll('.opcion');
+  bs.forEach(function(b){
+    b.addEventListener('click',function(){
+      bs.forEach(function(o){
+        var on=o===b;
+        o.setAttribute('aria-pressed',on?'true':'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden=!on;
+      });
+      var r=document.getElementById(b.getAttribute('aria-controls'));
+      r.focus({preventScroll:true});
+      r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+    });
+  });
+})();
 </script>
 </body>
 </html>

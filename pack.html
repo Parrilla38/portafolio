@@ -32,8 +32,8 @@
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(assets/fuentes/schibsted-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 :root{
   --arruga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .010' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='11'%3E%3CfeDistantLight azimuth='218' elevation='64'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.14'/%3E%3CfeFuncG type='linear' slope='1.14'/%3E%3CfeFuncB type='linear' slope='1.14'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --tinta:#16161a;--suave:#44464e;--papel:#fbfbf7;--renglon:#cfd6e0;--mesa:#2b6e4f;
-  --amarillo:#f4c430;--verde:#27b073;--rosa:#ff5c9d;--naranja:#ff6b3d;--azul:#2d5bff;--rojo:#ff3b30;
+  --tinta:#16161a;--suave:#464852;--papel:#fbfbf7;--renglon:#d7dde6;--mesa:#2b6e4f;
+  --amarillo:#f4c430;--verde:#27b073;--rosa:#ff5c9d;--naranja:#ff6b3d;--azul:#2d5bff;--rojo:#c9241b;
   --n-amarillo:#fff0a8;--n-rosa:#ffd1e3;--n-verde:#cdf3dd;--n-azul:#d5e0ff;--n-naranja:#ffd9c7;--n-lila:#e6ddff;
   --f-t:"Bricolage Grotesque",system-ui,sans-serif;--f-x:"Schibsted Grotesk",system-ui,sans-serif;--f-m:"Segoe Print","Bradley Hand","Segoe Script",cursive;
 }
@@ -61,9 +61,16 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
 .boton--papel{background:#fff}
 
 /* Cabecera */
-.cabecera{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
-.marca{font-family:var(--f-t);font-weight:800;font-size:1.35rem;text-decoration:none}
-.boton--mini{padding:.5rem .8rem;font-size:.85rem;border-radius:10px;box-shadow:3px 3px 0 var(--tinta);text-align:center;line-height:1.2}
+.cabecera{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px dashed rgba(22,22,26,.12)}
+.marca{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-t);font-weight:800;font-size:1.18rem;text-decoration:none;letter-spacing:-.02em}
+.marca i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--tinta);color:var(--amarillo);box-shadow:2.5px 2.5px 0 var(--rojo);flex:none}
+.marca svg{width:18px;height:18px;display:block}
+.cab-volver{font-size:.86rem;font-weight:700;color:var(--suave);text-decoration:none;padding:.35rem .65rem;border:1.5px solid rgba(22,22,26,.22);border-radius:8px;background:#fff}
+.cab-volver:hover{background:var(--n-amarillo);color:var(--tinta)}
+.boton--mini{padding:.5rem .85rem;font-size:.86rem;border-radius:10px;box-shadow:3px 3px 0 var(--tinta);text-align:center;line-height:1.2}
+.pack-visual{margin:0 0 26px;background:#fff;border:2.5px solid var(--tinta);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--tinta)}
+.pack-visual img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.pack-visual figcaption{padding:10px 14px;font-size:.9rem;color:var(--suave);border-top:2px solid var(--tinta);background:var(--papel);font-weight:600}
 
 /* Portada */
 .portada{display:grid;gap:36px;align-items:center;margin-bottom:70px}
@@ -322,8 +329,11 @@ details p{color:var(--suave);margin-top:.5rem}
   <div class="dentro">
 
     <header class="cabecera">
-      <a class="marca" href="/">← Parrilla_Opos</a>
-      <a class="boton boton--rojo boton--mini" href="#cuentame" data-evento="cta_hero">Cuéntame tu oposición</a>
+      <a class="marca" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></i><span>Parrilla_Opos</span></a>
+      <div style="display:flex;align-items:center;gap:8px">
+        <a class="cab-volver" href="/">← Tienda</a>
+        <a class="boton boton--rojo boton--mini" href="#cuentame" data-evento="cta_hero">Cuéntame tu oposición</a>
+      </div>
     </header>
 
     <main>
@@ -361,8 +371,12 @@ details p{color:var(--suave);margin-top:.5rem}
     <section class="bloque" id="incluye" aria-labelledby="incluye-titulo">
       <div class="cabeza">
         <h2 id="incluye-titulo">Lo que recibes</h2>
-        <p>Cinco cosas, todas para tu oposición. Lo que compras es el temario.</p>
+        <p>Todo lo que en la tienda puedes pedir suelto (por separado, 286 €), aquí va junto desde 199,65 €. Lo que compras es el temario; el resto va incluido.</p>
       </div>
+      <figure class="pack-visual">
+        <img src="assets/ilustraciones/pack-mini.webp" srcset="assets/ilustraciones/pack-mini.webp 640w, assets/ilustraciones/pack.webp 1120w" sizes="(min-width:760px) 920px, 92vw" alt="Ilustración de todo lo que incluye el pack completo: temario subrayado, planning semanal, mapas de esquemas, test corregidos, tarjetas de repaso y Copo tutor 24 horas" width="640" height="360" loading="lazy">
+        <figcaption>Tu sistema completo de 0 a 100: temario desde el BOE, planning, esquemas, test, tarjetas, simulacros y 3 meses de Copo.</figcaption>
+      </figure>
       <ol class="piezas">
         <li class="pieza pieza--compra">
           <span class="pieza__tag">lo que compras</span>
@@ -504,7 +518,7 @@ details p{color:var(--suave);margin-top:.5rem}
       </div>
 
       <dialog class="visor" id="visor" aria-label="Trozo del pack en grande">
-        <img alt="">
+        <div class="visor__cuerpo"></div>
         <div class="visor__pie"><span></span><button type="button">Cerrar</button></div>
       </dialog>
     </section>
@@ -684,9 +698,10 @@ var hero=els[0].getBoundingClientRect();b.classList.toggle('barra--on',!vis.some
 els.forEach(function(e){o.observe(e);});})();
 // En móvil se abre la imagen sola: así se puede ampliar con los dedos.
 (function(){var v=document.getElementById('visor');if(!v||!v.showModal||!matchMedia('(min-width:700px)').matches)return;
-var img=v.querySelector('img'),pie=v.querySelector('span');
-document.querySelectorAll('.recorte').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();img.src=a.getAttribute('href');img.alt=a.querySelector('img').alt;pie.textContent=a.dataset.pie||'';v.showModal();});});
+var cuerpo=v.querySelector('.visor__cuerpo'),pie=v.querySelector('span');
+document.querySelectorAll('.recorte').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();cuerpo.innerHTML='';var img=document.createElement('img');img.src=a.getAttribute('href');img.alt=a.querySelector('img').alt;img.addEventListener('error',function(){cuerpo.textContent='No se pudo cargar esta imagen.';});cuerpo.appendChild(img);pie.textContent=a.dataset.pie||'';v.showModal();});});
 v.querySelector('button').addEventListener('click',function(){v.close();});
+v.addEventListener('close',function(){cuerpo.innerHTML='';});
 v.addEventListener('click',function(e){if(e.target===v)v.close();});})();
 </script>
 </body>

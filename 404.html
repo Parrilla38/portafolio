@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Parrilla</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#8a8d93">
+<meta name="theme-color" content="#2b6e4f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="/legal.css">
@@ -14,17 +14,19 @@
 .tachado{position:relative;display:inline-block}
 .tachado::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.12em;background:var(--rojo);transform:rotate(-3deg)}
 .rojo{color:var(--rojo)}
-.boton{display:inline-block;margin-top:26px;padding:14px 20px;font:800 14px/1.1 var(--f-texto);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;
-  background:var(--tinta);color:#fff;border:var(--borde) solid var(--tinta);border-radius:var(--radio);box-shadow:4px 4px 0 var(--naranja)}
-.boton:hover{background:var(--tinta);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--naranja)}
+.boton{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:13px 20px;font:800 1rem/1.1 var(--f-texto);text-decoration:none;
+  background:var(--rojo);color:#fff;border:var(--borde) solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
+.boton:hover{background:var(--rojo);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="hoja">
+<div class="anillas" aria-hidden="true"></div>
 <header class="barra">
-  <a class="marca" href="/"><i><svg viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h4v1h-4zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h4v1h-4zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1z"/></svg></i><span>Parrilla</span></a>
+  <a class="marca" href="/"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></i><span>Parrilla_Opos</span></a>
+  <a class="volver" href="/">← Ir a la tienda</a>
 </header>
 <main class="texto">
   <span class="etiqueta">error 404</span>
