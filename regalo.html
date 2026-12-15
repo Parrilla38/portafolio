@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parrilla_Opos · Tu regalo</title>
+<meta name="description" content="Descarga gratis el material de los vídeos de Parrilla_Opos (@parrilla_opos).">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#2b6e4f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fuentes/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fuentes/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/assets/fuentes/bricolage-latin.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fuentes/schibsted-latin.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/assets/fuentes/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fuentes/schibsted-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{
+  --tinta:#16161a;
+  --suave:#464852;
+  --papel:#fbfbf7;
+  --renglon:#d7dde6;
+  --mesa:#2b6e4f;
+  --amarillo:#f4c430;
+  --azul:#2d5bff;
+  --rojo-osc:#c9241b;
+  --n-amarillo:#fff0a8;
+  --n-rosa:#ffd1e3;
+  --n-verde:#cdf3dd;
+  --n-azul:#d5e0ff;
+  --n-naranja:#ffd9c7;
+  --n-lila:#e6ddff;
+  --f-t:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-x:"Schibsted Grotesk",system-ui,sans-serif;
+  --f-m:"Segoe Print","Bradley Hand","Segoe Script",cursive;
+  --muelle:cubic-bezier(.22,1,.36,1);
+  --rebote:cubic-bezier(.34,1.45,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{
+  font-family:var(--f-x);color:var(--tinta);line-height:1.5;font-size:1.0625rem;
+  background:var(--mesa) radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/18px 18px;
+  padding:10px 10px 30px;min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+@media(min-width:640px){body{padding:26px 20px 44px}}
+img{max-width:100%;display:block}
+a{color:inherit}
+svg{display:block;flex:none}
+a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.svg-ico{width:18px;height:18px}
+[hidden]{display:none!important}
+
+/* La hoja de cuaderno (igual que /enlaces) */
+.hoja{
+  max-width:580px;margin:0 auto;
+  background:var(--papel) repeating-linear-gradient(transparent 0 27px,var(--renglon) 27px 28px);
+  border-radius:8px 8px 20px 20px;
+  box-shadow:0 32px 64px -22px rgba(0,0,0,.52),0 0 0 2px rgba(22,22,26,.12);
+  position:relative;overflow:hidden;
+}
+.hoja::before{content:"";position:absolute;top:0;bottom:0;left:18px;width:2px;background:rgba(201,36,27,.36);pointer-events:none}
+@media(min-width:640px){.hoja::before{left:30px}}
+.anillas{
+  height:26px;
+  background:radial-gradient(circle at 50% 60%,var(--mesa) 6px,transparent 7px) 0 0/40px 26px repeat-x;
+  border-bottom:2px dashed rgba(22,22,26,.12);
+}
+.dentro{padding:16px 14px 32px 28px;position:relative}
+@media(min-width:640px){.dentro{padding:22px 32px 40px 48px}}
+
+.cabecera{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed rgba(22,22,26,.12);
+}
+.marca{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--f-t);font-weight:800;font-size:1.12rem;text-decoration:none;letter-spacing:-.02em;
+}
+.marca i{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--tinta);color:var(--amarillo);box-shadow:2.5px 2.5px 0 var(--rojo-osc);flex:none;
+}
+.btn-tienda{
+  display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;
+  text-decoration:none;border:2px solid var(--tinta);border-radius:10px;
+  padding:.42rem .75rem;background:#fff;box-shadow:3px 3px 0 var(--tinta);min-height:40px;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn-tienda:hover{background:var(--n-amarillo);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinta)}
+
+/* Saludo */
+.yo{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.yo img{
+  width:64px;height:64px;object-fit:cover;object-position:center 20%;
+  border-radius:50%;border:2.5px solid var(--tinta);background:#fff;flex:none;
+  box-shadow:3px 3px 0 var(--tinta);
+}
+.yo-nota{
+  display:inline-block;font-family:var(--f-m);font-size:.95rem;color:var(--azul);
+  transform:rotate(-1.5deg);margin-bottom:2px;
+}
+.yo h1{font-family:var(--f-t);font-size:clamp(1.4rem,6vw,1.75rem);line-height:1.1;letter-spacing:-.025em}
+
+/* Tarjeta del regalo */
+.regalo{
+  border:2.5px solid var(--tinta);border-radius:18px;overflow:hidden;
+  box-shadow:5px 5px 0 var(--tinta);background:#fff;margin-bottom:8px;
+  animation:sube .32s var(--muelle);
+}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+.portada{
+  position:relative;padding:22px 18px 20px;border-bottom:2px solid var(--tinta);
+  background:var(--fondo,var(--n-lila)) radial-gradient(rgba(22,22,26,.09) 1px,transparent 1px) 0 0/14px 14px;
+  display:grid;place-items:center;
+}
+.portada .sello{
+  position:absolute;top:10px;left:10px;z-index:1;background:var(--amarillo);color:var(--tinta);
+  border:1.5px solid var(--tinta);border-radius:7px;padding:2px 8px;
+  font-size:.76rem;font-weight:800;box-shadow:2px 2px 0 var(--tinta);
+}
+.doc{
+  width:min(270px,78%);aspect-ratio:210/297;background:#fffdf6;border:2px solid var(--tinta);
+  border-radius:6px;box-shadow:5px 6px 0 rgba(22,22,26,.85);transform:rotate(-2.5deg);
+  padding:14px 13px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
+}
+.doc::after{
+  content:"";position:absolute;right:0;top:22%;width:9px;height:22%;
+  background:var(--tinta);opacity:.18;border-radius:4px 0 0 4px;
+}
+.doc-mini{display:flex;justify-content:space-between;font-size:.6rem;font-weight:700;color:var(--suave);border-bottom:1px solid #d9d6cb;padding-bottom:5px}
+.doc-etq{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b49c9}
+.doc-tit{font-family:var(--f-t);font-weight:800;font-size:1.32rem;line-height:1.02;letter-spacing:-.025em}
+.doc-tit mark{background:linear-gradient(transparent 55%,var(--amarillo) 55%);color:inherit;padding:0 1px}
+.doc-lineas{margin-top:auto;display:grid;gap:5px}
+.doc-lineas span{display:grid;grid-template-columns:22% 1fr 1fr;gap:4px;height:15px}
+.doc-lineas i{border-radius:3px;background:#ece9df}
+.doc-lineas i:first-child{background:#8c7ee6}
+.doc-lineas i:last-child{background:#fff0a8}
+
+.regalo-cuerpo{padding:15px 16px 17px}
+.regalo-cuerpo h2{font-family:var(--f-t);font-size:1.32rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:5px}
+.regalo-cuerpo p{font-size:.96rem;color:#2c2d33;line-height:1.45}
+.btn-descargar{
+  display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;
+  background:var(--rojo-osc);color:#fff;text-decoration:none;font-weight:800;font-size:1.08rem;
+  border:2.5px solid var(--tinta);border-radius:12px;padding:.8rem 1rem;min-height:54px;
+  box-shadow:4px 4px 0 var(--tinta);transition:transform .16s var(--rebote),box-shadow .16s;
+}
+.btn-descargar:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+.btn-descargar:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--tinta)}
+.btn-descargar svg{width:22px;height:22px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:9px;font-size:.84rem;color:var(--suave);font-weight:600}
+.gracias{
+  margin-top:10px;text-align:center;font-family:var(--f-m);color:var(--azul);font-size:1rem;
+  animation:sube .3s var(--muelle);
+}
+
+/* Estado: no encontrado / índice */
+.aviso{
+  border:2.5px dashed var(--tinta);border-radius:16px;background:#fff;padding:16px;margin-bottom:8px;
+}
+.aviso h2{font-family:var(--f-t);font-size:1.25rem;line-height:1.15;margin-bottom:4px}
+.aviso p{font-size:.95rem;color:var(--suave)}
+
+/* Más regalos */
+.lista-regalos{list-style:none;display:grid;gap:9px;margin-bottom:6px}
+.lista-regalos a{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;
+  text-decoration:none;background:#fff;border:2px solid var(--tinta);border-radius:12px;
+  padding:10px 13px;box-shadow:3px 3px 0 var(--tinta);transition:transform .15s,box-shadow .15s,background .15s;
+}
+.lista-regalos a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinta);background:var(--n-amarillo)}
+.lista-regalos b{display:block;font-family:var(--f-t);font-size:1.02rem;line-height:1.2}
+.lista-regalos small{display:block;color:var(--suave);font-size:.82rem}
+.lista-regalos .flecha{font-weight:800;font-size:1.15rem;flex:none}
+
+/* Separador, títulos y tienda (igual que /enlaces) */
+.separa{border:0;border-top:2px dashed rgba(22,22,26,.16);margin:22px 0}
+.sec-titulo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sec-titulo h2{font-family:var(--f-t);font-size:1.3rem;letter-spacing:-.02em;line-height:1.15}
+.sec-sub{color:var(--suave);font-size:.94rem;margin-bottom:12px}
+.btn-todo{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:var(--tinta);color:#fff;text-decoration:none;font-weight:800;font-size:1.04rem;
+  border:2.5px solid var(--tinta);border-radius:13px;padding:.85rem 1.05rem;min-height:56px;
+  box-shadow:4px 4px 0 var(--rojo-osc);margin-bottom:16px;
+  transition:transform .16s var(--rebote),box-shadow .16s;
+}
+.btn-todo:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rojo-osc)}
+.btn-todo::after{content:"→";font-size:1.3rem;line-height:1}
+
+.mini-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.mini-card{
+  display:flex;flex-direction:column;height:100%;text-decoration:none;position:relative;
+  border:2px solid var(--tinta);border-radius:14px;overflow:hidden;
+  background:#fff;box-shadow:3.5px 3.5px 0 var(--tinta);
+  transition:transform .16s var(--rebote),box-shadow .16s;
+}
+.mini-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tinta)}
+.mini-foto{position:relative;aspect-ratio:4/3;border-bottom:2px solid var(--tinta);overflow:hidden;background:var(--fondo,var(--n-azul))}
+.mini-foto img{width:100%;height:100%;object-fit:cover}
+.mini-cuerpo{display:flex;flex-direction:column;flex:1;padding:9px 10px 10px;gap:3px}
+.mini-cuerpo b{font-family:var(--f-t);font-size:.98rem;line-height:1.15}
+.mini-pie{margin-top:auto;padding-top:5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mini-pie strong{font-family:var(--f-t);font-size:1rem;line-height:1.1}
+.mini-pie span{font-size:.74rem;font-weight:800;background:var(--tinta);color:#fff;border-radius:7px;padding:3px 7px;white-space:nowrap;flex:none}
+.mini-card .encaja{
+  position:absolute;top:7px;left:7px;z-index:1;background:var(--amarillo);border:1.5px solid var(--tinta);
+  border-radius:6px;padding:1px 6px;font-size:.7rem;font-weight:800;box-shadow:1.5px 1.5px 0 var(--tinta);
+}
+.mini-li-span{grid-column:span 2}
+.mini-card--pack{background:var(--rojo-osc);color:#fff;display:grid;grid-template-columns:116px 1fr;align-items:stretch}
+.mini-card--pack .mini-foto{aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--tinta);min-height:108px;background:#ff8f7d}
+.mini-card--pack .mini-cuerpo{padding:11px 12px;justify-content:center}
+.mini-card--pack b{font-size:1.04rem}
+.mini-card--pack small{font-size:.82rem;color:rgba(255,255,255,.92);line-height:1.28}
+.mini-card--pack .mini-pie strong{font-size:.96rem}
+.mini-card--pack .mini-pie span{background:#fff;color:var(--tinta)}
+
+.nota-legal{font-size:.8rem;color:var(--suave);margin-top:18px;line-height:1.4}
+
+.pie{
+  max-width:580px;margin:14px auto 0;color:#e2efe7;font-size:.86rem;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+}
+.pie a{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/regalos/regalos.js"></script>
+</head>
+<body>
+<div class="hoja">
+  <div class="anillas" aria-hidden="true"></div>
+  <div class="dentro">
+
+    <header class="cabecera">
+      <a class="marca" href="/" data-ref>
+        <i><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></i>
+        <span>Parrilla_Opos</span>
+      </a>
+      <a class="btn-tienda" href="/" data-ref data-evento="regalo_cab_tienda">Ver tienda →</a>
+    </header>
+
+    <main>
+      <div class="yo">
+        <img src="/assets/yo-busto.jpg" alt="Parrilla_Opos, con pasamontañas negro" width="64" height="64">
+        <div>
+          <span class="yo-nota" id="yo-nota">lo prometido es deuda</span>
+          <h1 id="yo-titulo">Aquí tienes lo del vídeo</h1>
+        </div>
+      </div>
+
+      <!-- Regalo pedido (se rellena desde assets/regalos/regalos.js) -->
+      <article class="regalo" id="regalo" hidden>
+        <div class="portada" id="r-portada">
+          <span class="sello">Gratis · sin registro</span>
+          <div class="doc" aria-hidden="true">
+            <div class="doc-mini"><span>@parrilla_opos</span><span id="r-doc-pag"></span></div>
+            <span class="doc-etq" id="r-doc-etq"></span>
+            <span class="doc-tit" id="r-doc-tit"></span>
+            <span class="doc-lineas"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></span>
+          </div>
+        </div>
+        <div class="regalo-cuerpo">
+          <h2 id="r-titulo"></h2>
+          <p id="r-desc"></p>
+          <a class="btn-descargar" id="r-boton" href="#" download data-evento="regalo_descarga">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Descargar el PDF</span>
+          </a>
+          <p class="meta"><span id="r-meta"></span><span>Sin email, sin registro</span></p>
+          <p class="gracias" id="r-gracias" hidden>¡Hecho! Si no se abre, míralo en tus descargas.</p>
+        </div>
+      </article>
+
+      <!-- Sin regalo concreto o enlace caducado -->
+      <div class="aviso" id="aviso" hidden>
+        <h2 id="aviso-titulo">Este regalo ya no está aquí</h2>
+        <p id="aviso-texto">Puede que el enlace esté mal copiado. Abajo tienes todos los que hay ahora mismo.</p>
+      </div>
+
+      <section id="mas-regalos" aria-labelledby="mas-regalos-t" hidden>
+        <hr class="separa">
+        <div class="sec-titulo"><h2 id="mas-regalos-t">Más regalos gratis</h2></div>
+        <p class="sec-sub">Material de otros vídeos, también sin registro.</p>
+        <ul class="lista-regalos" id="lista-regalos"></ul>
+      </section>
+
+      <hr class="separa">
+
+      <section aria-labelledby="tienda-t">
+        <div class="sec-titulo"><h2 id="tienda-t">¿Te ha servido? Tengo más</h2></div>
+        <p class="sec-sub">Así preparo cada tema: con sus trampas y sus trucos. Hecho para tu oposición, tus horas y tu fecha de examen.</p>
+        <a class="btn-todo" href="/" data-ref data-evento="regalo_ver_todo">Ver todo lo que tengo para tu oposición</a>
+        <ul class="mini-grid">
+          <li>
+            <a class="mini-card" href="/#esquemas" data-ref data-evento="regalo_esquemas" data-tienda="esquemas">
+              <span class="mini-foto" style="--fondo:var(--n-rosa)"><img src="/assets/ilustraciones/esquemas-mini.webp" alt="Pack de esquemas" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Esquemas</b>
+                <span class="mini-pie"><strong>59&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="mini-card" href="/#test" data-ref data-evento="regalo_test" data-tienda="test">
+              <span class="mini-foto" style="--fondo:var(--n-verde)"><img src="/assets/ilustraciones/test-mini.webp" alt="Pack de test" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Pack de test</b>
+                <span class="mini-pie"><strong>49&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="mini-card" href="/#planning" data-ref data-evento="regalo_planning" data-tienda="planning">
+              <span class="mini-foto" style="--fondo:var(--n-azul)"><img src="/assets/ilustraciones/planning-mini.webp" alt="Planning hasta tu examen" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Planning</b>
+                <span class="mini-pie"><strong>29&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="mini-card" href="/#temario" data-ref data-evento="regalo_temario" data-tienda="temario">
+              <span class="mini-foto" style="--fondo:var(--n-lila)"><img src="/assets/ilustraciones/temario-mini.webp" alt="Solo el temario" width="480" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Temario</b>
+                <span class="mini-pie"><strong>149&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="mini-li-span">
+            <a class="mini-card mini-card--pack" href="/#pack" data-ref data-evento="regalo_pack" data-tienda="pack">
+              <span class="mini-foto"><img src="/assets/ilustraciones/pack-mini.webp" alt="Pack completo de 0 a 100" width="640" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Pack completo + Copo 24&nbsp;h</b>
+                <small>Temario, planning, esquemas, test, tarjetas y simulacros.</small>
+                <span class="mini-pie"><strong>Desde 199,65&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <p class="nota-legal" id="nota-legal" hidden>Es un resumen para estudiar. Si dudas de un dato, manda la ley.</p>
+    </main>
+
+  </div>
+</div>
+<footer class="pie">
+  <span>Parrilla_Opos · parrillaopos.es</span>
+  <span><a href="/enlaces" data-ref>Todos mis enlaces</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
+</footer>
+<script>
+// Página de regalos: /regalo/<slug> (reescrita por vercel.json) o /regalo?r=<slug>.
+// Pinta el regalo pedido con textContent (nunca HTML desde los datos). Sin cookies ni almacenamiento.
+(function(){
+  var R=window.REGALOS||{};
+  var limpia=function(v,max){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,max)};
+  var qs=new URLSearchParams(location.search);
+  var ref=limpia(qs.get('ref'),20)||'regalo';
+  var partes=location.pathname.replace(/\/+$/,'').split('/');
+  var slug=limpia(partes[1]==='regalo'&&partes[2]?partes[2]:qs.get('r'),60);
+  var regalo=Object.prototype.hasOwnProperty.call(R,slug)?R[slug]:null;
+  var colores={lila:'var(--n-lila)',azul:'var(--n-azul)',verde:'var(--n-verde)',rosa:'var(--n-rosa)',naranja:'var(--n-naranja)',amarillo:'var(--n-amarillo)'};
+  var $=function(id){return document.getElementById(id)};
+
+  if(regalo){
+    document.title=regalo.titulo+' · Parrilla_Opos';
+    $('r-portada').style.setProperty('--fondo',colores[regalo.color]||colores.lila);
+    $('r-doc-pag').textContent=regalo.paginas?'01 / '+String(regalo.paginas).padStart(2,'0'):'';
+    $('r-doc-etq').textContent=regalo.etiqueta||'Regalo';
+    var tit=$('r-doc-tit'),t=regalo.titulo,res=regalo.resaltado,i=res?t.indexOf(res):-1;
+    if(i>=0){
+      tit.appendChild(document.createTextNode(t.slice(0,i)));
+      var m=document.createElement('mark');m.textContent=res;tit.appendChild(m);
+      tit.appendChild(document.createTextNode(t.slice(i+res.length)));
+    }else{tit.textContent=t}
+    $('r-titulo').textContent=t;
+    $('r-desc').textContent=regalo.descripcion||'';
+    var b=$('r-boton');
+    b.href='/assets/regalos/'+encodeURIComponent(regalo.archivo);
+    b.setAttribute('download',regalo.archivo);
+    $('r-meta').textContent='PDF'+(regalo.paginas?' · '+regalo.paginas+' páginas':'');
+    b.addEventListener('click',function(){$('r-gracias').hidden=false});
+    $('regalo').hidden=false;
+    $('nota-legal').hidden=false;
+    // La tarjeta de la tienda que más encaja con este regalo, la primera y marcada.
+    var rel=document.querySelector('[data-tienda="'+limpia(regalo.relacionado,20)+'"]');
+    if(rel){
+      var s=document.createElement('span');s.className='encaja';s.textContent='Va con este regalo';
+      rel.insertBefore(s,rel.firstChild);
+      var li=rel.parentNode;if(!li.classList.contains('mini-li-span'))li.parentNode.insertBefore(li,li.parentNode.firstChild);
+    }
+  }else{
+    $('yo-nota').textContent=slug?'vaya, algo no cuadra':'material de mis vídeos';
+    $('yo-titulo').textContent=slug?'No encuentro ese regalo':'Regalos gratis';
+    if(slug){$('aviso').hidden=false}
+    else{$('mas-regalos-t').textContent='Elige el tuyo'}
+    $('tienda-t').textContent='Lo que tengo para tu oposición';
+  }
+
+  // Lista del resto de regalos, del más nuevo al más antiguo.
+  var otros=Object.keys(R).filter(function(k){return k!==slug}).sort(function(a,b){return String(R[b].fecha||'').localeCompare(String(R[a].fecha||''))});
+  if(otros.length){
+    var ul=$('lista-regalos');
+    otros.forEach(function(k){
+      var a=document.createElement('a');a.href='/regalo/'+k;a.setAttribute('data-ref','');
+      a.setAttribute('data-evento','regalo_otro');a.setAttribute('data-recurso',k);
+      var txt=document.createElement('span'),bb=document.createElement('b'),sm=document.createElement('small');
+      bb.textContent=R[k].titulo;sm.textContent=(R[k].etiqueta||'Regalo')+(R[k].paginas?' · '+R[k].paginas+' págs.':'');
+      txt.appendChild(bb);txt.appendChild(sm);
+      var f=document.createElement('span');f.className='flecha';f.setAttribute('aria-hidden','true');f.textContent='→';
+      a.appendChild(txt);a.appendChild(f);
+      var li=document.createElement('li');li.appendChild(a);ul.appendChild(li);
+    });
+    $('mas-regalos').hidden=false;
+    if(!regalo&&!slug)$('mas-regalos').querySelector('.separa').hidden=true;
+  }else if(!regalo){
+    $('aviso').hidden=false;
+    $('aviso-titulo').textContent='Ahora mismo no hay regalos publicados';
+    $('aviso-texto').textContent='Mientras tanto, echa un vistazo a la tienda.';
+  }
+
+  // Origen (ref) y analítica: mismo contrato que /enlaces, con el recurso añadido.
+  document.querySelectorAll('a[data-ref]').forEach(function(a){
+    var u=new URL(a.getAttribute('href'),location.href);
+    u.searchParams.set('ref',ref);
+    a.href=u.href;
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('[data-evento]');
+    if(!el||typeof window.va!=='function')return;
+    try{window.va('event',{name:el.getAttribute('data-evento'),data:{ref:ref,recurso:el.getAttribute('data-recurso')||slug||'ninguno'}});}catch(err){}
+  });
+})();
+</script>
+</body>
+</html>

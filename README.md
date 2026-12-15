@@ -33,6 +33,18 @@ Sitio estático (HTML + CSS + JS, sin build). Vercel lo sirve tal cual: framewor
 - `og.png`: imagen al compartir el enlace. `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
 - `robots.txt` y `sitemap.xml`: los genera el script con el dominio.
 
+## Regalos descargables (`/regalo/<slug>`)
+
+Página única (`regalo.html`) para el material gratis de los vídeos. `vercel.json` reescribe `/regalo/<slug>` a esa página, y ella lee el regalo de `assets/regalos/regalos.js`.
+
+Para añadir el regalo de un vídeo nuevo:
+
+1. Copia el PDF a `assets/regalos/` (minúsculas, sin espacios ni tildes).
+2. Añade su entrada en `assets/regalos/regalos.js` (los campos están explicados arriba del archivo). La descripción sale del propio PDF.
+3. En Muse, el enlace es `https://parrillaopos.es/regalo/<slug>?ref=ig` (o `?ref=tt`).
+
+`/regalo` sin slug lista todos los regalos. Un slug que no existe muestra el aviso, la lista y la tienda. Eventos: `regalo_descarga`, `regalo_ver_todo`, `regalo_cab_tienda`, `regalo_otro` y una por tarjeta de la tienda (`regalo_esquemas`, `regalo_test`, `regalo_planning`, `regalo_temario` y `regalo_pack`), todos con `data: {ref, recurso}`.
+
 Sin cookies y sin llamadas a terceros al cargar. La única analítica es Vercel Web Analytics (sin cookies), servida desde el propio dominio.
 
 ## Eventos de clic

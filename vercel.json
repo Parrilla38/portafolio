@@ -51,6 +51,12 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/regalo/:slug",
+      "destination": "/regalo"
+    }
+  ],
   "redirects": [
     {
       "source": "/ig",
