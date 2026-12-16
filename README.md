@@ -43,6 +43,8 @@ Para añadir el regalo de un vídeo nuevo:
 2. Añade su entrada en `assets/regalos/regalos.js` (los campos están explicados arriba del archivo). La descripción sale del propio PDF.
 3. En Muse, el enlace es `https://parrillaopos.es/regalo/<slug>?ref=ig` (o `?ref=tt`).
 
+`regalos.js` se sirve sin caché (`vercel.json`): con la caché de 7 días del resto de `assets/`, un móvil que ya había abierto un regalo seguía con la lista vieja y los regalos nuevos salían como «No encuentro ese regalo» (2026-12-16).
+
 `/regalo` sin slug lista todos los regalos. Un slug que no existe muestra el aviso, la lista y la tienda. Eventos: `regalo_descarga`, `regalo_ver_todo`, `regalo_cab_tienda`, `regalo_otro` y una por tarjeta de la tienda (`regalo_esquemas`, `regalo_test`, `regalo_planning`, `regalo_temario` y `regalo_pack`), todos con `data: {ref, recurso}`.
 
 Sin cookies y sin llamadas a terceros al cargar. La única analítica es Vercel Web Analytics (sin cookies), servida desde el propio dominio.
