@@ -387,7 +387,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
     var b=$('r-boton');
     b.href='/assets/regalos/'+encodeURIComponent(regalo.archivo);
     b.setAttribute('download',regalo.archivo);
-    $('r-meta').textContent='PDF'+(regalo.paginas?' · '+regalo.paginas+' páginas':'');
+    $('r-meta').textContent='PDF'+(regalo.paginas?' · '+regalo.paginas+(regalo.paginas===1?' página':' páginas'):'');
     b.addEventListener('click',function(){$('r-gracias').hidden=false});
     $('regalo').hidden=false;
     $('nota-legal').hidden=false;
@@ -414,7 +414,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
       var a=document.createElement('a');a.href='/regalo/'+k;a.setAttribute('data-ref','');
       a.setAttribute('data-evento','regalo_otro');a.setAttribute('data-recurso',k);
       var txt=document.createElement('span'),bb=document.createElement('b'),sm=document.createElement('small');
-      bb.textContent=R[k].titulo;sm.textContent=(R[k].etiqueta||'Regalo')+(R[k].paginas?' · '+R[k].paginas+' págs.':'');
+      bb.textContent=R[k].titulo;sm.textContent=(R[k].etiqueta||'Regalo')+(R[k].paginas?' · '+R[k].paginas+(R[k].paginas===1?' pág.':' págs.'):'');
       txt.appendChild(bb);txt.appendChild(sm);
       var f=document.createElement('span');f.className='flecha';f.setAttribute('aria-hidden','true');f.textContent='→';
       a.appendChild(txt);a.appendChild(f);
