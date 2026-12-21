@@ -68,6 +68,11 @@
   ],
   "redirects": [
     {
+      "source": "/muestra",
+      "destination": "/regalo/muestra",
+      "statusCode": 302
+    },
+    {
       "source": "/ig",
       "destination": "/enlaces?ref=ig",
       "statusCode": 302

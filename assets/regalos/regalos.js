@@ -13,7 +13,21 @@
 //   color       Color de la portada: lila, azul, verde, rosa, naranja o amarillo.
 //   relacionado Ancla de la tienda que más encaja (planning, test, esquemas, temario o pack).
 //   fecha       Día de publicación (AAAA-MM-DD). Ordena la lista de /regalo.
+//   nota, saludo  Textos de arriba si el recurso no viene de un vídeo. Opcionales.
 window.REGALOS = {
+  "muestra": {
+    titulo: "Tu pack, en 16 páginas",
+    resaltado: "en 16 páginas",
+    etiqueta: "Muestra gratis · Pack completo",
+    descripcion: "Páginas reales del pack: temario, esquemas, test con soluciones, tarjetas, convocatoria, planning y guías. Ejemplo de Administrativo del Estado (C1), Tema 1: La Constitución.",
+    archivo: "muestra-pack-parrilla-opos.pdf",
+    paginas: 16,
+    color: "amarillo",
+    relacionado: "pack",
+    fecha: "2026-12-21",
+    nota: "míralo por dentro",
+    saludo: "Aquí tienes la muestra del pack"
+  },
   "constitucion": {
     titulo: "La Constitución en trucos para el test",
     resaltado: "en trucos",

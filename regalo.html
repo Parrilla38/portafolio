@@ -232,7 +232,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/assets/regalos/regalos.js?v=2026-12-16b"></script>
+<script src="/assets/regalos/regalos.js?v=2026-12-21"></script>
 </head>
 <body>
 <div class="hoja">
@@ -383,6 +383,8 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
       tit.appendChild(document.createTextNode(t.slice(i+res.length)));
     }else{tit.textContent=t}
     $('r-titulo').textContent=t;
+    if(regalo.nota)$('yo-nota').textContent=regalo.nota;
+    if(regalo.saludo)$('yo-titulo').textContent=regalo.saludo;
     $('r-desc').textContent=regalo.descripcion||'';
     var b=$('r-boton');
     b.href='/assets/regalos/'+encodeURIComponent(regalo.archivo);

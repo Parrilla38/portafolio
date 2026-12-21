@@ -45,6 +45,8 @@ Para añadir el regalo de un vídeo nuevo:
 
 `regalos.js` se sirve sin caché (`vercel.json`): con la caché de 7 días del resto de `assets/`, un móvil que ya había abierto un regalo seguía con la lista vieja y los regalos nuevos salían como «No encuentro ese regalo» (2026-12-16).
 
+**Muestra del pack**: `https://parrillaopos.es/muestra` redirige a `/regalo/muestra`. El PDF se genera en `parrilla-packs` con `npm run muestra:corta` y se copia a `assets/regalos/muestra-pack-parrilla-opos.pdf`. Si cambian los precios de `/pack`, hay que regenerarlo: la última página los lleva.
+
 `/regalo` sin slug lista todos los regalos. Un slug que no existe muestra el aviso, la lista y la tienda. Eventos: `regalo_descarga`, `regalo_ver_todo`, `regalo_cab_tienda`, `regalo_otro` y una por tarjeta de la tienda (`regalo_esquemas`, `regalo_test`, `regalo_planning`, `regalo_temario` y `regalo_pack`), todos con `data: {ref, recurso}`.
 
 Sin cookies y sin llamadas a terceros al cargar. La única analítica es Vercel Web Analytics (sin cookies), servida desde el propio dominio.
