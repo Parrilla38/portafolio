@@ -20,7 +20,7 @@ window.REGALOS = {
     resaltado: "en 16 páginas",
     etiqueta: "Muestra gratis · Pack completo",
     descripcion: "Páginas reales del pack: temario, esquemas, test con soluciones, tarjetas, convocatoria, planning y guías. Ejemplo de Administrativo del Estado (C1), Tema 1: La Constitución.",
-    archivo: "muestra-pack-parrilla-opos.pdf",
+    archivo: "muestra-pack-completo.pdf",
     paginas: 16,
     color: "amarillo",
     relacionado: "pack",

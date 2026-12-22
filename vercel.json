@@ -68,6 +68,11 @@
   ],
   "redirects": [
     {
+      "source": "/assets/regalos/muestra-pack-parrilla-opos.pdf",
+      "destination": "/assets/regalos/muestra-pack-completo.pdf",
+      "statusCode": 302
+    },
+    {
       "source": "/muestra",
       "destination": "/regalo/muestra",
       "statusCode": 302

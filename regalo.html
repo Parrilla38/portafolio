@@ -232,7 +232,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/assets/regalos/regalos.js?v=2026-12-21"></script>
+<script src="/assets/regalos/regalos.js?v=2026-12-22"></script>
 </head>
 <body>
 <div class="hoja">
@@ -294,9 +294,9 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
       <hr class="separa">
 
-      <section aria-labelledby="tienda-t">
+      <section id="tienda" aria-labelledby="tienda-t">
         <div class="sec-titulo"><h2 id="tienda-t">¿Te ha servido? Tengo más</h2></div>
-        <p class="sec-sub">Así preparo cada tema: con sus trampas y sus trucos. Hecho para tu oposición, tus horas y tu fecha de examen.</p>
+        <p class="sec-sub" id="tienda-sub">Así preparo cada tema: con sus trampas y sus trucos. Hecho para tu oposición, tus horas y tu fecha de examen.</p>
         <a class="btn-todo" href="/" data-ref data-evento="regalo_ver_todo">Ver todo lo que tengo para tu oposición</a>
         <ul class="mini-grid">
           <li>
@@ -337,10 +337,10 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
           </li>
           <li class="mini-li-span">
             <a class="mini-card mini-card--pack" href="/#pack" data-ref data-evento="regalo_pack" data-tienda="pack">
-              <span class="mini-foto"><img src="/assets/ilustraciones/pack-mini.webp" alt="Pack completo de 0 a 100" width="640" height="360" loading="lazy"></span>
+              <span class="mini-foto"><img src="/assets/ilustraciones/pack-mini.webp" alt="Pack completo" width="640" height="360" loading="lazy"></span>
               <span class="mini-cuerpo">
-                <b>Pack completo + Copo 24&nbsp;h</b>
-                <small>Temario, planning, esquemas, test, tarjetas y simulacros.</small>
+                <b>Pack completo</b>
+                <small>Todo junto, con simulacros y tutor con IA.</small>
                 <span class="mini-pie"><strong>Desde 199,65&nbsp;€</strong><span>Ver →</span></span>
               </span>
             </a>
@@ -393,12 +393,18 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
     b.addEventListener('click',function(){$('r-gracias').hidden=false});
     $('regalo').hidden=false;
     $('nota-legal').hidden=false;
+    // Quien mira la muestra ya está valorando el pack: la tienda va antes que el resto de regalos.
+    if(slug==='muestra'){
+      $('tienda-t').textContent='¿Lo quieres para tu oposición?';
+      $('tienda-sub').textContent='El tuyo se hace con tu programa, tus horas y tu fecha de examen. Si solo te falta una pieza, también la puedes pedir suelta.';
+      var sep=$('tienda').previousElementSibling;$('mas-regalos').parentNode.insertBefore(sep,$('mas-regalos'));$('mas-regalos').parentNode.insertBefore($('tienda'),$('mas-regalos'));
+    }
     // La tarjeta de la tienda que más encaja con este regalo, la primera y marcada.
     var rel=document.querySelector('[data-tienda="'+limpia(regalo.relacionado,20)+'"]');
     if(rel){
       var s=document.createElement('span');s.className='encaja';s.textContent='Va con este regalo';
       rel.insertBefore(s,rel.firstChild);
-      var li=rel.parentNode;if(!li.classList.contains('mini-li-span'))li.parentNode.insertBefore(li,li.parentNode.firstChild);
+      var li=rel.parentNode;li.parentNode.insertBefore(li,li.parentNode.firstChild);
     }
   }else{
     $('yo-nota').textContent=slug?'vaya, algo no cuadra':'material de mis vídeos';

@@ -45,7 +45,7 @@ Para añadir el regalo de un vídeo nuevo:
 
 `regalos.js` se sirve sin caché (`vercel.json`): con la caché de 7 días del resto de `assets/`, un móvil que ya había abierto un regalo seguía con la lista vieja y los regalos nuevos salían como «No encuentro ese regalo» (2026-12-16).
 
-**Muestra del pack**: `https://parrillaopos.es/muestra` redirige a `/regalo/muestra`. El PDF se genera en `parrilla-packs` con `npm run muestra:corta` y se copia a `assets/regalos/muestra-pack-parrilla-opos.pdf`. Si cambian los precios de `/pack`, hay que regenerarlo: la última página los lleva.
+**Muestra del pack**: `https://parrillaopos.es/muestra` redirige a `/regalo/muestra`. El PDF se genera en `parrilla-packs` con `npm run muestra:corta` y se copia a `assets/regalos/muestra-pack-completo.pdf`. Si cambian los precios de `/pack`, hay que regenerarlo: la última página los lleva.
 
 `/regalo` sin slug lista todos los regalos. Un slug que no existe muestra el aviso, la lista y la tienda. Eventos: `regalo_descarga`, `regalo_ver_todo`, `regalo_cab_tienda`, `regalo_otro` y una por tarjeta de la tienda (`regalo_esquemas`, `regalo_test`, `regalo_planning`, `regalo_temario` y `regalo_pack`), todos con `data: {ref, recurso}`.
 
@@ -65,7 +65,10 @@ Cada botón de compra, contacto o tutor de `index.html` lleva `data-evento`. Al 
 | `cta_barra_fija` | Barra fija del móvil |
 | `pack_instagram` | Instagram desde el bloque de la plantilla |
 | `pack_correo` | Cualquier botón de correo |
-| `ver_por_dentro` | «Ver cómo es por dentro» |
+| `muestra_*` | Clic hacia la muestra gratis; el final dice desde dónde: `portada`, `abanico`, `barra`, `ficha`, `faq`, `gratis` (portada), `pack`, `incluye` (`/pack`) y `enlaces` |
+| `portada_guia`, `guia_*` | Selector «¿Qué necesitas?»: abrirlo y opción elegida |
+| `punto_*`, `rec_*` | Lo mismo en `/enlaces` |
+| `como_instagram`, `como_correo` | Botones de «Cómo se pide» |
 | `tutor_probar` | Enlace al tutor en Coposita |
 | `plantilla_copiada` | Reservado (copiar plantilla, todavía no existe) |
 | `selector_tramo` | Reservado (selector de tramo, todavía no existe) |

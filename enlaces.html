@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Parrilla_Opos · ¿En qué punto estás?</title>
+<title>Parrilla_Opos · ¿Qué necesitas?</title>
 <meta name="description" content="Los enlaces de Parrilla_Opos (@parrilla_opos): planning, test, esquemas, temario, pack completo, Coposita y el tutor 24 horas.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#2b6e4f">
@@ -111,7 +111,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 .yo h1{font-family:var(--f-t);font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.1;letter-spacing:-.025em}
 .yo p{color:var(--suave);font-size:.94rem;margin-top:2px;line-height:1.35}
 
-/* Selector principal «¿En qué punto estás?» (2 toques máximo) */
+/* Selector principal «¿Qué necesitas?» (2 toques máximo) */
 .selector{margin-bottom:24px}
 .pregunta{font-family:var(--f-t);font-size:clamp(1.38rem,5.4vw,1.65rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:4px}
 .ayuda{color:var(--suave);font-size:.94rem;margin-bottom:12px}
@@ -122,6 +122,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
   padding:12px 14px;min-height:64px;box-shadow:4px 4px 0 var(--tinta);cursor:pointer;
   transition:transform .16s var(--rebote),box-shadow .16s,background .16s;
 }
+.opcion--muestra{text-decoration:none;color:inherit}
 .opcion:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
 .opcion:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--tinta)}
 .opcion[aria-pressed="true"]{background:var(--n-amarillo);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
@@ -276,64 +277,71 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
       <div class="yo">
         <img src="assets/yo-busto.jpg" alt="Parrilla_Opos, con pasamontañas negro" width="72" height="72">
         <div>
-          <span class="yo-origen" id="origen-saludo">hecho a tu medida · cualquier oposición</span>
-          <h1>Te ayudo con tu oposición</h1>
-          <p>Método, material real desde el BOE y herramientas con IA.</p>
+          <span class="yo-origen" id="origen-saludo">para cualquier oposición</span>
+          <h1>Te preparo el material para estudiar tu oposición</h1>
+          <p>Temario, plan, esquemas y test, hechos para tu examen y tus horas.</p>
         </div>
       </div>
 
       <section class="selector" aria-labelledby="pregunta">
-        <h2 class="pregunta" id="pregunta">¿En qué punto estás?</h2>
-        <p class="ayuda">Toca tu situación y vas directo al ejemplo real.</p>
+        <h2 class="pregunta" id="pregunta">¿Qué necesitas?</h2>
+        <p class="ayuda">Toca lo que te pasa y te digo qué te viene bien.</p>
         <ul class="opciones">
           <li>
             <button type="button" class="opcion" aria-pressed="false" aria-controls="r-cero" data-evento="punto_cero">
               <span class="ico" style="--ic:var(--n-lila)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              <span><b>Empiezo de cero</b><small>Aún no tengo temario ni plan</small></span>
+              <span><b>Empiezo de cero</b><small>No tengo temario ni plan</small></span>
               <span class="flecha-op" aria-hidden="true">↓</span>
             </button>
           </li>
           <li>
             <button type="button" class="opcion" aria-pressed="false" aria-controls="r-orden" data-evento="punto_orden">
               <span class="ico" style="--ic:var(--n-azul)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-              <span><b>Estudio, pero sin orden</b><small>Me falta un plan que pueda cumplir</small></span>
+              <span><b>Estudio sin orden</b><small>No sé qué tocar cada día</small></span>
               <span class="flecha-op" aria-hidden="true">↓</span>
             </button>
           </li>
           <li>
-            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-final" data-evento="punto_final">
+            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-test" data-evento="punto_test">
               <span class="ico" style="--ic:var(--n-rosa)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
-              <span><b>Me queda poco para el examen</b><small>Quiero repasar fuerte y afinar test</small></span>
+              <span><b>Fallo en los test</b><small>Estudio, pero caigo en las trampas</small></span>
               <span class="flecha-op" aria-hidden="true">↓</span>
             </button>
           </li>
           <li>
-            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-gratis" data-evento="punto_gratis">
-              <span class="ico" style="--ic:var(--n-verde)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
-              <span><b>Solo quiero probar gratis</b><small>Sin pagar y sin registro</small></span>
+            <button type="button" class="opcion" aria-pressed="false" aria-controls="r-memoria" data-evento="punto_memoria">
+              <span class="ico" style="--ic:var(--n-amarillo)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span><b>Se me olvida todo</b><small>Quiero repasar más rápido</small></span>
               <span class="flecha-op" aria-hidden="true">↓</span>
             </button>
+          </li>
+          <li>
+            <a class="opcion opcion--muestra" href="/regalo/muestra" data-ref data-evento="muestra_enlaces">
+              <span class="ico" style="--ic:var(--n-verde)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+              <span><b>Quiero ver la muestra gratis</b><small>16 páginas reales, sin registro</small></span>
+              <span class="flecha-op" aria-hidden="true">→</span>
+            </a>
           </li>
         </ul>
 
         <div class="resultado" id="r-cero" hidden tabindex="-1">
-          <p class="para">Lo que mejor te encaja:</p>
+          <p class="para">Lo que te viene bien:</p>
           <a class="rec-card rec-card--rojo" data-ref data-evento="rec_cero_pack" href="/#pack">
             <div class="rec-foto" style="--fondo:#ff8f7d">
-              <span class="sello">Desde 199,65 € · ahorra hasta 86 €</span>
+              <span class="sello">Desde 199,65 € con IVA</span>
               <img src="assets/ilustraciones/pack-mini.webp" srcset="assets/ilustraciones/pack-mini.webp 640w, assets/ilustraciones/pack.webp 1120w" sizes="(min-width:600px) 520px, 92vw" alt="Ilustración del pack completo de 0 a 100 con temario, planning, esquemas, test y tutor 24 horas" width="640" height="360">
             </div>
             <div class="rec-cuerpo">
-              <b>Pack completo de 0 a 100</b>
-              <span class="txt">Temario desde el BOE, planning con tus horas, esquemas, test, tarjetas y 3 meses de Copo. Mira 11 páginas reales antes de pedir nada.</span>
-              <span class="rec-accion">Ver ejemplo real del pack</span>
+              <b>Pack completo</b>
+              <span class="txt">Todo junto: temario, plan día a día con tus horas, esquemas, test, simulacros y 3 meses de tutor con IA.</span>
+              <span class="rec-accion">Verlo por dentro</span>
             </div>
           </a>
           <a class="otra" data-evento="rec_cero_dm" href="https://ig.me/m/parrilla_opos">O cuéntame tu oposición por Instagram</a>
         </div>
 
         <div class="resultado" id="r-orden" hidden tabindex="-1">
-          <p class="para">Lo que mejor te encaja:</p>
+          <p class="para">Lo que te viene bien:</p>
           <a class="rec-card rec-card--azul" data-ref data-evento="rec_orden_pack" href="/#planning">
             <div class="rec-foto" style="--fondo:var(--n-azul)">
               <span class="sello">29 € con IVA · cualquier oposición</span>
@@ -341,15 +349,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
             </div>
             <div class="rec-cuerpo">
               <b>Planning hasta tu examen</b>
-              <span class="txt">Tu calendario día a día con tus horas reales, repasos colocados, ficha de convocatoria y archivo para importar en el móvil.</span>
-              <span class="rec-accion">Ver ejemplo real del planning</span>
+              <span class="txt">Qué estudiar cada día, con tus horas reales y los repasos ya puestos. También te lo llevas en el calendario del móvil.</span>
+              <span class="rec-accion">Verlo por dentro</span>
             </div>
           </a>
           <a class="otra" data-ref data-evento="rec_orden_tutor" href="https://coposita.es/asistente">O empieza gratis con el tutor 24 horas</a>
         </div>
 
-        <div class="resultado" id="r-final" hidden tabindex="-1">
-          <p class="para">Para exprimir las últimas semanas:</p>
+        <div class="resultado" id="r-test" hidden tabindex="-1">
+          <p class="para">Lo que te viene bien:</p>
           <a class="rec-card rec-card--verde" data-ref data-evento="rec_final_test" href="/#test">
             <div class="rec-foto" style="--fondo:var(--n-verde)">
               <span class="sello">49 € con IVA · con trampas marcadas</span>
@@ -357,25 +365,27 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
             </div>
             <div class="rec-cuerpo">
               <b>Pack de test por tema</b>
-              <span class="txt">Entrena justo donde falla la gente: preguntas con trampas típicas señaladas y soluciones explicadas con su artículo del BOE.</span>
-              <span class="rec-accion">Ver ejemplo real de test</span>
+              <span class="txt">Preguntas de cada tema con las trampas señaladas y la solución explicada con su artículo.</span>
+              <span class="rec-accion">Verlo por dentro</span>
             </div>
           </a>
-          <a class="otra" data-evento="rec_final_lista" href="mailto:parrilla38apps@gmail.com?subject=Lista%20de%20espera%3A%20Recta%20final&amp;body=Oposici%C3%B3n%3A%20%0A">O apúntate a «Recta final» (próximamente)</a>
+          <a class="otra" data-evento="rec_final_lista" href="mailto:parrilla38apps@gmail.com?subject=Lista%20de%20espera%3A%20Recta%20final&amp;body=Oposici%C3%B3n%3A%20%0A">¿Te queda poco? Apúntate a «Recta final» (próximamente)</a>
           <a class="otra" data-ref data-evento="rec_final_tutor" href="https://coposita.es/asistente">Y haz test gratis con el tutor de Coposita</a>
         </div>
 
-        <div class="resultado" id="r-gratis" hidden tabindex="-1">
-          <p class="para">Empieza hoy sin pagar nada:</p>
-          <a class="rec-card rec-card--verde" data-ref data-evento="rec_gratis_coposita" href="https://coposita.es/">
+        <div class="resultado" id="r-memoria" hidden tabindex="-1">
+          <p class="para">Lo que te viene bien:</p>
+          <a class="rec-card rec-card--azul" data-ref data-evento="rec_memoria_esquemas" href="/#esquemas">
+            <div class="rec-foto" style="--fondo:var(--n-rosa)">
+              <span class="sello">59 € con IVA · cualquier oposición</span>
+              <img src="assets/ilustraciones/esquemas-mini.webp" srcset="assets/ilustraciones/esquemas-mini.webp 480w, assets/ilustraciones/esquemas.webp 800w" sizes="(min-width:600px) 520px, 92vw" alt="Ilustración de un cuaderno de esquemas en colores" width="480" height="360">
+            </div>
             <div class="rec-cuerpo">
-              <span class="rec-sello-inline">Gratis · sin cuenta</span>
-              <b>Coposita</b>
-              <span class="txt">Temario oficial en PDF, exámenes de otros años, planificador de estudio y prompts para estudiar con IA.</span>
-              <span class="rec-accion">Entrar en Coposita</span>
+              <b>Pack de esquemas</b>
+              <span class="txt">Cada tema en tablas, fichas y cifras clave, para repasarlo sin releerlo entero.</span>
+              <span class="rec-accion">Verlo por dentro</span>
             </div>
           </a>
-          <a class="otra" data-ref data-evento="rec_gratis_tutor" href="https://coposita.es/asistente">Y prueba gratis a Copo, tu tutor 24 horas</a>
         </div>
       </section>
 
@@ -383,10 +393,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 
       <section aria-labelledby="tienda-directa">
         <div class="sec-titulo">
-          <h2 id="tienda-directa">Entra directo a la tienda</h2>
+          <h2 id="tienda-directa">Todo lo que tengo</h2>
           <a href="/" data-ref data-evento="enlaces_ver_todo">Ver todo →</a>
         </div>
         <ul class="mini-grid">
+          <li class="mini-li-span">
+            <a class="mini-card mini-card--pack" href="/#pack" data-ref data-evento="enlaces_pack">
+              <span class="mini-foto"><img src="assets/ilustraciones/pack-mini.webp" alt="Pack completo" width="640" height="360" loading="lazy"></span>
+              <span class="mini-cuerpo">
+                <b>Pack completo</b>
+                <small>Todo junto, con simulacros y tutor con IA.</small>
+                <span class="mini-pie"><strong>Desde 199,65&nbsp;€</strong><span>Ver →</span></span>
+              </span>
+            </a>
+          </li>
           <li>
             <a class="mini-card" href="/#planning" data-ref data-evento="enlaces_planning">
               <span class="mini-foto" style="--fondo:var(--n-azul)"><img src="assets/ilustraciones/planning-mini.webp" alt="Planning hasta tu examen" width="480" height="360" loading="lazy"></span>
@@ -424,16 +444,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
             </a>
           </li>
           <li class="mini-li-span">
-            <a class="mini-card mini-card--pack" href="/#pack" data-ref data-evento="enlaces_pack">
-              <span class="mini-foto"><img src="assets/ilustraciones/pack-mini.webp" alt="Pack completo de 0 a 100" width="640" height="360" loading="lazy"></span>
-              <span class="mini-cuerpo">
-                <b>Pack completo + Copo 24&nbsp;h</b>
-                <small>Todo lo anterior junto, tarjetas y simulacros.</small>
-                <span class="mini-pie"><strong>Desde 199,65&nbsp;€</strong><span>Ver →</span></span>
-              </span>
-            </a>
-          </li>
-          <li class="mini-li-span">
             <a class="mini-card mini-card--otra" href="/#otra" data-ref data-evento="enlaces_otra">
               <span class="mini-foto"><img src="assets/ilustraciones/medida-mini.webp" alt="Parrilla a tu medida" width="480" height="360" loading="lazy"></span>
               <span class="mini-cuerpo">
@@ -453,11 +463,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
         <div class="chips">
           <a class="chip chip--verde" href="https://coposita.es/" data-ref data-evento="enlaces_coposita">
             <span class="chip-top"><span>Coposita</span><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-            <small>Herramientas gratis, sin cuenta</small>
+            <small>Mi web de herramientas, sin cuenta</small>
           </a>
           <a class="chip chip--azul" href="https://coposita.es/asistente" data-ref data-evento="enlaces_tutor">
-            <span class="chip-top"><span>Copo, tutor 24&nbsp;h</span><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-            <small>Test, esquemas y plan gratis</small>
+            <span class="chip-top"><span>Copo</span><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            <small>Tutor con IA, gratis para empezar</small>
           </a>
         </div>
       </section>
@@ -486,8 +496,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
   var r=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20)||'web';
   var saludo=document.getElementById('origen-saludo');
   if(saludo){
-    if(r==='ig')saludo.textContent='vienes de Instagram · elige tu paso';
-    else if(r==='tt')saludo.textContent='vienes de TikTok · elige tu paso';
+    if(r==='ig')saludo.textContent='hola, vienes de Instagram';
+    else if(r==='tt')saludo.textContent='hola, vienes de TikTok';
   }
   document.querySelectorAll('a[data-ref]').forEach(function(a){
     var u=new URL(a.getAttribute('href'),location.href);
@@ -501,7 +511,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
   });
 })();
 
-// Selector «¿En qué punto estás?»: muestra la tarjeta recomendada y oculta las demás.
+// Selector «¿Qué necesitas?»: muestra la tarjeta recomendada y oculta las demás.
 (function(){
   var bs=document.querySelectorAll('.opcion');
   bs.forEach(function(b){
