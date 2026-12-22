@@ -65,7 +65,7 @@ Cada botón de compra, contacto o tutor de `index.html` lleva `data-evento`. Al 
 | `cta_barra_fija` | Barra fija del móvil |
 | `pack_instagram` | Instagram desde el bloque de la plantilla |
 | `pack_correo` | Cualquier botón de correo |
-| `muestra_*` | Clic hacia la muestra gratis; el final dice desde dónde: `portada`, `abanico`, `barra`, `ficha`, `faq`, `gratis` (portada), `pack`, `incluye` (`/pack`) y `enlaces` |
+| `muestra_*` | Clic hacia la muestra gratis; el final dice desde dónde: `portada`, `abanico`, `barra`, `ficha`, `faq`, `gratis` (portada), `pack`, `incluye`, `demo` (`/pack`) y `enlaces` |
 | `portada_guia`, `guia_*` | Selector «¿Qué necesitas?»: abrirlo y opción elegida |
 | `punto_*`, `rec_*` | Lo mismo en `/enlaces` |
 | `como_instagram`, `como_correo` | Botones de «Cómo se pide» |

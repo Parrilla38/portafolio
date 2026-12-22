@@ -513,7 +513,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
 
 // Selector «¿Qué necesitas?»: muestra la tarjeta recomendada y oculta las demás.
 (function(){
-  var bs=document.querySelectorAll('.opcion');
+  var bs=document.querySelectorAll('button.opcion');
   bs.forEach(function(b){
     b.addEventListener('click',function(){
       bs.forEach(function(o){
