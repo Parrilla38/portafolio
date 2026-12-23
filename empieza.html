@@ -193,6 +193,7 @@ h1:focus{outline:none}
   display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;align-items:start;background:#fff;cursor:pointer;
   border:2px solid var(--tinta);border-radius:12px;padding:12px 13px;line-height:1.4;
 }
+.acepta small{display:block;font-size:.92rem;margin-top:3px}
 .acepta input{width:26px;height:26px;accent-color:var(--verde-osc);cursor:pointer}
 .acepta label:has(input:checked){background:var(--n-verde)}
 .salida{margin-top:14px}
@@ -289,8 +290,11 @@ h1:focus{outline:none}
     temario:{n:'Solo el temario',d:'La ley explicada en palabras normales y subrayada.',precio:'149\u00a0€',leyes:true,pasos:['oposicion','xTemario','temas','edicion','xComo']},
     planning:{n:'Planning',d:'Qué estudiar cada día hasta el examen, con tus horas.',precio:'29\u00a0€',pasos:['oposicion'].concat(PLAN,['xComo'])},
     test:{n:'Pack de test',d:'Preguntas de cada tema, con la solución explicada.',precio:'49\u00a0€',leyes:true,pasos:['oposicion','xTest','xComo']},
-    esquemas:{n:'Pack de esquemas',d:'Cada tema en tablas, fichas y cifras clave.',precio:'59\u00a0€',leyes:true,pasos:['oposicion','xEsquemas','xComo']}
+    esquemas:{n:'Pack de esquemas',d:'Cada tema en tablas, fichas y cifras clave.',precio:'59\u00a0€',leyes:true,pasos:['oposicion','xEsquemas','xComo']},
+    // Sin precio cerrado: no pasa por el acuerdo ni usa ARRANCO, que es para quien ya ha aceptado un precio.
+    medida:{n:'Varias oposiciones',d:'O un temario muy grande. Me lo cuentas y te hago un precio.',precio:'A medida',directo:'MEDIDA',pasos:['varias','necesita']}
   };
+  var NECESITA={pack:'El pack completo',temario:'Solo el temario',otra:'Otra cosa o no lo tengo claro'};
   var LEYES='Lleva los temas de tu programa que salen de leyes. Si alguno no entra, te digo cuál antes de pagar.';
 
   var qs=new URLSearchParams(location.search);
@@ -334,11 +338,13 @@ h1:focus{outline:none}
   function horasSemana(){return r.hLab*5+r.hFin*2;}
 
   /* ---------- pasos: qué falta y en qué orden ---------- */
-  function lista(){return ['producto'].concat(r.producto?PRODUCTOS[r.producto].pasos.concat(['acuerdo','clave']):[]);}
+  function lista(){return ['producto'].concat(r.producto?PRODUCTOS[r.producto].pasos.concat(PRODUCTOS[r.producto].directo?['clave']:['acuerdo','clave']):[]);}
   var HECHO={
     producto:function(){return !!r.producto;},
     oposicion:function(){return limpio(r.opo).length>2&&limpio(r.org).length>1;},
     temas:function(){return r.temas==='nose'||temasBuenos();},
+    varias:function(){return limpio(r.varias).length>2;},
+    necesita:function(){return !!r.necesita;},
     edicion:function(){return !!r.edicion;},
     fecha:function(){return r.fecha==='si'?fechaBuena():!!r.fecha;},
     horas:function(){return r.hLab>=0&&r.hFin>=0&&horasSemana()>0;},
@@ -356,7 +362,7 @@ h1:focus{outline:none}
     clearTimeout(espera);espera=0;
     actual=permitido(id);
     if(modo==='nuevo')profundidad++;
-    if(modo!=='historial')history[modo==='nuevo'?'pushState':'replaceState']({paso:actual,n:profundidad},'');
+    if(modo!=='historial')history[modo==='nuevo'?'pushState':'replaceState']({paso:actual,n:profundidad,prod:r.producto},'');
     pinta();
     if(modo){window.scrollTo(0,0);var h=form.querySelector('h1');if(h)h.focus({preventScroll:true});}
     evento('empieza_paso');
@@ -381,6 +387,8 @@ h1:focus{outline:none}
   }
   window.addEventListener('popstate',function(e){
     if(!e.state||!e.state.paso)return;
+    // Cada pantalla recuerda su producto: si se cambió por el camino, «atrás» vuelve al que había.
+    if(e.state.prod)pon('producto',e.state.prod);
     profundidad=e.state.n||0;ir(e.state.paso,'historial');
   });
 
@@ -415,6 +423,14 @@ h1:focus{outline:none}
       return b;
     })),el('p',{class:'pie-foto'},'Páginas reales de un ejemplo de Administrativo del Estado. Toca para ampliar.'));
   }
+  // Salida para quien no encaja en los tramos: se lleva lo que ya haya contestado para no preguntarlo dos veces.
+  function aMedida(){
+    evento('empieza_a_medida');
+    if(!limpio(r.varias)&&limpio(r.opo))r.varias=(limpio(r.opo)+(limpio(r.org)?' ('+limpio(r.org)+')':'')+(r.temas>0?', '+r.temas+' temas':'')).slice(0,250);
+    if(!r.necesita&&(r.producto==='pack'||r.producto==='temario'))r.necesita=r.producto;
+    pon('producto','medida');ir('varias','nuevo');
+  }
+  function salidaMedida(pregunta){return el('p',{class:'duda'},pregunta+' ',el('button',{type:'button',class:'enlace',onclick:aMedida},'Te hago un precio a medida'));}
   function explica(ti,ay,l,f){return [titulo(ti,ay),el('div',{class:'explica explica--foto'},puntos(l),fotos(f))];}
 
   /* ---------- pantallas ---------- */
@@ -430,13 +446,25 @@ h1:focus{outline:none}
     oposicion:{pregunta:true,falta:'Escribe tu oposición y quién la convoca.',pinta:function(){
       return [titulo('¿Qué oposición preparas?','Todo se hace con el programa oficial de tu convocatoria, así que necesito saber cuál es.'),
         campo('opo','Oposición',{max:80,ej:'Ej.: Auxiliar administrativo'}),
-        campo('org','¿Quién la convoca?',{max:60,ej:'Ej.: Ayuntamiento, comunidad, Estado…',nota:'El ayuntamiento, la comunidad autónoma o el ministerio.'})];
+        campo('org','¿Quién la convoca?',{max:60,ej:'Ej.: Ayuntamiento, comunidad, Estado…',nota:'El ayuntamiento, la comunidad autónoma o el ministerio.'}),
+        salidaMedida('¿Preparas varias a la vez?')];
     }},
-    temas:{pregunta:true,falta:'Pon un número del 1 al 200 o toca «No lo sé».',pinta:function(){
-      var caja=el('p',{class:'caja caja--verde','aria-live':'polite',hidden:true}),pack=r.producto==='pack';
+    varias:{pregunta:true,falta:'Escribe qué oposiciones preparas.',pinta:function(){
+      return [titulo('¿Qué oposiciones preparas?','Ponlas todas. Miro qué temas comparten y te hago un precio para ti.'),
+        campo('varias','Tus oposiciones',{largo:true,max:250,ej:'Ej.: Auxiliar del Estado (28 temas) y Auxiliar del Ayuntamiento de…',nota:'Con quién las convoca y cuántos temas tienen, si lo sabes.'})];
+    }},
+    necesita:{pregunta:true,falta:'Elige una opción para seguir.',pinta:function(){
+      return [titulo('¿Qué necesitas de cada una?'),el('div',{class:'opciones'},
+        opcion('necesita','pack',NECESITA.pack,'Temario, plan, test, esquemas y simulacros.'),
+        opcion('necesita','temario',NECESITA.temario,'Los temas, para estudiar a tu ritmo.'),
+        opcion('necesita','otra',NECESITA.otra,'Lo hablamos en el chat.'))];
+    }},
+    temas:{pregunta:true,falta:function(){return r.temas>200?'Con más de 200 temas, toca «Te hago un precio a medida».':'Pon un número del 1 al 200 o toca «No lo sé».';},pinta:function(){
+      var caja=el('p',{class:'caja caja--verde','aria-live':'polite',hidden:true}),pack=r.producto==='pack',medida=salidaMedida('¿Es un temario muy grande o son varias oposiciones?');
       var nose=el('button',{type:'button',class:'toque',onclick:function(){pon('temas','nose');form.querySelector('#c-temas').value='';actualiza();}},'No lo sé');
       function actualiza(){
         nose.setAttribute('aria-pressed',r.temas==='nose'?'true':'false');caja.textContent='';caja.hidden=!hecho('temas');
+        medida.className=r.temas>40?'caja caja--amarilla':'duda';
         if(caja.hidden)return;
         if(r.temas==='nose')caja.append('Sin problema: los cuento yo en tu programa oficial y te lo digo antes de pagar.'+(pack?' El pack cuesta '+TRAMOS.map(function(t){return t.precio+' '+t.txt;}).join(', ')+'.':''));
         else if(pack)caja.append('Con '+r.temas+(r.temas===1?' tema':' temas')+', tu pack cuesta ',el('b',{},precio()),' con IVA.');
@@ -446,7 +474,7 @@ h1:focus{outline:none}
         lee:function(v){return /^\d{1,3}$/.test(v.trim())?Number(v):undefined;},alCambiar:function(){actualiza();}});
       var entrada=c.querySelector('input');entrada.required=false;c.appendChild(el('div',{class:'fila-num'},entrada,nose));
       actualiza();
-      return [titulo('¿Cuántos temas tiene tu programa?',(pack?'El precio del pack depende de esto. ':'')+'Cuenta los del programa oficial de la convocatoria, no los de una editorial.'),c,caja];
+      return [titulo('¿Cuántos temas tiene tu programa?',(pack?'El precio del pack depende de esto. ':'')+'Cuenta los del programa oficial de la convocatoria, no los de una editorial.'),c,caja,medida];
     }},
     edicion:{pregunta:true,falta:'Elige cómo quieres el temario.',pinta:function(){
       return [titulo('¿Cómo quieres el temario?'),el('div',{class:'opciones'},
@@ -548,11 +576,11 @@ h1:focus{outline:none}
         r.producto==='temario'?el('p',{class:'caja caja--amarilla'},'El pack completo cuesta desde '+TRAMOS[0].precio+' y añade planning, test, esquemas, simulacros y los temas que no salen de leyes. ',
           el('button',{type:'button',class:'enlace',onclick:function(){evento('empieza_sube_pack');pon('producto','pack');ir(pendiente(),'nuevo');}},'Prefiero el pack completo')):null,
         el('fieldset',{class:'acepta'},el('legend',{},'¿Estás de acuerdo?'),t.map(function(x,i){
-          var c=el('input',{type:'checkbox',onchange:function(){acepta[i]=this.checked;form.querySelector('.error').textContent='';}});c.checked=acepta[i];return el('label',{},c,el('span',{},x));})),
+          var c=el('input',{type:'checkbox',onchange:function(){acepta[i]=this.checked;form.querySelector('.error').textContent='';}});c.checked=acepta[i];return el('label',{},c,el('span',{},x,i===2?el('small',{},'Ahora mismo no pagas nada: es solo para saberlo.'):null));})),
         el('div',{class:'salida'},el('button',{type:'button',class:'enlace','aria-expanded':'false',onclick:function(){otras.hidden=!otras.hidden;this.setAttribute('aria-expanded',String(!otras.hidden));if(!otras.hidden)evento('empieza_no_encaja');}},'Ahora mismo no me encaja'),otras)];
     }},
     clave:{pregunta:true,pinta:function(){
-      var txt=mensaje(),aviso=el('p',{class:'copiado',role:'status'}),area=el('textarea',{class:'mensaje',readonly:true,'aria-label':'Tu mensaje'});
+      var dir=PRODUCTOS[r.producto].directo,palabra=dir||CLAVE,txt=mensaje(),aviso=el('p',{class:'copiado',role:'status'}),area=el('textarea',{class:'mensaje',readonly:true,'aria-label':'Tu mensaje'});
       area.value=txt;
       function copia(){area.focus({preventScroll:true});area.select();area.setSelectionRange(0,txt.length);try{return document.execCommand('copy');}catch(e){return false;}}
       var boton=el('a',{class:'boton boton--rojo boton--ancho',href:CHAT,target:matchMedia('(pointer:fine)').matches?'_blank':null,rel:'noopener',onclick:function(e){
@@ -564,10 +592,10 @@ h1:focus{outline:none}
         if(!boton.dataset.avisado){aviso.className='copiado';aviso.textContent='Mensaje copiado. Pégalo en el chat y envíalo.';}
         evento('empieza_instagram');
       }},'Copiar mi mensaje y abrir Instagram');
-      return [titulo('Listo. Tu palabra clave es:'),el('strong',{class:'clave'},CLAVE),
-        el('p',{class:'ayuda'},'Con ella sé que lo has visto todo y que quieres empezar. Toca el botón, pega el mensaje en el chat y envíalo. Compruebo tu programa y te paso el pago.'),
+      return [titulo('Listo. Tu palabra clave es:'),el('strong',{class:'clave'},palabra),
+        el('p',{class:'ayuda'},dir?'Con ella sé que buscas un precio a medida. Toca el botón, pega el mensaje en el chat y envíalo. Miro tus programas y te digo cuánto sería.':'Con ella sé que lo has visto todo y que quieres empezar. Toca el botón, pega el mensaje en el chat y envíalo. Compruebo tu programa y te paso el pago.'),
         boton,aviso,area,
-        el('p',{class:'duda'},'¿No usas Instagram? ',el('a',{href:'mailto:'+CORREO+'?subject='+encodeURIComponent(CLAVE+' · '+PRODUCTOS[r.producto].n)+'&body='+encodeURIComponent(txt.replace(/\n/g,'\r\n')),'data-evento':'empieza_correo'},'Mándamelo por correo'),'.')];
+        el('p',{class:'duda'},'¿No usas Instagram? ',el('a',{href:'mailto:'+CORREO+'?subject='+encodeURIComponent(palabra+' · '+PRODUCTOS[r.producto].n)+'&body='+encodeURIComponent(txt.replace(/\n/g,'\r\n')),'data-evento':'empieza_correo'},'Mándamelo por correo'),'.')];
     }}
   };
 
@@ -584,6 +612,8 @@ h1:focus{outline:none}
     return f;
   }
   function mensaje(){
+    var p=PRODUCTOS[r.producto];
+    if(p.directo)return p.directo+'\n\nProducto: '+p.n+' (precio a medida)\nPreparo: '+limpio(r.varias)+'\nNecesito: '+NECESITA[r.necesita]+'\n\n¿Qué precio me harías?';
     return CLAVE+'\n\n'+filas().map(function(f){return f[0]+': '+f[1];}).join('\n')+'\nPrecio: '+precio()+' con IVA\n\nHe visto lo que lleva, los plazos y el precio, y estoy de acuerdo. Cuando lo compruebes, pásame el pago.';
   }
 
