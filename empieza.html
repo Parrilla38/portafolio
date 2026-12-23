@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pide lo tuyo · Parrilla_Opos</title>
+<meta name="description" content="Cuéntame tu oposición, mira qué te preparo, cuándo te llega y cuánto cuesta. Si te encaja, me escribes por Instagram.">
+<link rel="canonical" href="https://www.parrillaopos.es/empieza">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#2b6e4f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fuentes/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fuentes/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Parrilla_Opos">
+<meta property="og:title" content="Pide lo tuyo · Parrilla_Opos">
+<meta property="og:description" content="Cuéntame tu oposición y mira qué te preparo, cuándo te llega y cuánto cuesta.">
+<meta property="og:url" content="https://www.parrillaopos.es/empieza">
+<meta property="og:image" content="https://www.parrillaopos.es/og.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/assets/fuentes/bricolage-latin.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fuentes/schibsted-latin.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(/assets/fuentes/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fuentes/schibsted-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{
+  --tinta:#16161a;
+  --suave:#464852;
+  --papel:#fbfbf7;
+  --papel-suave:#f4f3ec;
+  --renglon:#d7dde6;
+  --mesa:#2b6e4f;
+  --amarillo:#f4c430;
+  --verde-osc:#16794d;
+  --azul:#2d5bff;
+  --rojo-osc:#c9241b;
+  --n-amarillo:#fff0a8;
+  --n-rosa:#ffd1e3;
+  --n-verde:#cdf3dd;
+  --n-azul:#d5e0ff;
+  --n-lila:#e6ddff;
+  --f-t:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-x:"Schibsted Grotesk",system-ui,sans-serif;
+  --f-m:"Segoe Print","Bradley Hand","Segoe Script",cursive;
+  --muelle:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{
+  font-family:var(--f-x);color:var(--tinta);line-height:1.5;font-size:1.0625rem;
+  background:var(--mesa) radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/18px 18px;
+  padding:10px 10px 30px;min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+@media(min-width:760px){body{padding:28px 28px 44px}}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+svg{display:block;flex:none}
+h1,h2,h3{font-family:var(--f-t);line-height:1.1;letter-spacing:-.025em}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+h1:focus{outline:none}
+[hidden]{display:none!important}
+.svg-ico{width:18px;height:18px}
+
+.hoja{
+  max-width:760px;margin:0 auto;
+  background:var(--papel) repeating-linear-gradient(transparent 0 27px,var(--renglon) 27px 28px);
+  border-radius:8px 8px 20px 20px;
+  box-shadow:0 32px 64px -22px rgba(0,0,0,.52),0 0 0 2px rgba(22,22,26,.12);
+  position:relative;overflow:hidden;overflow:clip;
+}
+.hoja::before{content:"";position:absolute;top:0;bottom:0;left:18px;width:2px;background:rgba(201,36,27,.36);pointer-events:none}
+@media(min-width:760px){.hoja::before{left:40px}}
+.anillas{
+  height:26px;
+  background:radial-gradient(circle at 50% 60%,var(--mesa) 6px,transparent 7px) 0 0/40px 26px repeat-x;
+  border-bottom:2px dashed rgba(22,22,26,.12);
+}
+.dentro{padding:14px 14px 20px 28px;position:relative}
+@media(min-width:760px){.dentro{padding:22px 40px 30px 66px}}
+
+.cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.marca{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--f-t);font-weight:800;font-size:1.12rem;text-decoration:none;letter-spacing:-.02em;
+}
+.marca i{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--tinta);color:var(--amarillo);box-shadow:2.5px 2.5px 0 var(--rojo-osc);flex:none;
+}
+.salir{font-weight:700;font-size:.92rem;color:var(--suave);min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+
+.avance{margin-bottom:18px}
+.avance-txt{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:700;color:var(--suave);margin-bottom:6px}
+.avance-barra{height:12px;border:2px solid var(--tinta);border-radius:7px;background:#fff;overflow:hidden}
+.avance-barra i{display:block;height:100%;width:100%;background:var(--amarillo);transform-origin:left;transition:transform .35s var(--muelle)}
+
+.paso{animation:entra .28s var(--muelle)}
+@keyframes entra{from{opacity:0;transform:translateX(14px)}}
+.paso h1{font-size:clamp(1.5rem,6.4vw,2.05rem);margin-bottom:8px;text-wrap:balance}
+.paso .ayuda{color:var(--suave);font-size:1rem;margin-bottom:16px;max-width:58ch}
+
+/* Opciones */
+.opciones{display:grid;gap:10px}
+@media(min-width:760px){.opciones--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opcion{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;text-align:left;
+  background:#fff;border:2.5px solid var(--tinta);border-radius:14px;padding:12px 14px;min-height:64px;cursor:pointer;
+  box-shadow:3px 3px 0 var(--tinta);transition:transform .15s,box-shadow .15s,background .15s;
+}
+.opcion:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
+.opcion[aria-pressed="true"]{background:var(--n-amarillo)}
+.opcion b{font-family:var(--f-t);font-size:1.1rem;line-height:1.2;display:block}
+.opcion small{font-size:.94rem;color:var(--suave);line-height:1.35;display:block}
+.opcion strong{font-family:var(--f-t);font-size:1.05rem;white-space:nowrap;text-align:right}
+.opcion--pack{background:var(--rojo-osc);color:#fff}
+.opcion--pack small{color:#fff}
+.opcion--pack[aria-pressed="true"]{background:var(--rojo-osc);outline:3px solid var(--amarillo);outline-offset:-7px}
+.opcion--pack strong small{text-align:right;font-family:var(--f-x);font-weight:600}
+
+/* Campos */
+.campo{margin-bottom:16px}
+.campo label,.campo .etq{display:block;font-weight:800;margin-bottom:6px}
+.campo input,.campo textarea{
+  width:100%;background:#fff;border:2.5px solid var(--tinta);border-radius:12px;padding:.75rem .9rem;min-height:54px;font-size:1.1rem;
+}
+.campo textarea{min-height:92px;resize:vertical;line-height:1.4}
+.campo input::placeholder,.campo textarea::placeholder{color:#6b6d77;opacity:1}
+.campo input[aria-invalid="true"],.campo textarea[aria-invalid="true"]{border-color:var(--rojo-osc);background:#fff5f4}
+.campo .nota{font-size:.92rem;color:var(--suave);margin-top:6px}
+.campo--num input{max-width:160px;font-family:var(--f-t);font-weight:800;font-size:1.5rem;text-align:center}
+.fila-num{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.toque{
+  background:#fff;border:2.5px solid var(--tinta);border-radius:12px;font-weight:800;padding:.6rem 1rem;min-height:54px;cursor:pointer;
+}
+.toque[aria-pressed="true"]{background:var(--n-amarillo);box-shadow:3px 3px 0 var(--tinta)}
+.horas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(min-width:600px){.horas{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.horas .toque{padding:.4rem 0;min-height:48px;font-family:var(--f-t);font-size:1.1rem}
+
+.caja{
+  background:#fff;border:2px solid var(--tinta);border-radius:13px;padding:12px 14px;font-size:1rem;margin-bottom:14px;
+}
+.caja--verde{background:var(--n-verde)}
+.caja--amarilla{background:var(--n-amarillo)}
+.caja b{font-family:var(--f-t);font-size:1.08rem}
+.error{color:var(--rojo-osc);font-weight:700;margin-top:10px}
+.error:empty{display:none}
+
+/* Explicaciones */
+.explica{display:grid;gap:16px}
+@media(min-width:760px){.explica--foto{grid-template-columns:minmax(0,1fr) 230px;align-items:start;gap:26px}}
+.lista{list-style:none;display:grid;gap:10px}
+.lista li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.lista li svg{width:26px;height:26px;padding:4px;border:2px solid var(--tinta);border-radius:8px;background:var(--n-verde)}
+.lista b{display:block;line-height:1.3}
+.lista span{color:var(--suave);font-size:.98rem;line-height:1.4;display:block}
+@media(min-width:760px){.lista--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}}
+.fotos{display:flex;gap:10px;justify-content:center}
+.pagina{
+  border:2.5px solid var(--tinta);border-radius:8px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 var(--tinta);
+  cursor:zoom-in;padding:0;flex:0 1 230px;min-width:0;
+}
+.pagina img{width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;background:var(--papel-suave)}
+.fotos--una .pagina{flex-basis:210px}
+@media(min-width:760px){.fotos--una .pagina{flex-basis:230px}}
+.pie-foto{font-size:.88rem;color:var(--suave);text-align:center;margin-top:9px}
+
+.tiempos{list-style:none;display:grid;gap:12px;margin-bottom:14px}
+.tiempos li{background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:13px 14px;box-shadow:3px 3px 0 var(--tinta)}
+.tiempos em{
+  display:inline-block;font-style:normal;font-family:var(--f-t);font-weight:800;border:2px solid var(--tinta);
+  border-radius:8px;padding:1px 9px;margin-bottom:5px;background:var(--n-azul);
+}
+.tiempos li:nth-child(2) em{background:var(--n-amarillo)}
+.tiempos li:nth-child(3) em{background:var(--n-verde)}
+
+/* Precio y acuerdo */
+.resumen{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--tinta);margin-bottom:14px;font-size:1rem}
+.resumen th,.resumen td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--renglon);overflow-wrap:anywhere}
+.resumen th{width:36%;color:var(--suave);font-weight:700}
+.resumen tr:last-child>*{border-bottom:0}
+.precio{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;
+  background:var(--n-amarillo);border:2.5px solid var(--tinta);border-radius:14px;padding:12px 16px;box-shadow:4px 4px 0 var(--tinta);margin-bottom:18px;
+}
+.precio strong{font-family:var(--f-t);font-size:clamp(1.5rem,7vw,2rem);line-height:1.1}
+.acepta{display:grid;gap:9px;border:0}
+.acepta legend{font-family:var(--f-t);font-weight:800;font-size:1.12rem;margin-bottom:9px}
+.acepta label{
+  display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;align-items:start;background:#fff;cursor:pointer;
+  border:2px solid var(--tinta);border-radius:12px;padding:12px 13px;line-height:1.4;
+}
+.acepta input{width:26px;height:26px;accent-color:var(--verde-osc);cursor:pointer}
+.acepta label:has(input:checked){background:var(--n-verde)}
+.salida{margin-top:14px}
+.enlace{background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--suave);cursor:pointer;min-height:44px;padding:4px 0;text-align:left}
+.enlace:hover{color:var(--tinta)}
+.otras{display:grid;gap:9px;margin-top:6px}
+
+/* Palabra clave */
+.clave{
+  display:block;text-align:center;font-family:var(--f-t);font-weight:800;font-size:clamp(2.3rem,13vw,3.6rem);letter-spacing:.01em;line-height:1.1;
+  background:var(--n-amarillo);border:3px dashed var(--tinta);border-radius:16px;padding:14px 8px;margin-bottom:16px;
+}
+.mensaje{
+  width:100%;background:#fff;border:2px solid var(--tinta);border-radius:12px;padding:12px 14px;font-size:1rem;line-height:1.45;resize:none;
+}
+.copiado{font-weight:800;color:var(--verde-osc);margin:10px 0;min-height:1.5em}
+.copiado.mal{color:var(--rojo-osc)}
+
+.boton{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-align:center;
+  font-weight:800;text-decoration:none;padding:.8rem 1.15rem;border-radius:12px;
+  border:2.5px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);
+  transition:transform .16s var(--muelle),box-shadow .16s var(--muelle),background .16s;
+  cursor:pointer;background:#fff;color:var(--tinta);min-height:54px;line-height:1.15;
+}
+.boton:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+.boton:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.boton--rojo{background:var(--rojo-osc);color:#fff}
+.boton--ancho{width:100%}
+.mover{
+  position:sticky;bottom:0;z-index:5;display:flex;gap:10px;margin:18px -10px 0 -6px;padding:12px 14px calc(14px + env(safe-area-inset-bottom)) 6px;
+  background:linear-gradient(transparent,var(--papel) 26%);
+}
+.mover--quieto{position:static;background:none}
+.mover .boton--rojo{flex:1}
+@media(min-width:760px){.mover{margin:22px 0 0;padding:12px 6px 14px 0}.mover .boton--rojo{flex:0 1 330px;margin-left:auto}}
+.duda{font-size:.92rem;color:var(--suave);margin-top:8px}
+
+.pie{max-width:760px;margin:14px auto 0;color:#e2efe7;font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.pie a{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+
+.lupa{border:0;padding:0;margin:auto;background:transparent;max-width:min(96vw,820px);max-height:96dvh;overflow:auto}
+.lupa::backdrop{background:rgba(10,14,12,.86)}
+.lupa img{width:100%;border-radius:6px}
+.lupa button{position:sticky;top:8px;float:right;margin:8px;z-index:2;background:#fff;border:2.5px solid var(--tinta);border-radius:10px;font-weight:800;padding:.5rem .9rem;min-height:46px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="hoja">
+  <div class="anillas" aria-hidden="true"></div>
+  <div class="dentro">
+    <header class="cabecera">
+      <a class="marca" href="/" data-ref>
+        <i><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></i>
+        <span>Parrilla_Opos</span>
+      </a>
+      <a class="salir" href="/" data-ref data-evento="empieza_salir">Volver a la tienda</a>
+    </header>
+    <main>
+      <div class="avance" id="avance" hidden>
+        <p class="avance-txt"><span id="avance-prod"></span><span id="avance-num"></span></p>
+        <div class="avance-barra" aria-hidden="true"><i id="avance-i"></i></div>
+      </div>
+      <form id="form" novalidate autocomplete="off"></form>
+      <noscript>
+        <h1>Escríbeme y lo vemos</h1>
+        <p>Este cuestionario necesita JavaScript. Si no lo tienes, cuéntame tu oposición por <a href="https://ig.me/m/parrilla_opos">Instagram</a> o en <a href="mailto:parrilla38apps@gmail.com">parrilla38apps@gmail.com</a>.</p>
+      </noscript>
+    </main>
+  </div>
+</div>
+<footer class="pie">
+  <span>Aquí no se paga nada ni se guardan tus respuestas.</span>
+  <span><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
+</footer>
+<dialog class="lupa" id="lupa" aria-label="Página ampliada"><button type="button">Cerrar</button><img alt=""></dialog>
+
+<script>
+// Cuestionario de venta. Todo pasa en el navegador: las respuestas viven en memoria y solo salen
+// cuando la persona pega el mensaje en Instagram o lo manda por correo.
+(function(){
+  'use strict';
+  var CLAVE='ARRANCO';                       // la misma palabra está dada de alta en ManyOpos
+  var CHAT='https://ig.me/m/parrilla_opos';
+  var CORREO='parrilla38apps@gmail.com';
+  var TRAMOS=[{max:25,precio:'199,65\u00a0€',txt:'hasta 25 temas'},{max:40,precio:'216,59\u00a0€',txt:'de 26 a 40 temas'},{max:Infinity,precio:'228,69\u00a0€',txt:'41 temas o más'}];
+  var PLAN=['fecha','horas','horario','partida','xPlan'];
+  var PRODUCTOS={
+    pack:{n:'Pack completo',d:'Temario, plan, test, esquemas, simulacros y tutor. Todo junto.',desde:true,pasos:['oposicion','xTemario','temas','edicion'].concat(PLAN,['xIncluye','xComo'])},
+    temario:{n:'Solo el temario',d:'La ley explicada en palabras normales y subrayada.',precio:'149\u00a0€',leyes:true,pasos:['oposicion','xTemario','temas','edicion','xComo']},
+    planning:{n:'Planning',d:'Qué estudiar cada día hasta el examen, con tus horas.',precio:'29\u00a0€',pasos:['oposicion'].concat(PLAN,['xComo'])},
+    test:{n:'Pack de test',d:'Preguntas de cada tema, con la solución explicada.',precio:'49\u00a0€',leyes:true,pasos:['oposicion','xTest','xComo']},
+    esquemas:{n:'Pack de esquemas',d:'Cada tema en tablas, fichas y cifras clave.',precio:'59\u00a0€',leyes:true,pasos:['oposicion','xEsquemas','xComo']}
+  };
+  var LEYES='Lleva los temas de tu programa que salen de leyes. Si alguno no entra, te digo cuál antes de pagar.';
+
+  var qs=new URLSearchParams(location.search);
+  var limpia=function(v,m){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,m);};
+  var REF=limpia(qs.get('ref'),20)||'web';
+  var r={},visto={},acepta=[false,false,false],actual='',profundidad=0,espera=0;
+  var pedido=limpia(qs.get('p'),12);
+  if(Object.prototype.hasOwnProperty.call(PRODUCTOS,pedido))r.producto=pedido;
+
+  var form=document.getElementById('form'),lupa=document.getElementById('lupa');
+
+  /* ---------- utilidades ---------- */
+  function el(tag,attrs){
+    var n=document.createElement(tag);
+    Object.keys(attrs||{}).forEach(function(k){
+      var v=attrs[k];if(v===undefined||v===null||v===false)return;
+      if(k==='onclick'||k==='oninput'||k==='onchange')n.addEventListener(k.slice(2),v);
+      else n.setAttribute(k,v===true?'':v);
+    });
+    for(var i=2;i<arguments.length;i++)[].concat(arguments[i]).forEach(function(h){if(h||h===0)n.appendChild(h.nodeType?h:document.createTextNode(h));});
+    return n;
+  }
+  function check(){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','3');
+    s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');
+    p.setAttribute('d','M20 6 9 17l-5-5');s.appendChild(p);return s;
+  }
+  function evento(n,paso){try{if(typeof window.va==='function')window.va('event',{name:n,data:{ref:REF,producto:r.producto||'ninguno',paso:paso||actual||'ninguno'}});}catch(e){}}
+  function pon(k,v){if(r[k]!==v){r[k]=v;acepta=[false,false,false];}}   // cambiar una respuesta obliga a volver a aceptar
+  function limpio(v){return String(v||'').replace(/\s+/g,' ').trim();}
+  function hoy(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function fechaBuena(){return /^\d{4}-\d{2}-\d{2}$/.test(r.dia||'')&&r.dia>=hoy()&&r.dia<'2040-01-01';}
+  function temasBuenos(){return Number.isInteger(r.temas)&&r.temas>=1&&r.temas<=200;}
+  function tramo(){return TRAMOS.find(function(t){return r.temas<=t.max;});}
+  function precio(){
+    var p=PRODUCTOS[r.producto];
+    if(!p.desde)return p.precio;
+    return temasBuenos()?tramo().precio:'De '+TRAMOS[0].precio+' a '+TRAMOS[2].precio;
+  }
+  function horasSemana(){return r.hLab*5+r.hFin*2;}
+
+  /* ---------- pasos: qué falta y en qué orden ---------- */
+  function lista(){return ['producto'].concat(r.producto?PRODUCTOS[r.producto].pasos.concat(['acuerdo','clave']):[]);}
+  var HECHO={
+    producto:function(){return !!r.producto;},
+    oposicion:function(){return limpio(r.opo).length>2&&limpio(r.org).length>1;},
+    temas:function(){return r.temas==='nose'||temasBuenos();},
+    edicion:function(){return !!r.edicion;},
+    fecha:function(){return r.fecha==='si'?fechaBuena():!!r.fecha;},
+    horas:function(){return r.hLab>=0&&r.hFin>=0&&horasSemana()>0;},
+    horario:function(){return r.horario==='turnos'?limpio(r.turnos).length>2:!!r.horario;},
+    partida:function(){return r.partida==='algo'?limpio(r.vistos).length>0:!!r.partida;},
+    acuerdo:function(){return acepta.every(Boolean);},
+    clave:function(){return false;}
+  };
+  function hecho(id){return HECHO[id]?HECHO[id]():!!visto[id];}
+  function pendiente(){return lista().find(function(id){return !hecho(id);});}
+  // Nunca se enseña un paso si antes queda algo sin contestar (ni con el botón «adelante» del navegador).
+  function permitido(id){var l=lista(),i=l.indexOf(id),j=l.indexOf(pendiente());return i<0||i>j?l[j]:id;}
+
+  function ir(id,modo){
+    clearTimeout(espera);espera=0;
+    actual=permitido(id);
+    if(modo==='nuevo')profundidad++;
+    if(modo!=='historial')history[modo==='nuevo'?'pushState':'replaceState']({paso:actual,n:profundidad},'');
+    pinta();
+    if(modo){window.scrollTo(0,0);var h=form.querySelector('h1');if(h)h.focus({preventScroll:true});}
+    evento('empieza_paso');
+  }
+  function sigue(){
+    if(espera)return;
+    if(!PANTALLA[actual].pregunta)visto[actual]=true;
+    if(!hecho(actual)){falla(PANTALLA[actual].falta);return;}
+    var l=lista();ir(l[l.indexOf(actual)+1],'nuevo');
+  }
+  function atras(){
+    if(profundidad>0){history.back();return;}
+    var l=lista(),i=l.indexOf(actual);if(i>0)ir(l[i-1],'sitio');
+  }
+  function falla(txt){
+    var e=form.querySelector('.error');if(e)e.textContent=typeof txt==='function'?txt():txt;
+    var malo=null;
+    [].forEach.call(form.querySelectorAll('[data-obliga]'),function(c){var mal=!c.checkValidity()||!limpio(c.value);c.setAttribute('aria-invalid',mal?'true':'false');if(mal&&!malo)malo=c;});
+    // En pantallas largas el aviso queda fuera de la vista: se lleva a la persona a lo que falta.
+    malo=malo||form.querySelector('.acepta input:not(:checked)');
+    if(malo){malo.focus({preventScroll:true});malo.scrollIntoView({block:'center'});}else if(e)e.scrollIntoView({block:'center'});
+  }
+  window.addEventListener('popstate',function(e){
+    if(!e.state||!e.state.paso)return;
+    profundidad=e.state.n||0;ir(e.state.paso,'historial');
+  });
+
+  /* ---------- piezas ---------- */
+  function titulo(t,ayuda){return [el('h1',{tabindex:'-1'},t),ayuda?el('p',{class:'ayuda'},ayuda):null];}
+  // Una opción sin más datos pasa sola a la siguiente pantalla; si pide algo más, se queda.
+  function opcion(k,valor,t,d,extra){
+    extra=extra||{};
+    return el('button',{type:'button',class:'opcion'+(extra.clase?' '+extra.clase:''),'aria-pressed':r[k]===valor?'true':'false',onclick:function(){
+      if(espera)return;
+      pon(k,valor);
+      if(extra.sigueAqui){pinta();var c=form.querySelector('[data-obliga]');if(c)c.focus();return;}
+      [].forEach.call(form.querySelectorAll('.opcion'),function(b){b.setAttribute('aria-pressed','false');});
+      this.setAttribute('aria-pressed','true');
+      espera=setTimeout(function(){espera=0;sigue();},200);
+    }},el('span',{},el('b',{},t),d?el('small',{},d):null),extra.precio||null);
+  }
+  function campo(k,etiqueta,o){
+    var c=el(o.largo?'textarea':'input',{id:'c-'+k,'data-obliga':true,required:true,type:o.largo?null:(o.tipo||'text'),maxlength:o.max,placeholder:o.ej,min:o.min,inputmode:o.modo,enterkeyhint:'next',
+      oninput:function(){pon(k,o.lee?o.lee(this.value):this.value);this.removeAttribute('aria-invalid');var e=form.querySelector('.error');if(e)e.textContent='';if(o.alCambiar)o.alCambiar();}});
+    c.value=o.valor!==undefined?o.valor:(r[k]||'');
+    return el('div',{class:'campo'+(o.clase?' '+o.clase:'')},el('label',{for:'c-'+k},etiqueta),c,o.nota?el('p',{class:'nota'},o.nota):null);
+  }
+  function puntos(l,dos){return el('ul',{class:'lista'+(dos?' lista--2':'')},l.map(function(p){return el('li',{},check(),el('div',{},el('b',{},p[0]),p[1]?el('span',{},p[1]):null));}));}
+  function fotos(l){
+    return el('div',{},el('div',{class:'fotos'+(l.length===1?' fotos--una':'')},l.map(function(f){
+      var im=el('img',{src:'/assets/tienda/'+f[0]+'.webp',alt:f[1],width:'600',height:'849',decoding:'async'});
+      var b=el('button',{type:'button',class:'pagina','aria-label':'Ampliar: '+f[1],onclick:function(){
+        var g=lupa.querySelector('img');g.src='/assets/tienda/'+f[0]+'-g.webp';g.alt=f[1];lupa.showModal();evento('empieza_ampliar');
+      }},im);
+      im.addEventListener('error',function(){b.remove();});
+      return b;
+    })),el('p',{class:'pie-foto'},'Páginas reales de un ejemplo de Administrativo del Estado. Toca para ampliar.'));
+  }
+  function explica(ti,ay,l,f){return [titulo(ti,ay),el('div',{class:'explica explica--foto'},puntos(l),fotos(f))];}
+
+  /* ---------- pantallas ---------- */
+  var PANTALLA={
+    producto:{pregunta:true,falta:'Elige una opción para seguir.',pinta:function(){
+      return [titulo('¿Qué quieres que te prepare?','Son unas preguntas rápidas. Al final sabrás qué te llega, cuándo y cuánto cuesta.'),
+        el('div',{class:'opciones'},Object.keys(PRODUCTOS).map(function(id){
+          var p=PRODUCTOS[id];
+          return opcion('producto',id,p.n,p.d,{clase:id==='pack'?'opcion--pack':'',precio:el('strong',{},p.desde?el('small',{},'desde'):null,p.desde?TRAMOS[0].precio:p.precio)});
+        })),
+        el('p',{class:'duda'},'¿No sabes cuál? ',el('a',{href:'/?ref='+REF+'#guia'},'Dime qué te pasa y te digo cuál te viene bien'),'.')];
+    }},
+    oposicion:{pregunta:true,falta:'Escribe tu oposición y quién la convoca.',pinta:function(){
+      return [titulo('¿Qué oposición preparas?','Todo se hace con el programa oficial de tu convocatoria, así que necesito saber cuál es.'),
+        campo('opo','Oposición',{max:80,ej:'Ej.: Auxiliar administrativo'}),
+        campo('org','¿Quién la convoca?',{max:60,ej:'Ej.: Ayuntamiento, comunidad, Estado…',nota:'El ayuntamiento, la comunidad autónoma o el ministerio.'})];
+    }},
+    temas:{pregunta:true,falta:'Pon un número del 1 al 200 o toca «No lo sé».',pinta:function(){
+      var caja=el('p',{class:'caja caja--verde','aria-live':'polite',hidden:true}),pack=r.producto==='pack';
+      var nose=el('button',{type:'button',class:'toque',onclick:function(){pon('temas','nose');form.querySelector('#c-temas').value='';actualiza();}},'No lo sé');
+      function actualiza(){
+        nose.setAttribute('aria-pressed',r.temas==='nose'?'true':'false');caja.textContent='';caja.hidden=!hecho('temas');
+        if(caja.hidden)return;
+        if(r.temas==='nose')caja.append('Sin problema: los cuento yo en tu programa oficial y te lo digo antes de pagar.'+(pack?' El pack cuesta '+TRAMOS.map(function(t){return t.precio+' '+t.txt;}).join(', ')+'.':''));
+        else if(pack)caja.append('Con '+r.temas+(r.temas===1?' tema':' temas')+', tu pack cuesta ',el('b',{},precio()),' con IVA.');
+        else caja.append('Apuntado: '+r.temas+(r.temas===1?' tema.':' temas.'));
+      }
+      var c=campo('temas','Número de temas',{clase:'campo--num',tipo:'text',modo:'numeric',max:3,valor:temasBuenos()?r.temas:'',ej:'0',
+        lee:function(v){return /^\d{1,3}$/.test(v.trim())?Number(v):undefined;},alCambiar:function(){actualiza();}});
+      var entrada=c.querySelector('input');entrada.required=false;c.appendChild(el('div',{class:'fila-num'},entrada,nose));
+      actualiza();
+      return [titulo('¿Cuántos temas tiene tu programa?',(pack?'El precio del pack depende de esto. ':'')+'Cuenta los del programa oficial de la convocatoria, no los de una editorial.'),c,caja];
+    }},
+    edicion:{pregunta:true,falta:'Elige cómo quieres el temario.',pinta:function(){
+      return [titulo('¿Cómo quieres el temario?'),el('div',{class:'opciones'},
+        opcion('edicion','completo','Completo','Cada tema desarrollado entero, para estudiarlo desde el principio.'),
+        opcion('edicion','resumen','Resumen','Lo esencial de cada tema, más corto y directo.'))];
+    }},
+    fecha:{pregunta:true,falta:'Elige una opción. Si ya hay fecha, pon una a partir de hoy.',pinta:function(){
+      return [titulo('¿Cuándo es tu examen?','Tu plan se reparte hasta ese día.'),el('div',{class:'opciones'},
+        opcion('fecha','si','Ya hay fecha','La sé y te la pongo.',{sigueAqui:true}),
+        r.fecha==='si'?campo('dia','Fecha del examen',{tipo:'date',min:hoy()}):null,
+        opcion('fecha','convocada','Está convocada, pero sin fecha','Tu plan apunta a la fecha prevista.'),
+        opcion('fecha','no','Aún no hay convocatoria','Tu plan apunta a la fecha prevista según la última convocatoria.'))];
+    }},
+    horas:{pregunta:true,falta:'Elige las horas de los dos grupos. Al menos uno tiene que ser más de 0.',pinta:function(){
+      var caja=el('p',{class:'caja caja--verde','aria-live':'polite',hidden:true});
+      function total(){caja.hidden=!hecho('horas');caja.textContent=caja.hidden?'':'Son '+horasSemana()+' horas a la semana. Tu plan sale de aquí.';}
+      function fila(k,t){
+        var caj=el('div',{class:'horas',role:'group','aria-label':t});
+        [0,1,2,3,4,5,6,7,8].forEach(function(h){caj.appendChild(el('button',{type:'button',class:'toque','aria-pressed':r[k]===h?'true':'false','aria-label':h+(h===1?' hora':' horas'),onclick:function(){
+          pon(k,h);[].forEach.call(caj.children,function(b){b.setAttribute('aria-pressed','false');});this.setAttribute('aria-pressed','true');form.querySelector('.error').textContent='';total();}},String(h)));});
+        return el('div',{class:'campo'},el('span',{class:'etq'},t),caj);
+      }
+      total();
+      return [titulo('¿Cuántas horas al día puedes estudiar?','Pon las que puedes de verdad, no las ideales.'),fila('hLab','De lunes a viernes'),fila('hFin','Sábado y domingo'),caja];
+    }},
+    horario:{pregunta:true,falta:'Elige una opción. Si vas a turnos, cuéntame cómo rotan.',pinta:function(){
+      return [titulo('¿Tu semana es siempre igual?'),el('div',{class:'opciones'},
+        opcion('horario','fijo','Sí, horario fijo','O no trabajo ahora mismo.'),
+        opcion('horario','turnos','No, voy a turnos','Tu plan se adapta a ellos.',{sigueAqui:true}),
+        r.horario==='turnos'?campo('turnos','¿Cómo rotan?',{largo:true,max:120,ej:'Ej.: 2 mañanas, 2 tardes, 2 noches y 4 libres'}):null)];
+    }},
+    partida:{pregunta:true,falta:'Elige una opción. Si ya llevas temas, dime cuáles.',pinta:function(){
+      return [titulo('¿Por dónde vas?'),el('div',{class:'opciones'},
+        opcion('partida','cero','Empiezo de cero','Aún no he estudiado ningún tema.'),
+        opcion('partida','algo','Ya llevo temas','Así no pierdes tiempo con lo que ya sabes.',{sigueAqui:true}),
+        r.partida==='algo'?campo('vistos','¿Qué temas llevas?',{largo:true,max:120,ej:'Ej.: del 1 al 8 y el 12',nota:'No me cuentes datos de salud ni nada personal: no hacen falta.'}):null)];
+    }},
+    xTemario:{boton:'Así lo quiero',pinta:function(){
+      return explica('Así es tu temario','Lo preparo tema a tema, con tu programa oficial delante.',[
+        ['Sale de la ley vigente','Trabajo con el texto actual del BOE y con tu convocatoria.'],
+        ['En palabras normales','Explicado para entenderlo, con las claves, las cifras y las excepciones en colores.'],
+        ['Pensado para el examen','Ves cómo lo preguntan y dónde están las trampas.'],
+        ['Fácil de repasar','Cada tema trae su resumen en 30 segundos y una chuleta al final.'],
+        r.producto==='pack'?['Todos tus temas','También los que no salen de leyes. Solo quedan fuera idiomas, ortografía y gramática.']:['Temas con ley detrás',LEYES]
+      ],[['temario-4','Página de temario con palabras clave, cifras y excepciones en colores']]);
+    }},
+    xTest:{boton:'Así los quiero',pinta:function(){
+      return explica('Así son tus test','Para practicar cada tema y aprender de los fallos.',[
+        ['Test de cada tema','Un banco de preguntas para cada uno.'],
+        ['Con las trampas señaladas','Ves qué te intentan colar en cada pregunta.'],
+        ['Solución explicada','Con el artículo del que sale y por qué fallan las otras opciones.'],
+        ['Temas con ley detrás',LEYES]
+      ],[['test-2','Página de test con cinco preguntas y sus trampas señaladas']]);
+    }},
+    xEsquemas:{boton:'Así los quiero',pinta:function(){
+      return explica('Así son tus esquemas','Para repasar rápido sin releer el tema entero.',[
+        ['Órganos, cifras y plazos a la vista','En fichas y tableros, tema a tema.'],
+        ['Lo que se confunde, frente a frente','Para no mezclar dos cosas que se parecen.'],
+        ['Listas cerradas y excepciones','Justo lo que más se presta a una pregunta de test.'],
+        ['Temas con ley detrás',LEYES]
+      ],[['esq-5','Página de esquemas con un tablero de cifras y plazos']]);
+    }},
+    xPlan:{boton:'Así lo quiero',pinta:function(){
+      return explica('Así es tu planning','Lo calculo con lo que me acabas de contar.',[
+        ['Sabes qué toca cada día','Semana a semana, hasta el examen, con '+horasSemana()+' horas semanales.'],
+        ['Repasos y simulacros ya puestos','No tienes que decidir cuándo repasar.'],
+        ['La ficha de tu convocatoria','Requisitos, plazos, tasas, pruebas y cómo se puntúa.'],
+        ['En el móvil','Con un calendario para importar.']
+      ],[['plan-1','Página de planning con las tareas de cada día de la semana']]);
+    }},
+    xIncluye:{boton:'Quiero todo esto',pinta:function(){
+      return [titulo('Todo lo que lleva tu pack','Abres la carpeta y te pones a estudiar.'),el('div',{class:'explica'},puntos([
+        ['Temario de todos tus temas'],['Plan día a día y calendario'],['Test de cada tema','Con cada solución explicada.'],['Un esquema por tema'],
+        ['Tarjetas de repaso'],['Simulacros','Con el tiempo de tu examen.'],['Exámenes de otros años','Los oficiales que estén publicados.'],['Los temas que más caen'],
+        ['Ficha de tu convocatoria'],['Guías de test, de memoria y del último mes'],['Textos para usar con IA','Copias, pegas y listo.'],['3 meses de Copo','Tu tutor con IA, para preguntarle dudas.']
+      ],true),fotos([['test-2','Página de test'],['esq-5','Página de esquemas'],['tarjetas-1','Página de tarjetas de repaso']]))];
+    }},
+    xComo:{boton:'Me encaja',pinta:function(){
+      var pack=r.producto==='pack';
+      return [titulo('Así trabajo','Lo preparo yo, que soy opositor y aprobé.'),el('ol',{class:'tiempos'},
+        el('li',{},el('em',{},'Me escribes'),el('p',{},'Compruebo tu programa oficial y te paso las condiciones, el enlace de pago y la factura.')),
+        pack?el('li',{},el('em',{},'En 72 horas'),el('p',{},'Tienes la ficha de tu convocatoria y tus 2 primeras semanas, para empezar a estudiar ya.')):el('li',{},el('em',{},'Antes de pagar'),el('p',{},'Te digo la fecha en la que lo tendrás.')),
+        pack?el('li',{},el('em',{},'En 5 días laborables'),el('p',{},'Te llega todo lo demás: el temario entero, los test, los esquemas y el resto.')):el('li',{},el('em',{},'Te llega entero'),el('p',{},'Todo junto, listo para descargar en PDF.'))),
+        el('p',{class:'caja'},(pack?'Los plazos cuentan desde el pago. ':'')+'Yo pongo el método y el material; estudiar lo pones tú. Nadie puede prometerte el aprobado.')];
+    }},
+    acuerdo:{pregunta:true,boton:'Estoy de acuerdo',falta:'Marca las tres casillas para seguir.',pinta:function(){
+      var pack=r.producto==='pack',t=[
+        'He visto lo que lleva y es lo que busco.',
+        pack?'Sé que en 72 horas tengo mis 2 primeras semanas y el resto en 5 días laborables, desde el pago.':'Sé que me confirmas el plazo antes de pagar.',
+        r.producto==='pack'&&r.temas==='nose'?'Me parece bien el precio, según los temas que tenga mi programa.':'Me parece bien pagar '+precio()+'.'
+      ];
+      var otras=el('div',{class:'otras',hidden:true},
+        el('a',{class:'boton',href:'/regalo/muestra?ref='+REF,'data-evento':'empieza_muestra'},'Ver antes la muestra gratis'),
+        r.producto!=='planning'?el('button',{type:'button',class:'boton',onclick:function(){evento('empieza_cambia');ir('producto','nuevo');}},'Elegir otra cosa (desde 29\u00a0€)'):null,
+        el('a',{class:'boton',href:CHAT,'data-evento':'empieza_ayuda'},'Tengo una duda: te escribo AYUDA'));
+      return [titulo('Esto es lo tuyo'),
+        el('p',{class:'precio'},el('strong',{},precio()),el('span',{},'IVA incluido'+(pack?' · 1 pago o 3 con Klarna':' · un solo pago'))),
+        el('table',{class:'resumen'},el('tbody',{},filas().map(function(f){return el('tr',{},el('th',{scope:'row'},f[0]),el('td',{},f[1]));}))),
+        r.producto==='temario'?el('p',{class:'caja caja--amarilla'},'El pack completo cuesta desde '+TRAMOS[0].precio+' y añade planning, test, esquemas, simulacros y los temas que no salen de leyes. ',
+          el('button',{type:'button',class:'enlace',onclick:function(){evento('empieza_sube_pack');pon('producto','pack');ir(pendiente(),'nuevo');}},'Prefiero el pack completo')):null,
+        el('fieldset',{class:'acepta'},el('legend',{},'¿Estás de acuerdo?'),t.map(function(x,i){
+          var c=el('input',{type:'checkbox',onchange:function(){acepta[i]=this.checked;form.querySelector('.error').textContent='';}});c.checked=acepta[i];return el('label',{},c,el('span',{},x));})),
+        el('div',{class:'salida'},el('button',{type:'button',class:'enlace','aria-expanded':'false',onclick:function(){otras.hidden=!otras.hidden;this.setAttribute('aria-expanded',String(!otras.hidden));if(!otras.hidden)evento('empieza_no_encaja');}},'Ahora mismo no me encaja'),otras)];
+    }},
+    clave:{pregunta:true,pinta:function(){
+      var txt=mensaje(),aviso=el('p',{class:'copiado',role:'status'}),area=el('textarea',{class:'mensaje',readonly:true,'aria-label':'Tu mensaje'});
+      area.value=txt;
+      function copia(){area.focus({preventScroll:true});area.select();area.setSelectionRange(0,txt.length);try{return document.execCommand('copy');}catch(e){return false;}}
+      var boton=el('a',{class:'boton boton--rojo boton--ancho',href:CHAT,target:matchMedia('(pointer:fine)').matches?'_blank':null,rel:'noopener',onclick:function(e){
+        // La copia es inmediata para que el propio toque abra Instagram. Si el navegador no deja copiar, no se va sin avisar.
+        if(!copia()&&!boton.dataset.avisado){
+          e.preventDefault();boton.dataset.avisado='1';boton.textContent='Ya lo he copiado: abrir Instagram';
+          aviso.className='copiado mal';aviso.textContent='Tu navegador no me deja copiarlo. Mantén pulsado el mensaje de abajo, cópialo y toca otra vez el botón.';evento('empieza_copia_falla');return;
+        }
+        if(!boton.dataset.avisado){aviso.className='copiado';aviso.textContent='Mensaje copiado. Pégalo en el chat y envíalo.';}
+        evento('empieza_instagram');
+      }},'Copiar mi mensaje y abrir Instagram');
+      return [titulo('Listo. Tu palabra clave es:'),el('strong',{class:'clave'},CLAVE),
+        el('p',{class:'ayuda'},'Con ella sé que lo has visto todo y que quieres empezar. Toca el botón, pega el mensaje en el chat y envíalo. Compruebo tu programa y te paso el pago.'),
+        boton,aviso,area,
+        el('p',{class:'duda'},'¿No usas Instagram? ',el('a',{href:'mailto:'+CORREO+'?subject='+encodeURIComponent(CLAVE+' · '+PRODUCTOS[r.producto].n)+'&body='+encodeURIComponent(txt.replace(/\n/g,'\r\n')),'data-evento':'empieza_correo'},'Mándamelo por correo'),'.')];
+    }}
+  };
+
+  function filas(){
+    var p=PRODUCTOS[r.producto],tiene=function(id){return p.pasos.indexOf(id)>-1;},f=[['Producto',p.n],['Oposición',limpio(r.opo)+' ('+limpio(r.org)+')']];
+    if(tiene('temas'))f.push(['Temas',r.temas==='nose'?'No lo sé':String(r.temas)]);
+    if(tiene('edicion'))f.push(['Temario',r.edicion==='resumen'?'Resumen':'Completo']);
+    if(tiene('fecha')){
+      f.push(['Examen',r.fecha==='si'?r.dia.split('-').reverse().join('/'):r.fecha==='convocada'?'Convocado, sin fecha':'Sin convocatoria']);
+      f.push(['Horas al día','Lunes a viernes '+r.hLab+', fin de semana '+r.hFin+' ('+horasSemana()+' a la semana)']);
+      f.push(['Horario',r.horario==='turnos'?'A turnos: '+limpio(r.turnos):'Fijo']);
+      f.push(['Voy por',r.partida==='algo'?'Ya llevo temas: '+limpio(r.vistos):'Empiezo de cero']);
+    }
+    return f;
+  }
+  function mensaje(){
+    return CLAVE+'\n\n'+filas().map(function(f){return f[0]+': '+f[1];}).join('\n')+'\nPrecio: '+precio()+' con IVA\n\nHe visto lo que lleva, los plazos y el precio, y estoy de acuerdo. Cuando lo compruebes, pásame el pago.';
+  }
+
+  /* ---------- pintar ---------- */
+  function pinta(){
+    var p=PANTALLA[actual],l=lista(),i=l.indexOf(actual),av=document.getElementById('avance');
+    av.hidden=!r.producto||actual==='producto';
+    if(!av.hidden){
+      document.getElementById('avance-prod').textContent=PRODUCTOS[r.producto].n;
+      document.getElementById('avance-num').textContent=actual==='clave'?'Último paso':'Paso '+i+' de '+(l.length-1);
+      document.getElementById('avance-i').style.transform='scaleX('+i/(l.length-1)+')';
+    }
+    var sec=el('div',{class:'paso'});
+    p.pinta().flat(Infinity).forEach(function(n){if(n)sec.appendChild(n);});
+    sec.appendChild(el('p',{class:'error',role:'alert'}));
+    form.textContent='';form.appendChild(sec);
+    var men=form.querySelector('.mensaje');if(men)men.style.height=men.scrollHeight+4+'px';
+    if(actual==='producto'&&!r.producto)return;
+    form.appendChild(el('div',{class:'mover'+(actual==='clave'?' mover--quieto':'')},
+      actual==='producto'?null:el('button',{type:'button',class:'boton',onclick:atras},'Atrás'),
+      actual==='clave'?null:el('button',{type:'submit',class:'boton boton--rojo'},p.boton||'Continuar')));
+  }
+
+  form.addEventListener('submit',function(e){e.preventDefault();sigue();});
+  lupa.addEventListener('click',function(){lupa.close();});
+  lupa.addEventListener('close',function(){lupa.querySelector('img').removeAttribute('src');});
+  document.querySelectorAll('a[data-ref]').forEach(function(a){a.href=a.getAttribute('href')+'?ref='+REF;});
+  document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-evento]');if(x)evento(x.getAttribute('data-evento'));});
+  ir(pendiente());
+  // Las páginas de ejemplo se piden antes de llegar a su pantalla para que no salgan en blanco.
+  window.addEventListener('load',function(){['temario-4','plan-1','test-2','esq-5','tarjetas-1'].forEach(function(f){new Image().src='/assets/tienda/'+f+'.webp';});});
+})();
+</script>
+</body>
+</html>

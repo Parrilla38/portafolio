@@ -86,11 +86,6 @@
       "source": "/tt",
       "destination": "/enlaces?ref=tt",
       "statusCode": 302
-    },
-    {
-      "source": "/empieza",
-      "destination": "/",
-      "statusCode": 302
     }
   ]
 }

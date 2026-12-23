@@ -316,6 +316,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
             </button>
           </li>
           <li>
+            <a class="opcion" href="/empieza" data-ref data-evento="empieza_enlaces">
+              <span class="ico" style="--ic:var(--n-naranja)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span><b>Ya sé lo que quiero</b><small>Pídelo y mira tu precio</small></span>
+              <span class="flecha-op" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
             <a class="opcion opcion--muestra" href="/regalo/muestra" data-ref data-evento="muestra_enlaces">
               <span class="ico" style="--ic:var(--n-verde)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
               <span><b>Quiero ver la muestra gratis</b><small>16 páginas reales, sin registro</small></span>
@@ -337,7 +344,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offse
               <span class="rec-accion">Verlo por dentro</span>
             </div>
           </a>
-          <a class="otra" data-evento="rec_cero_dm" href="https://ig.me/m/parrilla_opos">O cuéntame tu oposición por Instagram</a>
+          <a class="otra" data-ref data-evento="rec_cero_empieza" href="/empieza?p=pack">Ya lo tengo claro: quiero mi pack</a>
         </div>
 
         <div class="resultado" id="r-orden" hidden tabindex="-1">

@@ -51,6 +51,15 @@ Para añadir el regalo de un vídeo nuevo:
 
 Sin cookies y sin llamadas a terceros al cargar. La única analítica es Vercel Web Analytics (sin cookies), servida desde el propio dominio.
 
+## Cuestionario de venta (`/empieza`)
+
+`empieza.html` lleva a la persona del producto al mensaje de Instagram, con una pregunta por pantalla. `?p=pack|temario|planning|test|esquemas` entra con el producto elegido y `?ref=` conserva el origen.
+
+- Todo es obligatorio. La palabra clave (`CLAVE`) solo sale con todo contestado y las tres casillas marcadas.
+- Precios, tramos y pasos de cada producto están arriba del script (`TRAMOS` y `PRODUCTOS`). Si cambian los precios de `/pack`, hay que cambiarlos también ahí.
+- El mensaje lleva la palabra sola en la primera línea. ManyOpos tiene que tenerla dada de alta.
+- Las respuestas no se guardan ni se envían. Los eventos (`empieza_paso`, `empieza_no_encaja`, `empieza_instagram`, `empieza_correo`…) solo llevan `{ref, producto, paso}`.
+
 ## Eventos de clic
 
 Cada botón de compra, contacto o tutor de `index.html` lleva `data-evento`. Al hacer clic se envía `window.va('event', {name, data: {ref}})`, donde `ref` es el de la URL o `web`.
