@@ -66,6 +66,10 @@
     });
   });
 
+  // /igualdad o /tt/igualdad llegan a la lista con esa ley ya marcada
+  var pedida=new URLSearchParams(location.search).get('ley');
+  if(pedida)document.querySelectorAll('form[data-avisar] [name=leyes]').forEach(function(c){if(c.value===pedida){c.checked=true;document.getElementById('avisame').scrollIntoView();}});
+
   // La barra del móvil sale cuando el sitio de comprar ya ha quedado arriba
   var barra=document.querySelector('.barra'),vigila=forma||document.querySelector('[data-vigila]');
   if(barra&&vigila&&'IntersectionObserver' in window){

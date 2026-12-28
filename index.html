@@ -50,10 +50,27 @@
     <li><a href="/trebep"><span class="clip"><video src="/assets/videos/trebep.mp4" poster="/assets/videos/trebep.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo del TREBEP: cada figura, su palabra"></video></span><em class="cartel">Próximamente</em><b>TREBEP</b><span>Estatuto del empleado público. Te la cuento como un archivador.</span></a></li>
   </ul>
   <div class="pide" id="avisame"><h3>Te aviso cuando salgan las demás</h3>
-    <form class="avisame" data-avisar novalidate>
-      <fieldset><legend>¿Cuál esperas?</legend>
-        <label class="acepto"><input type="checkbox" name="leyes" value="ley-40-2015"><span>Ley 40/2015</span></label>
-        <label class="acepto"><input type="checkbox" name="leyes" value="trebep"><span>TREBEP</span></label>
+    <p>Estas son las que quiero sacar. Marca las que esperas y así sé cuál hacer antes.</p>
+    <form class="avisame todas" data-avisar novalidate>
+      <fieldset><legend>¿Cuáles esperas?</legend>
+        <div role="group" aria-label="Administración"><p class="tema">Administración</p>
+          <label class="acepto"><input type="checkbox" name="leyes" value="trebep"><span><b>TREBEP</b> Empleado público</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="ley-40-2015"><span><b>Ley 40/2015</b> Sector público</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="regimen-local"><span><b>Régimen Local</b> Ley 7/1985</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="contratos-publicos"><span><b>Contratos públicos</b> Ley 9/2017</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="transparencia"><span><b>Transparencia</b> Ley 19/2013</span></label>
+        </div>
+        <div role="group" aria-label="Derechos y trabajo"><p class="tema">Derechos y trabajo</p>
+          <label class="acepto"><input type="checkbox" name="leyes" value="igualdad"><span><b>Igualdad</b> Ley Orgánica 3/2007</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="violencia-de-genero"><span><b>Violencia de género</b> Ley Orgánica 1/2004</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="proteccion-de-datos"><span><b>Protección de datos</b> Ley Orgánica 3/2018</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="riesgos-laborales"><span><b>Riesgos laborales</b> Ley 31/1995</span></label>
+        </div>
+        <div role="group" aria-label="Sanidad"><p class="tema">Sanidad</p>
+          <label class="acepto"><input type="checkbox" name="leyes" value="estatuto-marco"><span><b>Estatuto Marco</b> Ley 55/2003</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="autonomia-del-paciente"><span><b>Autonomía del paciente</b> Ley 41/2002</span></label>
+          <label class="acepto"><input type="checkbox" name="leyes" value="general-de-sanidad"><span><b>General de Sanidad</b> Ley 14/1986</span></label>
+        </div>
       </fieldset>
       <label class="campo" for="correo-aviso">Tu correo</label>
       <input id="correo-aviso" type="email" name="correo" autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@correo.es" required>

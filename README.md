@@ -35,7 +35,7 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 
 ## Avisar cuando sale una ley
 
-Las páginas de «Próximamente» y la portada recogen correos con `POST /api/avisar`. Se guardan en el almacén privado (`avisos/`), nunca aquí. Las leyes que admiten aviso están en `EN_CAMINO` (`api/_lib/catalogo.js`).
+Las páginas de «Próximamente» y la portada recogen correos con `POST /api/avisar`. Se guardan en el almacén privado (`avisos/`), nunca aquí. Las leyes que admiten aviso están en `EN_CAMINO` (`api/_lib/catalogo.js`); cada una lleva su casilla en `index.html`. Las que no tienen página propia van con enlace corto en `vercel.json`: `/igualdad`, `/tt/igualdad` o `/ig/igualdad` abren la lista con esa ley marcada. Al darle página propia, quítala del enlace sin red y mueve las otras 2 al grupo de las páginas.
 
 - Ver los correos de una ley: `node herramientas/avisos.mjs lista ley-39-2015`
 - Dar de baja: `node herramientas/avisos.mjs borrar correo@ejemplo.es`

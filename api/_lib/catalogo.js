@@ -26,7 +26,21 @@ export const LIBROS = {
 };
 
 // Leyes en camino: de estas se puede pedir aviso. Al ponerse una a la venta, pasa a LIBROS y sale de aquí.
-export const EN_CAMINO = { 'ley-40-2015': 'Ley 40/2015', trebep: 'TREBEP' };
+// La portada lleva una casilla por cada una y vercel.json su enlace corto (/igualdad, /tt/igualdad): una prueba lo comprueba.
+export const EN_CAMINO = {
+  'ley-40-2015': 'Ley 40/2015',
+  trebep: 'TREBEP',
+  'regimen-local': 'Régimen Local (Ley 7/1985)',
+  'contratos-publicos': 'Contratos públicos (Ley 9/2017)',
+  transparencia: 'Transparencia (Ley 19/2013)',
+  igualdad: 'Igualdad (Ley Orgánica 3/2007)',
+  'violencia-de-genero': 'Violencia de género (Ley Orgánica 1/2004)',
+  'proteccion-de-datos': 'Protección de datos (Ley Orgánica 3/2018)',
+  'riesgos-laborales': 'Prevención de riesgos laborales (Ley 31/1995)',
+  'estatuto-marco': 'Estatuto Marco (Ley 55/2003)',
+  'autonomia-del-paciente': 'Autonomía del paciente (Ley 41/2002)',
+  'general-de-sanidad': 'General de Sanidad (Ley 14/1986)',
+};
 
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
 export const VERSION_CONDICIONES = '2026-12-28b';

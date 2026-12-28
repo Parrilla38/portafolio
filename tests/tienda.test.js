@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
-import { LIBROS } from '../api/_lib/catalogo.js';
+import { EN_CAMINO, LIBROS } from '../api/_lib/catalogo.js';
 import { claveDe, cookieDe, credencial } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
@@ -199,6 +200,16 @@ test('avisar: la casilla trampa no guarda, y un fallo del almacén se dice', asy
   m.d.guardarAviso = async () => { throw new Error('caído'); };
   assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }))).status, 502);
   assert.equal((await avisar(montarAvisos({ ...ENV, SECRETO_ENLACES: '' }).d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }))).status, 502);
+});
+test('cada ley en camino tiene su casilla en la portada y su enlace corto o su página', () => {
+  const portada = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const casillas = [...portada.matchAll(/name="leyes" value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(casillas.sort(), Object.keys(EN_CAMINO).sort());
+  const cubre = (red, ley) => redirects.some((r) => new RegExp(`^${red}/:ley\\(([^)]*\\|)?${ley}(\\||\\))`).test(r.source));
+  for (const ley of casillas) {
+    assert.ok(cubre('/tt', ley) && cubre('/ig', ley), ley);
+    assert.ok(cubre('', ley) || existsSync(new URL(`../${ley}.html`, import.meta.url)), ley);
+  }
 });
 test('la Ley 39/2015 se cobra con su precio y entrega su propio archivo', async () => {
   const m = montar(); await comprar(m.d)(post({ slug: 'ley-39-2015', ref: 'ig', acepta: true, precio: 1 }));

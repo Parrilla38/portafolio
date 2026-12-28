@@ -103,6 +103,21 @@
   ],
   "redirects": [
     {
+      "source": "/:ley(regimen-local|contratos-publicos|transparencia|igualdad|violencia-de-genero|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
+      "destination": "/?ley=:ley",
+      "statusCode": 302
+    },
+    {
+      "source": "/ig/:ley(regimen-local|contratos-publicos|transparencia|igualdad|violencia-de-genero|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
+      "destination": "/?ref=ig&ley=:ley",
+      "statusCode": 302
+    },
+    {
+      "source": "/tt/:ley(regimen-local|contratos-publicos|transparencia|igualdad|violencia-de-genero|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
+      "destination": "/?ref=tt&ley=:ley",
+      "statusCode": 302
+    },
+    {
       "source": "/muestra",
       "destination": "/regalo/muestra",
       "statusCode": 302

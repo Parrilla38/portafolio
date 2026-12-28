@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { claveDe } from '../api/_lib/acceso.js';
+import { EN_CAMINO } from '../api/_lib/catalogo.js';
 import { consultarVercel, listaDeDias, medianoche, ventasDe, visitasYClics } from '../api/_lib/metricas.js';
 import { baja, codigoDeBaja, ordenPanel, verPanel } from '../api/_lib/panel.js';
 import { cookieDeSesion } from '../api/_lib/sesion-panel.js';
@@ -55,7 +56,7 @@ test('panel: enseña números, sin guardarse en caché y sin correos ni nombres'
   assert.doesNotMatch(t, /@example\.com|cs_live_/);
   assert.equal(d.dias.length, 7);
   assert.equal(d.espera.personas, 2);
-  assert.deepEqual(d.espera.leyes.map((l) => [l.slug, l.esperan, l.aLaVenta]), [['ley-40-2015', 0, false], ['trebep', 2, false], ['ley-39-2015', 1, true]]);
+  assert.deepEqual(d.espera.leyes.map((l) => [l.slug, l.esperan, l.aLaVenta]), [...Object.keys(EN_CAMINO).map((l) => [l, l === 'trebep' ? 2 : 0, false]), ['ley-39-2015', 1, true]]);
   assert.equal(d.web.fichas.constitucion.vieron, 4);
   assert.ok(m.consultas.every((c) => c.desde >= medianoche(d.dias[0])));
 });
