@@ -47,6 +47,10 @@ mark{background:linear-gradient(transparent 8%,var(--marca) 8%);color:inherit;fo
 .plataforma .boton{font-size:1.18rem}
 .boton.ambar{background:var(--ambar)}
 .incluye{font-size:1.02rem;line-height:1.35;margin-top:8px}.pronto{margin-top:14px}.pronto p{margin-bottom:12px;line-height:1.35}
+.confia{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:1.02rem;line-height:1.35}
+.confia li{position:relative;padding-left:32px}
+.confia li::before{content:"";position:absolute;left:0;top:1px;width:21px;height:21px;border:2.5px solid var(--tinta);border-radius:50%;background:var(--verde)}
+.confia li::after{content:"";position:absolute;left:6px;top:7px;width:9px;height:5px;border:solid var(--tinta);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .nota{font-size:.98rem;line-height:1.4;color:var(--suave);margin-top:12px}
 .aviso{font-weight:700;font-size:1rem;line-height:1.35;color:var(--rojo);margin-top:10px}.aviso:empty{display:none}
 html[data-venta=cerrada] .solo-abierta,html:not([data-venta=cerrada]) .solo-cerrada{display:none!important}
