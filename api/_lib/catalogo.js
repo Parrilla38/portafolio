@@ -5,7 +5,7 @@ export const LIBROS = {
     slug: 'constitucion',
     titulo: 'La Constitución, planta por planta',
     descripcion: 'La Constitución entera, resumida y con trucos para el test. Libro digital en PDF.',
-    precio: 1990,
+    precio: 2990,
     moneda: 'eur',
     archivo: 'libros/constitucion.pdf',
     descarga: 'La Constitución, planta por planta · Parrilla_Opos.pdf',

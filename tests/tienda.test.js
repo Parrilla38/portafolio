@@ -11,9 +11,9 @@ const ID = 'cs_test_a1B2c3D4e5F6g7H8i9';
 const VENDEDOR = JSON.stringify({ nombre: 'Persona de Prueba', nif: '00000000T', direccion: 'Calle Falsa 1', correo: 'prueba@example.com' });
 const ENV = { VENTA_ABIERTA: 'si', VENDEDOR, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_prueba', RESEND_API_KEY: 're_x', SECRETO_ENLACES: 's'.repeat(32), BLOB_READ_WRITE_TOKEN: 'b' };
 const COMPRA = nuevaCompra(), COOKIE = COMPRA.cookie.split(';')[0];
-const META = { tipo: 'libro', slug: 'constitucion', precio: '1990', navegador: COMPRA.navegador };
+const META = { tipo: 'libro', slug: 'constitucion', precio: '2990', navegador: COMPRA.navegador };
 const sesion = (mas = {}) => ({
-  id: ID, mode: 'payment', payment_status: 'paid', currency: 'eur', amount_total: 1990, metadata: { ...META, ref: 'tt' },
+  id: ID, mode: 'payment', payment_status: 'paid', currency: 'eur', amount_total: 2990, metadata: { ...META, ref: 'tt' },
   customer_details: { email: 'ana@example.com', name: 'Ana Pérez' }, payment_intent: { latest_charge: { refunded: false, disputed: false } }, ...mas,
 });
 const pdfDe = async (paginas) => { const d = await PDFDocument.create(); for (let i = 0; i < paginas; i++) d.addPage([420, 595]); return d.save(); };
@@ -35,12 +35,12 @@ test('comprar: el precio y el libro los pone el servidor, y el origen llega a St
   assert.equal(r.status, 200);
   assert.deepEqual(await r.json(), { url: 'https://checkout.stripe.com/c/pay/x' });
   const c = m.creadas[0];
-  assert.equal(c.line_items[0].price_data.unit_amount, 1990);
+  assert.equal(c.line_items[0].price_data.unit_amount, 2990);
   assert.equal(c.line_items[0].price_data.currency, 'eur');
   assert.deepEqual(c.payment_method_types, ['card']);
   assert.equal(c.metadata.ref, 'tt');
   assert.equal(c.metadata.entrega_inmediata, 'aceptada');
-  assert.equal(c.metadata.precio, '1990');
+  assert.equal(c.metadata.precio, '2990');
   const galleta = r.headers.get('set-cookie');
   assert.match(galleta, /^__Host-compra=.+HttpOnly; Secure; SameSite=Lax$/);
   assert.equal(credencial(de('pedido', ID, galleta.split(';')[0]), ENV).navegador, c.metadata.navegador);
