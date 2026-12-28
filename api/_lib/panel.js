@@ -54,7 +54,8 @@ async function avisarSalida({ env, leerAvisos, leerAviso, guardarDeNuevo, borrar
   try {
     const personas = new Map();
     for (const a of await leerAvisos()) if (a.leyes.includes(ley)) personas.set(a.correo, [...(personas.get(a.correo) ?? []), a.archivo]);
-    for (const [para, archivos] of personas) {
+    // Sin orden fijo: unas direcciones que fallen siempre no dejan sin aviso a las de detrás.
+    for (const [para, archivos] of [...personas].map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1])) {
       if (enviados >= POR_TANDA || Date.now() > limite) break;
       if (enviados + fallidos) await esperar(600); // Resend limita los envíos por segundo
       // Se vuelve a mirar justo antes: puede haberse dado de baja mientras salían los demás.
@@ -90,7 +91,7 @@ export const baja = ({ env, leerAvisos, leerAviso, borrarAvisos }) => async (pet
   try {
     if (!/^[0-9a-f]{64}$/.test(codigo) || !timingSafeEqual(Buffer.from(codigo), Buffer.from(codigoDeBaja(codigo.slice(0, 40), env)))) return no('Ese enlace no está completo. Escríbeme y te borro.', 400);
     const suyo = await leerAviso(`avisos/${codigo.slice(0, 40)}.json`);
-    if (!suyo) return no('Este enlace ya no tiene ningún correo guardado. Si te has vuelto a apuntar, escríbeme y te borro.', 410);
+    if (!suyo) return json({ borrado: false, error: 'Este enlace ya no tiene ningún correo guardado. Si te has vuelto a apuntar, escríbeme y te borro.' }, 200, PRIVADO);
     await borrarAvisos((await leerAvisos()).filter((a) => a.correo === suyo.correo).map((a) => a.archivo));
     return json({ borrado: true }, 200, PRIVADO);
   } catch (e) {

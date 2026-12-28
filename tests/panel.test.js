@@ -110,7 +110,7 @@ test('baja: borra todo lo de esa persona, y un código inventado no toca el alma
   m.d.leerAviso = async (x) => { lecturas++; return leer(x); };
   for (const a of ['', 'x', '../libros/constitucion.pdf', id('a'), id('a') + '0'.repeat(24)]) assert.equal((await darseDeBaja(m, a)).status, 400);
   assert.equal(lecturas, 0);
-  assert.equal((await darseDeBaja(m, codigoDeBaja(id('f'), ENV))).status, 410); // ya no está: no se dice «borrado»
+  assert.equal((await (await darseDeBaja(m, codigoDeBaja(id('f'), ENV))).json()).borrado, false); // ya no está: no se dice «borrado»
   assert.equal(m.avisos().length, 3);
   assert.equal((await darseDeBaja(m, codigoDeBaja(id('a'), ENV))).status, 200);
   assert.deepEqual(m.avisos().map((a) => a.correo), ['leo@example.com']);
