@@ -36,14 +36,14 @@ test('comprar: el precio y el libro los pone el servidor, y el origen llega a St
   assert.equal(r.status, 200);
   assert.deepEqual(await r.json(), { url: 'https://checkout.stripe.com/c/pay/x' });
   const c = m.creadas[0];
-  assert.equal(c.line_items[0].price_data.unit_amount, 2490);
+  assert.equal(c.line_items[0].price_data.unit_amount, 2990);
   assert.equal(c.line_items[0].price_data.currency, 'eur');
   assert.deepEqual(c.allowed_payment_method_types, ['card']); // Stripe retiró payment_method_types el 30-09-2026
   assert.equal('payment_method_types' in c, false);
   assert.deepEqual(c.managed_payments, { enabled: false });
   assert.equal(c.metadata.ref, 'tt');
   assert.equal(c.metadata.entrega_inmediata, 'aceptada');
-  assert.equal(c.metadata.precio, '2490');
+  assert.equal(c.metadata.precio, '2990');
   const galleta = r.headers.get('set-cookie');
   assert.match(galleta, /^__Host-compra=.+HttpOnly; Secure; SameSite=Lax$/);
   assert.deepEqual(credencial(de('pedido', ID, galleta.split(';')[0]), ENV), { id: ID, autorizado: true });
@@ -219,5 +219,6 @@ test('el precio escrito en la web es el que se cobra', async () => {
   }
 });
 test('quien compró a otro precio sigue teniendo su libro', async () => {
-  assert.equal((await pedido(montar().d)(de('pedido'))).status, 200); // se pagó a 29,90 €
+  const s = sesion({ amount_total: 2490, metadata: { ...META, precio: '2490' } });
+  assert.equal((await pedido(montar({ s }).d)(de('pedido'))).status, 200);
 });
