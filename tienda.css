@@ -127,6 +127,17 @@ button.clip.parado::after{content:"";position:absolute;inset:0;margin:auto;width
 .pantalla{width:min(72vw,300px);margin:6px auto 0}.pantalla button{display:block;width:100%;padding:0;border:4px solid var(--tinta);border-radius:18px;overflow:hidden;position:relative;background:var(--cielo);box-shadow:6px 6px 0 var(--tinta)}.pantalla video{display:block;width:100%;height:auto}
 .proxima .cartel{font-size:1.1rem;margin-bottom:14px}.proxima .boton{max-width:420px;margin-top:22px}
 
+/* Pedir aviso de una ley en camino */
+.avisame{background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:18px;box-shadow:6px 6px 0 var(--tinta);max-width:460px;width:100%;margin-top:22px}
+.avisame .campo,.avisame legend{display:block;font:800 1.08rem/1.2 var(--t);margin-bottom:8px}
+.avisame [type=email]{display:block;width:100%;min-height:54px;font:400 1.125rem/1.2 var(--x);color:var(--tinta);background:var(--papel);border:3px solid var(--tinta);border-radius:12px;padding:10px 14px}
+.avisame [type=email]::placeholder{color:#6b7280}.avisame .falta[type=email]{background:var(--rojo2)}
+.avisame .boton,.proxima .avisame .boton{margin-top:14px;max-width:none}
+.avisame fieldset{border:0;margin-bottom:16px}.avisame .acepto{align-items:center;margin:0;padding:9px 0;font-size:1.08rem}
+.avisame .trampa{position:absolute;left:-9999px;width:1px;height:1px}
+.avisame .hecho{font:800 1.2rem/1.3 var(--t)}
+.pide{margin-top:44px}.pide h3{font-size:1.6rem}
+
 .plataforma{background:var(--tinta);color:#fff;overflow:hidden;padding:0}
 .plataforma .ancho{display:grid;grid-template-columns:1fr;position:relative;padding-block:50px}
 .plataforma p{font-size:1.16rem;line-height:1.45;margin-bottom:24px;max-width:42ch}

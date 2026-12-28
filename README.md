@@ -33,6 +33,15 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 1. Genera el PDF en `parrilla-packs` (`npx tsx libros/<ley>/libro.ts`) y súbelo al almacén privado como `libros/<slug>.pdf`.
 2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». Cada ley en camino tiene ya su página: `ley-39-2015.html`, `ley-40-2015.html` y `trebep.html`.
 
+## Avisar cuando sale una ley
+
+Las páginas de «Próximamente» y la portada recogen correos con `POST /api/avisar`. Se guardan en el almacén privado (`avisos/`), nunca aquí. Las leyes que admiten aviso están en `EN_CAMINO` (`api/_lib/catalogo.js`).
+
+- Ver los correos de una ley: `node herramientas/avisos.mjs lista ley-39-2015`
+- Dar de baja: `node herramientas/avisos.mjs borrar correo@ejemplo.es`
+
+Las dos piden `BLOB_READ_WRITE_TOKEN` en el entorno. El envío del aviso no está automatizado. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
+
 ## Enlaces
 
 - `/ig` y `/tt` llevan a la portada y guardan el origen (`ref`). `/pack`, `/empieza` y `/enlaces` también van a la portada.

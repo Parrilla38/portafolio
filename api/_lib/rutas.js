@@ -1,4 +1,5 @@
 import { claveDe, cookieDe, credencial } from './acceso.js';
+import { TEXTO_AVISO, archivoDeAviso, limpiarCorreo, limpiarLeyes } from './avisos.js';
 import { VERSION_CONDICIONES, libroDe } from './catalogo.js';
 import { correoDeCompra } from './correo.js';
 import { juzgar, leerPedido } from './pedido.js';
@@ -51,6 +52,26 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
   } catch (e) {
     console.error('comprar', e?.code ?? '', e?.message ?? e);
     return json({ error: 'No he podido abrir el pago. Prueba otra vez en un momento.' }, 502);
+  }
+};
+
+/** POST /api/avisar: apunta un correo para avisar cuando salga una ley. */
+export const avisar = ({ env, guardarAviso }) => async (peticion) => {
+  let datos;
+  try { datos = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
+  // Casilla trampa: no se ve, así que solo la rellena un programa. Se le dice que sí y no se guarda nada.
+  if (datos?.web) return json({ apuntado: true });
+  const correo = limpiarCorreo(datos?.correo), leyes = limpiarLeyes(datos?.leyes);
+  if (!correo) return json({ error: 'Revisa el correo: parece que falta algo.' }, 400);
+  if (!leyes) return json({ error: 'Marca al menos una ley.' }, 400);
+  try {
+    if ((env.SECRETO_ENLACES ?? '').length < 32) throw new Error('falta SECRETO_ENLACES');
+    const ref = typeof datos.ref === 'string' && REF.test(datos.ref) ? datos.ref : 'web';
+    await guardarAviso(archivoDeAviso(correo, leyes, env), { correo, leyes, ref, fecha: new Date().toISOString(), texto: TEXTO_AVISO });
+    return json({ apuntado: true });
+  } catch (e) {
+    console.error('avisar', e?.message ?? e);
+    return json({ error: 'No he podido apuntarte. Prueba otra vez en un momento.' }, 502);
   }
 };
 

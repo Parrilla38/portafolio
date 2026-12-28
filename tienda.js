@@ -35,6 +35,30 @@
     document.querySelectorAll('[data-barra]').forEach(function(b){b.addEventListener('click',function(){forma.scrollIntoView({block:'center'});if(acepta.checked)forma.requestSubmit();else acepta.focus({preventScroll:true});});});
   }
 
+  // Dejar el correo para saber cuándo sale una ley
+  document.querySelectorAll('form[data-avisar]').forEach(function(f){
+    var correo=f.elements.correo,btn=f.querySelector('[type=submit]'),av=f.querySelector('.aviso'),rot=btn.textContent,fija=f.getAttribute('data-avisar');
+    function mal(t,campo){av.textContent=t;if(campo){if(campo===correo){campo.classList.add('falta');campo.setAttribute('aria-invalid','true');}campo.focus();}}
+    f.addEventListener('input',function(){av.textContent='';correo.classList.remove('falta');correo.removeAttribute('aria-invalid');});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var leyes=fija?[fija]:[].slice.call(f.querySelectorAll('[name=leyes]:checked')).map(function(c){return c.value;});
+      if(!leyes.length)return mal('Marca al menos una ley.',f.querySelector('[name=leyes]'));
+      if(!correo.value.trim()||!correo.checkValidity())return mal('Revisa el correo: parece que falta algo.',correo);
+      btn.disabled=true;btn.textContent='Apuntando…';av.textContent='';
+      fetch('/api/avisar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:correo.value,leyes:leyes,web:f.elements.web.value,ref:REF})})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(!d.apuntado)throw new Error(d.error||'');
+          evento('avisame');
+          var p=document.createElement('p');p.className='hecho';p.tabIndex=-1;p.setAttribute('role','status');
+          p.textContent=leyes.length>1?'¡Apuntado! Te escribo cuando salga cada una.':'¡Apuntado! Te escribo el día que salga.';
+          f.replaceChildren(p);p.focus();
+        })
+        .catch(function(err){btn.disabled=false;btn.textContent=rot;mal(err.message&&!(err instanceof TypeError)&&!(err instanceof SyntaxError)?err.message:'No he podido apuntarte. Prueba otra vez en un momento.');});
+    });
+  });
+
   // La barra del móvil sale cuando el sitio de comprar ya ha quedado arriba
   var barra=document.querySelector('.barra'),vigila=forma||document.querySelector('[data-vigila]');
   if(barra&&vigila&&'IntersectionObserver' in window){

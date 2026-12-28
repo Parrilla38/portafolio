@@ -1,0 +1,23 @@
+import { createHmac } from 'node:crypto';
+import { EN_CAMINO } from './catalogo.js';
+
+const CORREO = /^[^\s@<>"',;:()[\]\\]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/;
+export const TEXTO_AVISO = 'aviso-de-salida-2026-12-28';
+
+/** El correo limpio, o null si no lo parece. */
+export function limpiarCorreo(v) {
+  if (typeof v !== 'string' || v.length > 254) return null;
+  const correo = v.trim().toLowerCase();
+  return CORREO.test(correo) ? correo : null;
+}
+
+/** Las leyes pedidas, sin repetir y en orden, o null si alguna no está en camino. */
+export function limpiarLeyes(v) {
+  if (!Array.isArray(v) || !v.length || v.length > 20) return null;
+  if (!v.every((l) => typeof l === 'string' && Object.hasOwn(EN_CAMINO, l))) return null;
+  return [...new Set(v)].sort();
+}
+
+/** Mismo correo y mismas leyes, mismo archivo: apuntarse 2 veces no duplica. El correo no se ve en el nombre. */
+export const archivoDeAviso = (correo, leyes, env) =>
+  `avisos/${createHmac('sha256', env.SECRETO_ENLACES).update(JSON.stringify(['aviso', correo, leyes])).digest('hex').slice(0, 40)}.json`;

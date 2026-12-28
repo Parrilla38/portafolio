@@ -30,8 +30,15 @@
     <em class="cartel">Próximamente</em>
     <h1>El TREBEP<br><span>cajón a cajón</span></h1>
     <p class="lema">Estatuto del empleado público, contado como un archivador. Cada cajón guarda un tema: clases de personal, derechos, faltas.</p>
-    <p class="lema">Lo estoy preparando. El día que salga lo digo en Instagram.</p>
-    <a class="boton" href="https://instagram.com/parrilla_opos" data-evento="seguir_trebep">Seguirme en Instagram</a>
+    <p class="lema">Lo estoy preparando. Deja tu correo y te aviso el día que salga.</p>
+    <form class="avisame" data-avisar="trebep" novalidate>
+      <label class="campo" for="correo-aviso">Tu correo</label>
+      <input id="correo-aviso" type="email" name="correo" autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@correo.es" required>
+      <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="boton" type="submit">Avísame cuando salga</button>
+      <p class="aviso" role="alert"></p>
+      <p class="nota">Solo te escribo para avisarte de que ha salido. Te borras cuando quieras. <a href="/privacidad">Privacidad</a></p>
+    </form>
   </div>
   <figure class="pantalla"><button type="button" class="clip" aria-label="Pausar o seguir el vídeo"><video src="/assets/videos/trebep.mp4" poster="/assets/videos/trebep.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo del TREBEP: cada figura, su palabra"></video></button><figcaption>Un trozo de mi vídeo</figcaption></figure>
 </div></div>

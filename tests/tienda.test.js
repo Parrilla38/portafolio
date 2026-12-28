@@ -5,7 +5,7 @@ import Stripe from 'stripe';
 import { claveDe, cookieDe, credencial } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
-import { comprar, descarga, pedido, venta, webhook } from '../api/_lib/rutas.js';
+import { avisar, comprar, descarga, pedido, venta, webhook } from '../api/_lib/rutas.js';
 
 const ID = 'cs_test_a1B2c3D4e5F6g7H8i9';
 const ENV = { VENTA_ABIERTA: 'si', STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_prueba', RESEND_API_KEY: 're_x', SECRETO_ENLACES: 's'.repeat(32), BLOB_READ_WRITE_TOKEN: 'b' };
@@ -165,4 +165,35 @@ test('correo: usa la clave de idempotencia y avisa si Resend lo rechaza', async 
   await enviarCorreo(c, ENV, async (u, o) => { visto = o; return { ok: true }; });
   assert.equal(visto.headers['Idempotency-Key'], 'libro-x');
   await assert.rejects(enviarCorreo(c, ENV, async () => ({ ok: false, status: 422 })), /422/);
+});
+
+const apuntar = (cuerpo) => new Request('https://tienda.test/api/avisar', { method: 'POST', body: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo) });
+function montarAvisos(env = ENV) { const guardados = []; return { guardados, d: { env, guardarAviso: async (archivo, datos) => { guardados.push({ archivo, datos }); } } }; }
+test('avisar: guarda el correo limpio con sus leyes, y repetir no crea otro archivo', async () => {
+  const m = montarAvisos();
+  assert.deepEqual(await (await avisar(m.d)(apuntar({ correo: ' Ana@Example.com ', leyes: ['trebep', 'ley-39-2015', 'trebep'], ref: 'tt' }))).json(), { apuntado: true });
+  await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['ley-39-2015', 'trebep'], ref: '<x>' }));
+  const [a, b] = m.guardados;
+  assert.equal(a.datos.correo, 'ana@example.com');
+  assert.deepEqual(a.datos.leyes, ['ley-39-2015', 'trebep']);
+  assert.equal(a.datos.ref, 'tt'); assert.equal(b.datos.ref, 'web');
+  assert.match(a.archivo, /^avisos\/[0-9a-f]{40}\.json$/);
+  assert.equal(a.archivo, b.archivo);
+});
+test('avisar: correo malo, ley que no está en camino o petición rota no guardan nada', async () => {
+  const m = montarAvisos();
+  for (const correo of ['', 'ana', 'ana@', 'ana@example', 'a b@example.com', 'ana@example.com,b@example.com', `${'a'.repeat(250)}@example.com`, ['ana@example.com'], null])
+    assert.equal((await avisar(m.d)(apuntar({ correo, leyes: ['trebep'] }))).status, 400);
+  for (const leyes of [[], undefined, 'trebep', ['constitucion'], ['__proto__'], [['trebep']]])
+    assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes }))).status, 400);
+  for (const roto of ['x', 'null']) assert.equal((await avisar(m.d)(apuntar(roto))).status, 400);
+  assert.equal(m.guardados.length, 0);
+});
+test('avisar: la casilla trampa no guarda, y un fallo del almacén se dice', async () => {
+  const m = montarAvisos();
+  assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'], web: 'x' }))).status, 200);
+  assert.equal(m.guardados.length, 0);
+  m.d.guardarAviso = async () => { throw new Error('caído'); };
+  assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }))).status, 502);
+  assert.equal((await avisar(montarAvisos({ ...ENV, SECRETO_ENLACES: '' }).d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }))).status, 502);
 });

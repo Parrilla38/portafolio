@@ -30,8 +30,15 @@
     <em class="cartel">Próximamente</em>
     <h1>La Ley 39/2015<br><span>parada a parada</span></h1>
     <p class="lema">Procedimiento administrativo, contado como un viaje. Tú eres el viajero y cada trámite, una parada.</p>
-    <p class="lema">Lo estoy preparando. El día que salga lo digo en Instagram.</p>
-    <a class="boton" href="https://instagram.com/parrilla_opos" data-evento="seguir_ley-39">Seguirme en Instagram</a>
+    <p class="lema">Lo estoy preparando. Deja tu correo y te aviso el día que salga.</p>
+    <form class="avisame" data-avisar="ley-39-2015" novalidate>
+      <label class="campo" for="correo-aviso">Tu correo</label>
+      <input id="correo-aviso" type="email" name="correo" autocomplete="email" inputmode="email" maxlength="254" placeholder="tu@correo.es" required>
+      <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="boton" type="submit">Avísame cuando salga</button>
+      <p class="aviso" role="alert"></p>
+      <p class="nota">Solo te escribo para avisarte de que ha salido. Te borras cuando quieras. <a href="/privacidad">Privacidad</a></p>
+    </form>
   </div>
   <figure class="pantalla"><button type="button" class="clip" aria-label="Pausar o seguir el vídeo"><video src="/assets/videos/ley-39.mp4" poster="/assets/videos/ley-39.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo de la Ley 39/2015: la estación de tren"></video></button><figcaption>Un trozo de mi vídeo</figcaption></figure>
 </div></div>

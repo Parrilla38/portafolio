@@ -12,6 +12,9 @@ export const LIBROS = {
   },
 };
 
+// Leyes en camino: de estas se puede pedir aviso. Al ponerse una a la venta, pasa a LIBROS y sale de aquí.
+export const EN_CAMINO = { 'ley-39-2015': 'Ley 39/2015', 'ley-40-2015': 'Ley 40/2015', trebep: 'TREBEP' };
+
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
 export const VERSION_CONDICIONES = '2026-12-28';
 export const libroDe = (slug) => (typeof slug === 'string' && Object.hasOwn(LIBROS, slug) ? LIBROS[slug] : null);
