@@ -137,7 +137,7 @@
   ],
   "functions": {
     "api/descarga.js": {
-      "maxDuration": 60,
+      "maxDuration": 300,
       "memory": 2048
     }
   }

@@ -1,7 +1,7 @@
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-export function correoDeCompra({ libro, id, comprador }, { base, vendedor }) {
-  const enlace = `${base}/gracias?pedido=${encodeURIComponent(id)}`;
+export function correoDeCompra({ libro, id, comprador }, { base, clave, vendedor }) {
+  const enlace = `${base}/gracias?pedido=${encodeURIComponent(id)}&clave=${clave}`;
   const quien = vendedor ? `${vendedor.nombre} · NIF ${vendedor.nif} · ${vendedor.direccion} · ${vendedor.correo}` : '';
   const texto = [
     `Aquí tienes tu libro: ${libro.titulo}`, '', `Descárgalo aquí: ${enlace}`, '',

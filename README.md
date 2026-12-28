@@ -9,7 +9,9 @@ Vende libros digitales por ley. Un clic, pago con Stripe y descarga al momento. 
 3. `/api/descarga?pedido=…` comprueba el pago en Stripe, lee el PDF del almacén privado y le pone nombre, correo y pedido en cada página.
 4. `/api/stripe-webhook` manda el enlace por correo (Resend).
 
-No hay base de datos: el registro de pedidos es Stripe. Un pedido devuelto deja de servir.
+No hay base de datos: el registro de pedidos es Stripe. Un pedido devuelto deja de servir. Para cortar un enlace compartido, pon `bloqueado` = `si` en la metadata del pago, en Stripe.
+
+El libro solo se entrega al navegador que compró (cookie) o con el enlace firmado del correo.
 
 ## Abrir o cerrar la venta
 
@@ -21,6 +23,7 @@ No hay base de datos: el registro de pedidos es Stripe. Un pedido devuelto deja 
 | `VENDEDOR` | JSON con `nombre`, `nif`, `direccion` y `correo`: salen en el aviso legal y las condiciones |
 | `STRIPE_SECRET_KEY` | Clave restringida de Stripe |
 | `STRIPE_WEBHOOK_SECRET` | Firma del webhook |
+| `SECRETO_ENLACES` | Firma de los enlaces del correo: 32 caracteres al azar o más. Si se cambia, dejan de valer los enlaces ya enviados |
 | `RESEND_API_KEY`, `CORREO_DESDE` | Envío del correo |
 | `BLOB_READ_WRITE_TOKEN` | Almacén privado de Vercel con los PDF |
 

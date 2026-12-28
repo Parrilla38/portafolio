@@ -2,15 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
+import { claveDe, credencial, nuevaCompra } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
 import { comprar, descarga, pedido, venta, webhook } from '../api/_lib/rutas.js';
 
 const ID = 'cs_test_a1B2c3D4e5F6g7H8i9';
 const VENDEDOR = JSON.stringify({ nombre: 'Persona de Prueba', nif: '00000000T', direccion: 'Calle Falsa 1', correo: 'prueba@example.com' });
-const ENV = { VENTA_ABIERTA: 'si', VENDEDOR, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_prueba', RESEND_API_KEY: 're_x' };
+const ENV = { VENTA_ABIERTA: 'si', VENDEDOR, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_prueba', RESEND_API_KEY: 're_x', SECRETO_ENLACES: 's'.repeat(32), BLOB_READ_WRITE_TOKEN: 'b' };
+const COMPRA = nuevaCompra(), COOKIE = COMPRA.cookie.split(';')[0];
+const META = { tipo: 'libro', slug: 'constitucion', precio: '1990', navegador: COMPRA.navegador };
 const sesion = (mas = {}) => ({
-  id: ID, mode: 'payment', payment_status: 'paid', currency: 'eur', amount_total: 1990, metadata: { tipo: 'libro', slug: 'constitucion', ref: 'tt' },
+  id: ID, mode: 'payment', payment_status: 'paid', currency: 'eur', amount_total: 1990, metadata: { ...META, ref: 'tt' },
   customer_details: { email: 'ana@example.com', name: 'Ana Pérez' }, payment_intent: { latest_charge: { refunded: false, disputed: false } }, ...mas,
 });
 const pdfDe = async (paginas) => { const d = await PDFDocument.create(); for (let i = 0; i < paginas; i++) d.addPage([420, 595]); return d.save(); };
@@ -25,7 +28,7 @@ function montar({ s = sesion(), env = ENV } = {}) {
   return { creadas, correos, d: { env, stripe, leerLibro: async () => pdfDe(3), personalizar, enviarCorreo: async (c) => { correos.push(c); } } };
 }
 const post = (cuerpo) => new Request('https://tienda.test/api/comprar', { method: 'POST', body: JSON.stringify(cuerpo) });
-const de = (ruta, id = ID) => new Request(`https://tienda.test/api/${ruta}?pedido=${id}`);
+const de = (ruta, id = ID, cookie = COOKIE) => new Request(`https://tienda.test/api/${ruta}?pedido=${id}`, { headers: { cookie } });
 
 test('comprar: el precio y el libro los pone el servidor, y el origen llega a Stripe', async () => {
   const m = montar(), r = await comprar(m.d)(post({ slug: 'constitucion', ref: 'tt', acepta: true, precio: 1 }));
@@ -37,14 +40,19 @@ test('comprar: el precio y el libro los pone el servidor, y el origen llega a St
   assert.deepEqual(c.payment_method_types, ['card']);
   assert.equal(c.metadata.ref, 'tt');
   assert.equal(c.metadata.entrega_inmediata, 'aceptada');
+  assert.equal(c.metadata.precio, '1990');
+  const galleta = r.headers.get('set-cookie');
+  assert.match(galleta, /^__Host-compra=.+HttpOnly; Secure; SameSite=Lax$/);
+  assert.equal(credencial(de('pedido', ID, galleta.split(';')[0]), ENV).navegador, c.metadata.navegador);
   assert.equal(c.success_url, 'https://tienda.test/gracias?pedido={CHECKOUT_SESSION_ID}');
 });
 test('comprar: con la venta cerrada o sin vendedor identificado no se cobra', async () => {
-  for (const env of [{ ...ENV, VENTA_ABIERTA: undefined }, { ...ENV, VENDEDOR: undefined }, { ...ENV, VENDEDOR: '{"nombre":"Solo nombre"}' }]) {
+  for (const env of [{ ...ENV, VENTA_ABIERTA: undefined }, { ...ENV, VENDEDOR: undefined }, { ...ENV, VENDEDOR: '{"nombre":"Solo nombre"}' },
+    ...['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'RESEND_API_KEY', 'SECRETO_ENLACES', 'BLOB_READ_WRITE_TOKEN'].map((k) => ({ ...ENV, [k]: undefined })), { ...ENV, VERCEL_ENV: 'production' }]) {
     const m = montar({ env }), r = await comprar(m.d)(post({ slug: 'constitucion', acepta: true }));
     assert.equal(r.status, 503);
     assert.equal(m.creadas.length, 0);
-    assert.equal((await (await venta(m.d)()).json()).abierta, false);
+    assert.deepEqual(await (await venta(m.d)()).json(), { abierta: false, vendedor: null });
   }
 });
 test('comprar: hace falta aceptar la entrega inmediata y pedir un libro que exista', async () => {
@@ -75,8 +83,9 @@ test('descarga: sin nombre también se entrega', async () => {
 });
 test('descarga: no se entrega si no toca', async () => {
   const casos = [
-    [sesion({ payment_status: 'unpaid' }), 402], [sesion({ metadata: { tipo: 'pack', slug: 'constitucion' } }), 404], [sesion({ metadata: {} }), 404],
-    [sesion({ metadata: { tipo: 'libro', slug: 'otro' } }), 404], [sesion({ mode: 'subscription' }), 404], [sesion({ amount_total: 0 }), 404], [sesion({ currency: 'usd' }), 404],
+    [sesion({ payment_status: 'unpaid' }), 402], [sesion({ metadata: { ...META, tipo: 'pack' } }), 404], [sesion({ metadata: {} }), 404],
+    [sesion({ metadata: { ...META, slug: 'otro' } }), 404], [sesion({ mode: 'subscription' }), 404], [sesion({ amount_total: 0 }), 404], [sesion({ currency: 'usd' }), 404], [sesion({ amount_total: 1 }), 404],
+    [sesion({ payment_intent: { metadata: { bloqueado: 'si' }, latest_charge: { refunded: false } } }), 403], [sesion({ payment_intent: 'pi_1' }), 502],
     [sesion({ payment_intent: { latest_charge: { refunded: true } } }), 403], [sesion({ payment_intent: { latest_charge: { disputed: true } } }), 403],
   ];
   for (const [s, estado] of casos) {
@@ -84,6 +93,25 @@ test('descarga: no se entrega si no toca', async () => {
     assert.equal((await pedido(montar({ s }).d)(de('pedido'))).status, estado);
   }
   for (const id of ['', 'cs_test_corto', '../../x', 'cs_live_inventado1234567890']) assert.equal((await descarga(montar().d)(de('descarga', encodeURIComponent(id)))).status, 404);
+});
+test('acceso: con el id a secas no se entrega ni se ve el correo; con el enlace del correo, sí', async () => {
+  const con = (clave) => new Request(`https://tienda.test/api/x?pedido=${ID}${clave ? `&clave=${clave}` : ''}`);
+  const nadie = montar(); nadie.d.stripe = () => ({ checkout: { sessions: { retrieve: async () => { throw new Error('no debe preguntar a Stripe'); } } } });
+  assert.equal((await descarga(nadie.d)(con(''))).status, 403);
+  for (const peticion of [de('x', ID, '__Host-compra=otro'), con(claveDe('cs_test_otro1234567890', ENV)), con('x')]) {
+    for (const ruta of [pedido, descarga]) {
+      const r = await ruta(montar().d)(peticion.clone()), texto = await r.text();
+      assert.equal(r.status, 403); assert.ok(!texto.includes('ana@example.com'));
+    }
+  }
+  assert.equal((await descarga(montar().d)(con(claveDe(ID, ENV)))).status, 200);
+});
+test('publicada, un pago de prueba no entrega nada', async () => {
+  const env = { ...ENV, VERCEL_ENV: 'production' };
+  assert.equal((await descarga(montar({ env }).d)(de('descarga'))).status, 404);
+  assert.equal((await descarga(montar({ env, s: sesion({ livemode: true }) }).d)(de('descarga'))).status, 200);
+  const m = montar({ env }); await webhook(m.d)(await aviso(evento(sesion())));
+  assert.equal(m.correos.length, 0);
 });
 test('pedido: enseña título, correo y referencia, nada más', async () => {
   assert.deepEqual(await (await pedido(montar().d)(de('pedido'))).json(), { titulo: 'La Constitución, planta por planta', correo: 'ana@example.com', pedido: 'F6G7H8I9' });
@@ -101,7 +129,7 @@ test('aviso de Stripe: manda el correo con el enlace y clave fija por pedido', a
   assert.equal(m.correos.length, 1);
   assert.equal(m.correos[0].para, 'ana@example.com');
   assert.equal(m.correos[0].clave, `libro-${ID}`);
-  assert.ok(m.correos[0].texto.includes(`https://tienda.test/gracias?pedido=${ID}`));
+  assert.ok(m.correos[0].texto.includes(`https://tienda.test/gracias?pedido=${ID}&clave=${claveDe(ID, ENV)}`));
   assert.ok(m.correos[0].texto.includes('Persona de Prueba'));
 });
 test('aviso de Stripe: firma falsa fuera, y lo de Coposita se ignora sin error', async () => {
