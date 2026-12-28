@@ -15,9 +15,6 @@
   // ¿Está abierta la venta? Lo decide el servidor
   fetch('/api/venta').then(function(r){return r.json();}).then(function(v){
     document.documentElement.dataset.venta=v.abierta?'abierta':'cerrada';
-    if(!v.vendedor)return;
-    document.querySelectorAll('[data-vendedor]').forEach(function(ul){ul.hidden=false;ul.querySelectorAll('[data-campo]').forEach(function(e){e.textContent=v.vendedor[e.getAttribute('data-campo')];});});
-    document.querySelectorAll('[data-sin-vendedor]').forEach(function(e){e.hidden=true;});
   },function(){});
 
   var forma=document.querySelector('form[data-libro]');

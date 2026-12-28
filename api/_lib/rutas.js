@@ -2,7 +2,7 @@ import { claveDe, cookieDe, credencial } from './acceso.js';
 import { VERSION_CONDICIONES, libroDe } from './catalogo.js';
 import { correoDeCompra } from './correo.js';
 import { juzgar, leerPedido } from './pedido.js';
-import { ventaAbierta, vendedorDe } from './venta.js';
+import { ventaAbierta } from './venta.js';
 
 const json = (cuerpo, estado = 200, extra = {}) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
 const REF = /^[a-z0-9_-]{1,24}$/;
@@ -16,8 +16,8 @@ const MENSAJES = {
   devuelto: [403, 'Este pedido se devolvió, así que el enlace ya no sirve.'],
 };
 
-/** GET /api/venta: si se puede comprar y quién vende (para el aviso legal y las condiciones). */
-export const venta = ({ env }) => async () => json({ abierta: ventaAbierta(env), vendedor: ventaAbierta(env) ? vendedorDe(env) : null }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' });
+/** GET /api/venta: si se puede comprar. */
+export const venta = ({ env }) => async () => json({ abierta: ventaAbierta(env) }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' });
 
 /** POST /api/comprar: crea el pago y devuelve su dirección. */
 export const comprar = ({ env, stripe }) => async (peticion) => {
@@ -101,7 +101,7 @@ export const webhook = ({ env, stripe, enviarCorreo }) => async (peticion) => {
   const para = evento.data.object.customer_details?.email;
   if (!p.ok || !para) return json({ recibido: true });
   try {
-    const c = correoDeCompra(p, { base: baseDe(env, peticion), clave: claveDe(p.id, env), vendedor: vendedorDe(env) });
+    const c = correoDeCompra(p, { base: baseDe(env, peticion), clave: claveDe(p.id, env) });
     await enviarCorreo({ para, asunto: c.asunto, texto: c.texto, html: c.html, clave: `libro-${p.id}` }, env);
   } catch (e) {
     console.error('correo', e?.message ?? e);

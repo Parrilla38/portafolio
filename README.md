@@ -20,7 +20,6 @@ El libro solo se entrega al navegador que compró (cookie) o con el enlace firma
 | Variable | Qué es |
 |---|---|
 | `VENTA_ABIERTA` | `si` para vender |
-| `VENDEDOR` | JSON con `nombre`, `nif`, `direccion` y `correo`: salen en el aviso legal y las condiciones |
 | `STRIPE_SECRET_KEY` | Clave restringida de Stripe |
 | `STRIPE_WEBHOOK_SECRET` | Firma del webhook |
 | `SECRETO_ENLACES` | Firma de los enlaces del correo: 32 caracteres al azar o más. Si se cambia, dejan de valer los enlaces ya enviados |
