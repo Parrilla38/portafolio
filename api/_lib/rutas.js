@@ -1,0 +1,106 @@
+import { VERSION_CONDICIONES, libroDe } from './catalogo.js';
+import { correoDeCompra } from './correo.js';
+import { juzgar, leerPedido } from './pedido.js';
+import { ventaAbierta, vendedorDe } from './venta.js';
+
+const json = (cuerpo, estado = 200, extra = {}) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
+const REF = /^[a-z0-9_-]{1,24}$/;
+export const baseDe = (env, peticion) => (env.BASE_URL || (env.VERCEL_ENV === 'production' ? 'https://www.parrillaopos.es' : new URL(peticion.url).origin)).replace(/\/$/, '');
+
+const MENSAJES = {
+  'no-existe': [404, 'No encuentro ese pedido. Abre el enlace del correo tal como te llegó.'],
+  'sin-pagar': [402, 'El pago todavía no consta. Si acabas de pagar, espera un momento y recarga.'],
+  devuelto: [403, 'Este pedido se devolvió, así que el enlace ya no sirve.'],
+};
+
+/** GET /api/venta: si se puede comprar y quién vende (para el aviso legal y las condiciones). */
+export const venta = ({ env }) => async () => json({ abierta: ventaAbierta(env), vendedor: vendedorDe(env) }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' });
+
+/** POST /api/comprar: crea el pago y devuelve su dirección. */
+export const comprar = ({ env, stripe }) => async (peticion) => {
+  if (!ventaAbierta(env)) return json({ error: 'La venta se abre muy pronto.' }, 503);
+  let datos;
+  try { datos = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
+  const libro = libroDe(datos?.slug);
+  if (!libro) return json({ error: 'Ese libro no existe.' }, 404);
+  if (datos.acepta !== true) return json({ error: 'Marca la casilla para recibir el libro al momento.' }, 400);
+  const base = baseDe(env, peticion);
+  const metadata = { tipo: 'libro', slug: libro.slug, ref: REF.test(datos.ref ?? '') ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
+  try {
+    const sesion = await stripe().checkout.sessions.create({
+      mode: 'payment',
+      locale: 'es',
+      // Solo tarjeta (incluye Apple Pay y Google Pay): se confirma en el acto y el libro se entrega al momento.
+      payment_method_types: ['card'],
+      adaptive_pricing: { enabled: false },
+      line_items: [{ quantity: 1, price_data: { currency: libro.moneda, unit_amount: libro.precio, product_data: { name: libro.titulo, description: libro.descripcion } } }],
+      name_collection: { individual: { enabled: true, optional: false } },
+      branding_settings: { display_name: 'Parrilla_Opos', background_color: '#FFFDF6', button_color: '#00C853', border_style: 'rounded' },
+      custom_text: { submit: { message: `Precio final, IVA incluido. Lo descargas nada más pagar. [Condiciones](${base}/condiciones)` } },
+      metadata,
+      payment_intent_data: { description: libro.titulo, statement_descriptor_suffix: 'PARRILLAOPOS', metadata },
+      success_url: `${base}/gracias?pedido={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${base}/#${libro.slug}`,
+    });
+    return json({ url: sesion.url });
+  } catch (e) {
+    console.error('comprar', e?.code ?? '', e?.message ?? e);
+    return json({ error: 'No he podido abrir el pago. Prueba otra vez en un momento.' }, 502);
+  }
+};
+
+/** GET /api/pedido?pedido=…: lo que enseña la página de gracias. */
+export const pedido = ({ stripe }) => async (peticion) => {
+  try {
+    const p = await leerPedido(stripe(), new URL(peticion.url).searchParams.get('pedido'));
+    if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
+    return json({ titulo: p.libro.titulo, correo: p.comprador.correo, pedido: p.comprador.pedido });
+  } catch (e) {
+    console.error('pedido', e?.message ?? e);
+    return json({ error: 'No he podido comprobar el pedido. Recarga en un momento.' }, 502);
+  }
+};
+
+/** GET /api/descarga?pedido=…: el libro, con el nombre de quien lo compró. */
+export const descarga = ({ stripe, leerLibro, personalizar }) => async (peticion) => {
+  try {
+    const p = await leerPedido(stripe(), new URL(peticion.url).searchParams.get('pedido'));
+    if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
+    const pdf = await personalizar(await leerLibro(p.libro.archivo), p.comprador);
+    // En trozos: una respuesta normal de Vercel no puede pasar de 4,5 MB.
+    let i = 0;
+    const cuerpo = new ReadableStream({ pull(c) { if (i >= pdf.length) return c.close(); c.enqueue(pdf.subarray(i, i + 65536)); i += 65536; } });
+    const ascii = p.libro.descarga.normalize('NFD').replace(/[^\x20-\x7e]/g, '').replace(/"/g, '');
+    return new Response(cuerpo, { headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(p.libro.descarga)}`,
+      'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex',
+    } });
+  } catch (e) {
+    console.error('descarga', e?.message ?? e);
+    return json({ error: 'No he podido preparar tu libro. Prueba otra vez en un momento; si sigue igual, escríbeme.' }, 502);
+  }
+};
+
+/** POST /api/stripe-webhook: al confirmarse el pago, manda el enlace por correo. */
+export const webhook = ({ env, stripe, enviarCorreo }) => async (peticion) => {
+  let evento;
+  try {
+    evento = await stripe().webhooks.constructEventAsync(await peticion.text(), peticion.headers.get('stripe-signature') ?? '', env.STRIPE_WEBHOOK_SECRET ?? '');
+  } catch {
+    return json({ error: 'Firma no válida.' }, 400);
+  }
+  // La cuenta de Stripe es la misma de Coposita: lo que no sea un libro no va con esta tienda.
+  if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(evento.type)) return json({ recibido: true });
+  const p = juzgar(evento.data.object);
+  const para = evento.data.object.customer_details?.email;
+  if (!p.ok || !para) return json({ recibido: true });
+  try {
+    const c = correoDeCompra(p, { base: baseDe(env, peticion), vendedor: vendedorDe(env) });
+    await enviarCorreo({ para, asunto: c.asunto, texto: c.texto, html: c.html, clave: `libro-${p.id}` }, env);
+  } catch (e) {
+    console.error('correo', e?.message ?? e);
+    return json({ error: 'El correo no ha salido.' }, 500); // Stripe lo reintenta
+  }
+  return json({ recibido: true });
+};

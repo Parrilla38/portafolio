@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { PDFDocument } from 'pdf-lib';
+import Stripe from 'stripe';
+import { enviarCorreo } from '../api/_lib/correo.js';
+import { personalizar } from '../api/_lib/personalizar.js';
+import { comprar, descarga, pedido, venta, webhook } from '../api/_lib/rutas.js';
+
+const ID = 'cs_test_a1B2c3D4e5F6g7H8i9';
+const VENDEDOR = JSON.stringify({ nombre: 'Persona de Prueba', nif: '00000000T', direccion: 'Calle Falsa 1', correo: 'prueba@example.com' });
+const ENV = { VENTA_ABIERTA: 'si', VENDEDOR, STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_prueba', RESEND_API_KEY: 're_x' };
+const sesion = (mas = {}) => ({
+  id: ID, mode: 'payment', payment_status: 'paid', currency: 'eur', amount_total: 1990, metadata: { tipo: 'libro', slug: 'constitucion', ref: 'tt' },
+  customer_details: { email: 'ana@example.com', name: 'Ana Pérez' }, payment_intent: { latest_charge: { refunded: false, disputed: false } }, ...mas,
+});
+const pdfDe = async (paginas) => { const d = await PDFDocument.create(); for (let i = 0; i < paginas; i++) d.addPage([420, 595]); return d.save(); };
+function montar({ s = sesion(), env = ENV } = {}) {
+  const creadas = [], correos = [], real = new Stripe('sk_test_x');
+  const stripe = () => ({
+    checkout: { sessions: {
+      create: async (p) => { creadas.push(p); return { url: 'https://checkout.stripe.com/c/pay/x' }; },
+      retrieve: async (id) => { if (!s || id !== s.id) throw Object.assign(new Error('no'), { code: 'resource_missing' }); return s; },
+    } }, webhooks: real.webhooks,
+  });
+  return { creadas, correos, d: { env, stripe, leerLibro: async () => pdfDe(3), personalizar, enviarCorreo: async (c) => { correos.push(c); } } };
+}
+const post = (cuerpo) => new Request('https://tienda.test/api/comprar', { method: 'POST', body: JSON.stringify(cuerpo) });
+const de = (ruta, id = ID) => new Request(`https://tienda.test/api/${ruta}?pedido=${id}`);
+
+test('comprar: el precio y el libro los pone el servidor, y el origen llega a Stripe', async () => {
+  const m = montar(), r = await comprar(m.d)(post({ slug: 'constitucion', ref: 'tt', acepta: true, precio: 1 }));
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { url: 'https://checkout.stripe.com/c/pay/x' });
+  const c = m.creadas[0];
+  assert.equal(c.line_items[0].price_data.unit_amount, 1990);
+  assert.equal(c.line_items[0].price_data.currency, 'eur');
+  assert.deepEqual(c.payment_method_types, ['card']);
+  assert.equal(c.metadata.ref, 'tt');
+  assert.equal(c.metadata.entrega_inmediata, 'aceptada');
+  assert.equal(c.success_url, 'https://tienda.test/gracias?pedido={CHECKOUT_SESSION_ID}');
+});
+test('comprar: con la venta cerrada o sin vendedor identificado no se cobra', async () => {
+  for (const env of [{ ...ENV, VENTA_ABIERTA: undefined }, { ...ENV, VENDEDOR: undefined }, { ...ENV, VENDEDOR: '{"nombre":"Solo nombre"}' }]) {
+    const m = montar({ env }), r = await comprar(m.d)(post({ slug: 'constitucion', acepta: true }));
+    assert.equal(r.status, 503);
+    assert.equal(m.creadas.length, 0);
+    assert.equal((await (await venta(m.d)()).json()).abierta, false);
+  }
+});
+test('comprar: hace falta aceptar la entrega inmediata y pedir un libro que exista', async () => {
+  const m = montar();
+  assert.equal((await comprar(m.d)(post({ slug: 'constitucion' }))).status, 400);
+  assert.equal((await comprar(m.d)(post({ slug: 'constitucion', acepta: 'si' }))).status, 400);
+  assert.equal((await comprar(m.d)(post({ slug: '__proto__', acepta: true }))).status, 404);
+  assert.equal((await comprar(m.d)(new Request('https://tienda.test', { method: 'POST', body: 'x' }))).status, 400);
+  assert.equal(m.creadas.length, 0);
+});
+test('comprar: un origen raro no llega a Stripe', async () => {
+  const m = montar(); await comprar(m.d)(post({ slug: 'constitucion', acepta: true, ref: '<script>' }));
+  assert.equal(m.creadas[0].metadata.ref, 'web');
+});
+
+test('descarga: el pago hecho entrega el PDF entero con el pedido del comprador', async () => {
+  const r = await descarga(montar().d)(de('descarga'));
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-disposition'), /^attachment; filename="La Constitucion/);
+  assert.match(r.headers.get('cache-control'), /no-store/);
+  const doc = await PDFDocument.load(await r.arrayBuffer());
+  assert.equal(doc.getPageCount(), 3);
+  assert.equal(doc.getSubject(), 'Ejemplar personal. Pedido F6G7H8I9');
+});
+test('descarga: sin nombre también se entrega', async () => {
+  const r = await descarga(montar({ s: sesion({ customer_details: { email: 'ana@example.com', name: null } }) }).d)(de('descarga'));
+  assert.equal(r.status, 200);
+});
+test('descarga: no se entrega si no toca', async () => {
+  const casos = [
+    [sesion({ payment_status: 'unpaid' }), 402], [sesion({ metadata: { tipo: 'pack', slug: 'constitucion' } }), 404], [sesion({ metadata: {} }), 404],
+    [sesion({ metadata: { tipo: 'libro', slug: 'otro' } }), 404], [sesion({ mode: 'subscription' }), 404], [sesion({ amount_total: 0 }), 404], [sesion({ currency: 'usd' }), 404],
+    [sesion({ payment_intent: { latest_charge: { refunded: true } } }), 403], [sesion({ payment_intent: { latest_charge: { disputed: true } } }), 403],
+  ];
+  for (const [s, estado] of casos) {
+    assert.equal((await descarga(montar({ s }).d)(de('descarga'))).status, estado);
+    assert.equal((await pedido(montar({ s }).d)(de('pedido'))).status, estado);
+  }
+  for (const id of ['', 'cs_test_corto', '../../x', 'cs_live_inventado1234567890']) assert.equal((await descarga(montar().d)(de('descarga', encodeURIComponent(id)))).status, 404);
+});
+test('pedido: enseña título, correo y referencia, nada más', async () => {
+  assert.deepEqual(await (await pedido(montar().d)(de('pedido'))).json(), { titulo: 'La Constitución, planta por planta', correo: 'ana@example.com', pedido: 'F6G7H8I9' });
+});
+
+async function aviso(evento, secreto = ENV.STRIPE_WEBHOOK_SECRET) {
+  const payload = JSON.stringify(evento);
+  const firma = await new Stripe('sk_test_x').webhooks.generateTestHeaderStringAsync({ payload, secret: secreto });
+  return new Request('https://tienda.test/api/stripe-webhook', { method: 'POST', body: payload, headers: { 'stripe-signature': firma } });
+}
+const evento = (s, type = 'checkout.session.completed') => ({ id: 'evt_1', object: 'event', type, data: { object: s } });
+test('aviso de Stripe: manda el correo con el enlace y clave fija por pedido', async () => {
+  const m = montar(), r = await webhook(m.d)(await aviso(evento(sesion({ payment_intent: 'pi_1' }))));
+  assert.equal(r.status, 200);
+  assert.equal(m.correos.length, 1);
+  assert.equal(m.correos[0].para, 'ana@example.com');
+  assert.equal(m.correos[0].clave, `libro-${ID}`);
+  assert.ok(m.correos[0].texto.includes(`https://tienda.test/gracias?pedido=${ID}`));
+  assert.ok(m.correos[0].texto.includes('Persona de Prueba'));
+});
+test('aviso de Stripe: firma falsa fuera, y lo de Coposita se ignora sin error', async () => {
+  const m = montar();
+  assert.equal((await webhook(m.d)(await aviso(evento(sesion()), 'whsec_otro'))).status, 400);
+  for (const e of [evento(sesion({ mode: 'subscription', metadata: { usuario_id: 'u' } })), evento(sesion({ metadata: { tipo: 'pack' } })), evento({ id: 'in_1' }, 'invoice.paid'), evento(sesion({ payment_status: 'unpaid' }))])
+    assert.equal((await webhook(m.d)(await aviso(e))).status, 200);
+  assert.equal(m.correos.length, 0);
+});
+test('aviso de Stripe: si el correo falla, se devuelve error para que Stripe lo repita', async () => {
+  const m = montar(); m.d.enviarCorreo = async () => { throw new Error('caído'); };
+  assert.equal((await webhook(m.d)(await aviso(evento(sesion())))).status, 500);
+});
+test('correo: usa la clave de idempotencia y avisa si Resend lo rechaza', async () => {
+  let visto; const c = { para: 'a@example.com', asunto: 's', texto: 't', html: 'h', clave: 'libro-x' };
+  await enviarCorreo(c, ENV, async (u, o) => { visto = o; return { ok: true }; });
+  assert.equal(visto.headers['Idempotency-Key'], 'libro-x');
+  await assert.rejects(enviarCorreo(c, ENV, async () => ({ ok: false, status: 422 })), /422/);
+});

@@ -232,7 +232,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/assets/regalos/regalos.js?v=2026-12-22"></script>
+<script src="/assets/regalos/regalos.js?v=2026-12-28"></script>
 </head>
 <body>
 <div class="hoja">
@@ -296,52 +296,16 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
       <section id="tienda" aria-labelledby="tienda-t">
         <div class="sec-titulo"><h2 id="tienda-t">¿Te ha servido? Tengo más</h2></div>
-        <p class="sec-sub" id="tienda-sub">Así preparo cada tema: con sus trampas y sus trucos. Hecho para tu oposición, tus horas y tu fecha de examen.</p>
-        <a class="btn-todo" href="/" data-ref data-evento="regalo_ver_todo">Ver todo lo que tengo para tu oposición</a>
+        <p class="sec-sub" id="tienda-sub">Cada ley entera, en claro, con sus trampas y sus trucos.</p>
+        <a class="btn-todo" href="/" data-ref data-evento="regalo_ver_todo">Ver los libros</a>
         <ul class="mini-grid">
-          <li>
-            <a class="mini-card" href="/#esquemas" data-ref data-evento="regalo_esquemas" data-tienda="esquemas">
-              <span class="mini-foto" style="--fondo:var(--n-rosa)"><img src="/assets/ilustraciones/esquemas-mini.webp" alt="Pack de esquemas" width="480" height="360" loading="lazy"></span>
-              <span class="mini-cuerpo">
-                <b>Esquemas</b>
-                <span class="mini-pie"><strong>59&nbsp;€</strong><span>Ver →</span></span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="mini-card" href="/#test" data-ref data-evento="regalo_test" data-tienda="test">
-              <span class="mini-foto" style="--fondo:var(--n-verde)"><img src="/assets/ilustraciones/test-mini.webp" alt="Pack de test" width="480" height="360" loading="lazy"></span>
-              <span class="mini-cuerpo">
-                <b>Pack de test</b>
-                <span class="mini-pie"><strong>49&nbsp;€</strong><span>Ver →</span></span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="mini-card" href="/#planning" data-ref data-evento="regalo_planning" data-tienda="planning">
-              <span class="mini-foto" style="--fondo:var(--n-azul)"><img src="/assets/ilustraciones/planning-mini.webp" alt="Planning hasta tu examen" width="480" height="360" loading="lazy"></span>
-              <span class="mini-cuerpo">
-                <b>Planning</b>
-                <span class="mini-pie"><strong>29&nbsp;€</strong><span>Ver →</span></span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a class="mini-card" href="/#temario" data-ref data-evento="regalo_temario" data-tienda="temario">
-              <span class="mini-foto" style="--fondo:var(--n-lila)"><img src="/assets/ilustraciones/temario-mini.webp" alt="Solo el temario" width="480" height="360" loading="lazy"></span>
-              <span class="mini-cuerpo">
-                <b>Temario</b>
-                <span class="mini-pie"><strong>149&nbsp;€</strong><span>Ver →</span></span>
-              </span>
-            </a>
-          </li>
           <li class="mini-li-span">
-            <a class="mini-card mini-card--pack" href="/#pack" data-ref data-evento="regalo_pack" data-tienda="pack">
-              <span class="mini-foto"><img src="/assets/ilustraciones/pack-mini.webp" alt="Pack completo" width="640" height="360" loading="lazy"></span>
+            <a class="mini-card mini-card--pack" href="/" data-ref data-evento="regalo_constitucion" data-tienda="constitucion">
+              <span class="mini-foto" style="background:#9FD3F0"><img src="/assets/libros/constitucion.webp" alt="Portada del libro de la Constitución" width="640" height="902" loading="lazy" style="object-fit:cover;object-position:top"></span>
               <span class="mini-cuerpo">
-                <b>Pack completo</b>
-                <small>Todo junto, con simulacros y tutor con IA.</small>
-                <span class="mini-pie"><strong>Desde 199,65&nbsp;€</strong><span>Ver →</span></span>
+                <b>La Constitución, planta por planta</b>
+                <small>La ley entera, resumida y con trucos. Con test dentro.</small>
+                <span class="mini-pie"><strong>19,90&nbsp;€</strong><span>Ver →</span></span>
               </span>
             </a>
           </li>
@@ -355,7 +319,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 </div>
 <footer class="pie">
   <span>Parrilla_Opos · parrillaopos.es</span>
-  <span><a href="/enlaces" data-ref>Todos mis enlaces</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
+  <span><a href="/" data-ref>Libros</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a></span>
 </footer>
 <script>
 // Página de regalos: /regalo/<slug> (reescrita por vercel.json) o /regalo?r=<slug>.
@@ -393,10 +357,10 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
     b.addEventListener('click',function(){$('r-gracias').hidden=false});
     $('regalo').hidden=false;
     $('nota-legal').hidden=false;
-    // Quien mira la muestra ya está valorando el pack: la tienda va antes que el resto de regalos.
+    // Quien mira la muestra ya está valorando el libro: la tienda va antes que el resto de regalos.
     if(slug==='muestra'){
-      $('tienda-t').textContent='¿Lo quieres para tu oposición?';
-      $('tienda-sub').textContent='El tuyo se hace con tu programa, tus horas y tu fecha de examen. Si solo te falta una pieza, también la puedes pedir suelta.';
+      $('tienda-t').textContent='¿Quieres el libro entero?';
+      $('tienda-sub').textContent='Los 169 artículos y las disposiciones, con su test y sus soluciones.';
       var sep=$('tienda').previousElementSibling;$('mas-regalos').parentNode.insertBefore(sep,$('mas-regalos'));$('mas-regalos').parentNode.insertBefore($('tienda'),$('mas-regalos'));
     }
     // La tarjeta de la tienda que más encaja con este regalo, la primera y marcada.
@@ -411,7 +375,7 @@ a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
     $('yo-titulo').textContent=slug?'No encuentro ese regalo':'Regalos gratis';
     if(slug){$('aviso').hidden=false}
     else{$('mas-regalos-t').textContent='Elige el tuyo'}
-    $('tienda-t').textContent='Lo que tengo para tu oposición';
+    $('tienda-t').textContent='Los libros';
   }
 
   // Lista del resto de regalos, del más nuevo al más antiguo.

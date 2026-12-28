@@ -58,6 +58,23 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/gracias",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -68,24 +85,60 @@
   ],
   "redirects": [
     {
-      "source": "/assets/regalos/muestra-pack-parrilla-opos.pdf",
-      "destination": "/assets/regalos/muestra-pack-completo.pdf",
-      "statusCode": 302
-    },
-    {
       "source": "/muestra",
       "destination": "/regalo/muestra",
       "statusCode": 302
     },
     {
       "source": "/ig",
-      "destination": "/enlaces?ref=ig",
+      "destination": "/?ref=ig",
       "statusCode": 302
     },
     {
       "source": "/tt",
-      "destination": "/enlaces?ref=tt",
+      "destination": "/?ref=tt",
+      "statusCode": 302
+    },
+    {
+      "source": "/enlaces",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/pack",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/empieza",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/libros",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/constitucion",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/assets/regalos/muestra-pack-parrilla-opos.pdf",
+      "destination": "/assets/regalos/muestra-constitucion.pdf",
+      "statusCode": 302
+    },
+    {
+      "source": "/assets/regalos/muestra-pack-completo.pdf",
+      "destination": "/assets/regalos/muestra-constitucion.pdf",
       "statusCode": 302
     }
-  ]
+  ],
+  "functions": {
+    "api/descarga.js": {
+      "maxDuration": 60,
+      "memory": 2048
+    }
+  }
 }

@@ -11,22 +11,22 @@
 //   archivo     Nombre del PDF dentro de assets/regalos/.
 //   paginas     Número de páginas del PDF.
 //   color       Color de la portada: lila, azul, verde, rosa, naranja o amarillo.
-//   relacionado Ancla de la tienda que más encaja (planning, test, esquemas, temario o pack).
+//   relacionado Ancla de la tienda que más encaja (constitucion).
 //   fecha       Día de publicación (AAAA-MM-DD). Ordena la lista de /regalo.
 //   nota, saludo  Textos de arriba si el recurso no viene de un vídeo. Opcionales.
 window.REGALOS = {
   "muestra": {
-    titulo: "Tu pack, en 16 páginas",
-    resaltado: "en 16 páginas",
-    etiqueta: "Muestra gratis · Pack completo",
-    descripcion: "Páginas reales del pack: temario, esquemas, test con soluciones, tarjetas, convocatoria, planning y guías. Ejemplo de Administrativo del Estado (C1), Tema 1: La Constitución.",
-    archivo: "muestra-pack-completo.pdf",
-    paginas: 16,
-    color: "amarillo",
-    relacionado: "pack",
-    fecha: "2026-12-21",
+    titulo: "La Constitución, planta por planta",
+    resaltado: "planta por planta",
+    etiqueta: "Muestra gratis · Libro",
+    descripcion: "Páginas reales del libro: el edificio entero y el principio de La Corona, con la ley en claro y sus trucos.",
+    archivo: "muestra-constitucion.pdf",
+    paginas: 11,
+    color: "azul",
+    relacionado: "constitucion",
+    fecha: "2026-12-28",
     nota: "míralo por dentro",
-    saludo: "Aquí tienes la muestra del pack"
+    saludo: "Aquí tienes la muestra del libro"
   },
   "constitucion": {
     titulo: "La Constitución en trucos para el test",
@@ -36,7 +36,7 @@ window.REGALOS = {
     archivo: "constitucion-en-trucos.pdf",
     paginas: 8,
     color: "lila",
-    relacionado: "esquemas",
+    relacionado: "constitucion",
     fecha: "2026-12-15"
   },
   "plazos": {
@@ -47,7 +47,7 @@ window.REGALOS = {
     archivo: "contar-un-plazo.pdf",
     paginas: 1,
     color: "verde",
-    relacionado: "temario",
+    relacionado: "constitucion",
     fecha: "2026-12-16"
   },
   "vigente": {
@@ -58,7 +58,7 @@ window.REGALOS = {
     archivo: "temario-al-dia.pdf",
     paginas: 1,
     color: "azul",
-    relacionado: "temario",
+    relacionado: "constitucion",
     fecha: "2026-12-16"
   },
   "hoja": {
@@ -69,7 +69,7 @@ window.REGALOS = {
     archivo: "hoja-de-respuestas.pdf",
     paginas: 2,
     color: "naranja",
-    relacionado: "test",
+    relacionado: "constitucion",
     fecha: "2026-12-16"
   }
 };
