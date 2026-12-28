@@ -16,6 +16,7 @@
   function opinion(){
     var f=$('opinion'),b=f.querySelector('[type=submit]'),av=f.querySelector('.aviso');
     fetch('/api/opinion'+datos).then(function(r){return r.json();}).then(function(d){if(d.estado!=='abierta')return;f.hidden=false;if(location.hash==='#opinion')f.scrollIntoView();}).catch(function(){});
+    f.addEventListener('input',function(){av.textContent='';});
     f.addEventListener('submit',function(e){
       e.preventDefault();var m=f.querySelector('[name=estrellas]:checked');av.textContent='';
       if(!m){av.textContent='Elige de 1 a 5 estrellas.';f.querySelector('[name=estrellas]').focus();return;}

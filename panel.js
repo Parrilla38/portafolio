@@ -83,9 +83,9 @@
     d.opiniones.forEach(function(o){
       var hacer=el('div',{class:'hacer'}),aviso=el('p',{class:'pie',role:'status'}),quita=el('select',{'aria-label':'Retirar por un motivo'},el('option',{value:'',texto:'Retirar porque…'}));
       Object.keys(d.motivos).forEach(function(k){quita.append(el('option',{value:k,texto:d.motivos[k]}));});
-      function decide(estado,motivo){hacer.hidden=true;aviso.textContent='Guardando…';pide({orden:'opinion',id:o.id,estado:estado,motivo:motivo}).then(function(){aviso.textContent=estado==='publicada'?'Publicada. En la web sale en 1 minuto.':'Retirada.';},function(e){aviso.textContent=e.message;hacer.hidden=false;});}
-      if(o.estado!=='publicada'){var si=el('button',{type:'button',class:'si',texto:'Publicar'});si.addEventListener('click',function(){decide('publicada');});hacer.append(si);}
-      quita.addEventListener('change',function(){if(quita.value)decide('retirada',quita.value);});if(o.estado!=='retirada')hacer.append(quita);
+      function decide(estado,motivo){hacer.hidden=true;aviso.textContent='Guardando…';pide({orden:'opinion',id:o.id,estado:estado,motivo:motivo}).then(function(){aviso.textContent=estado==='publicada'?'Publicada. En la web sale en 1 minuto.':'Retirada.';},function(e){aviso.textContent=e.message;hacer.hidden=false;quita.value='';});}
+      var si=el('button',{type:'button',class:'si',texto:o.estado==='publicada'?'Publicar otra vez':'Publicar'});si.addEventListener('click',function(){decide('publicada');});hacer.append(si);
+      quita.addEventListener('change',function(){if(quita.value)decide('retirada',quita.value);});hacer.append(quita);
       c.append(el('div',{class:'opinion'},el('b',{texto:o.estrellas+' de 5 · '+(titulo[o.slug]||o.slug)}),el('p',{texto:o.texto}),el('p',{class:'pie',texto:(o.nombre||'Comprador')+' · '+cuando(o.fecha)+' · pedido '+o.pedido+' · '+o.estado+(o.motivo?' ('+(d.motivos[o.motivo]||o.motivo)+')':'')}),hacer,aviso));
     });
     return c;

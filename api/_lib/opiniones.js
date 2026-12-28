@@ -14,7 +14,8 @@ const limpio = (v, max) => (typeof v === 'string' && v.length <= max * 2 ? v.nor
 const sinCopia = { 'Cache-Control': 'private, no-store' };
 
 /** GET /api/opiniones: las publicadas, con lo justo para enseñarlas. */
-export const verOpiniones = ({ leerJson }) => async () => {
+export const verOpiniones = ({ leerJson }) => async (peticion) => {
+  if (new URL(peticion.url).search) return json({ error: 'Petición no válida.' }, 400); // con parámetros se saltaría la copia
   try { return json({ libros: (await leerJson(PUBLICAS))?.datos ?? {} }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' }); } catch (e) { console.error('opiniones', e?.message ?? e); return json({ error: 'No he podido leer las opiniones.' }, 502); }
 };
 
@@ -50,22 +51,35 @@ export async function opinionesDelPanel(d) {
   const orden = { pendiente: 0, publicada: 1, retirada: 2 };
   return (await leerTodas(d)).sort((a, b) => orden[a.estado] - orden[b.estado] || b.fecha.localeCompare(a.fecha));
 }
-/** Publica o retira una opinión y rehace la lista pública entera, así nunca se queda a medias. */
-export async function decidirOpinion(d, { id, estado, motivo }) {
-  if (!/^[0-9a-f]{40}$/.test(id ?? '') || !['publicada', 'retirada'].includes(estado) || (estado === 'retirada' && !Object.hasOwn(MOTIVOS, motivo ?? ''))) return json({ error: 'Elige un motivo para retirarla.' }, 400, sinCopia);
-  try {
-    const actual = await d.leerJson(archivoDe(id));
-    if (!actual) return json({ error: 'Esa opinión ya no está.' }, 404, sinCopia);
-    const { motivo: _, ...datos } = actual.datos;
-    if (motivo === 'autor') await d.borrarAvisos([archivoDe(id)]);
-    else await d.guardarDeNuevo(archivoDe(id), { ...datos, estado, ...(estado === 'retirada' ? { motivo } : {}) }, actual.version);
-    const libros = {};
+/** Rehace la lista pública entera. Si otra decisión la cambia a la vez, vuelve a leer y repite: gana siempre lo último decidido. */
+async function rehacerPublicas(d) {
+  for (let intento = 1; ; intento++) {
+    const antes = await d.leerJson(PUBLICAS), libros = {};
     for (const o of (await leerTodas(d)).filter((x) => x.estado === 'publicada' && Object.hasOwn(LIBROS, x.slug)).sort((a, b) => b.fecha.localeCompare(a.fecha)))
       (libros[o.slug] ??= []).push({ estrellas: o.estrellas, texto: o.texto, nombre: o.nombre, fecha: o.fecha.slice(0, 10) });
-    await d.guardarJson(PUBLICAS, libros);
+    try {
+      if (antes) await d.guardarDeNuevo(PUBLICAS, libros, antes.version);
+      else if (!await d.crearJson(PUBLICAS, libros)) throw new Error('la lista acaba de cambiar');
+      return;
+    } catch (e) { if (intento === 5) throw e; }
+  }
+}
+/** Publica o retira una opinión. Se puede repetir sin miedo: si algo falló a medias, la siguiente vez lo termina. */
+export async function decidirOpinion(d, { id, estado, motivo }) {
+  const retira = estado === 'retirada';
+  if (!/^[0-9a-f]{40}$/.test(id ?? '') || !(retira || estado === 'publicada') || (retira && !Object.hasOwn(MOTIVOS, motivo ?? ''))) return json({ error: 'Elige un motivo para retirarla.' }, 400, sinCopia);
+  try {
+    const actual = await d.leerJson(archivoDe(id)), borra = retira && motivo === 'autor';
+    if (actual) {
+      const { motivo: _, ...datos } = actual.datos;
+      await d.guardarDeNuevo(archivoDe(id), { ...datos, estado, ...(retira ? { motivo } : {}) }, actual.version);
+    }
+    await rehacerPublicas(d);
+    if (!actual && !borra) return json({ error: 'Esa opinión ya no está.' }, 404, sinCopia);
+    if (borra) await d.borrarAvisos([archivoDe(id)]); // al final: hasta que no ha salido de la web, sigue en el panel
     return json({ hecho: true }, 200, sinCopia);
   } catch (e) {
     console.error('decidir', e?.message ?? e);
-    return json({ error: 'No he podido guardarlo. Recarga y prueba otra vez.' }, 502, sinCopia);
+    return json({ error: 'No he podido terminarlo y puede haber quedado a medias. Repítelo.' }, 502, sinCopia);
   }
 }

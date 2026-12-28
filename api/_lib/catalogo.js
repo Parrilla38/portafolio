@@ -29,5 +29,5 @@ export const LIBROS = {
 export const EN_CAMINO = { 'ley-40-2015': 'Ley 40/2015', trebep: 'TREBEP' };
 
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
-export const VERSION_CONDICIONES = '2026-12-28';
+export const VERSION_CONDICIONES = '2026-12-28b';
 export const libroDe = (slug) => (typeof slug === 'string' && Object.hasOwn(LIBROS, slug) ? LIBROS[slug] : null);
