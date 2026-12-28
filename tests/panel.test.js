@@ -24,7 +24,7 @@ function montar({ sesiones = [sesion()], env = ENV } = {}) {
     leerAvisos: async () => avisos.map((a) => ({ ...a })), leerAviso: async (x) => avisos.find((a) => a.archivo === x) ?? null,
     guardarDeNuevo: async (archivo, datos) => { avisos = avisos.map((a) => (a.archivo === archivo ? { ...datos, archivo } : a)); },
     borrarAvisos: async (xs) => { avisos = avisos.filter((a) => !xs.includes(a.archivo)); },
-    enviarCorreo: async (c) => { correos.push(c); }, esperar: async () => {},
+    enviarCorreo: async (c) => { correos.push(c); }, esperar: async () => {}, listarJson: async () => [],
   } };
 }
 
@@ -78,7 +78,7 @@ test('avisar de una salida: un correo por persona, con su baja, y solo se le qui
   assert.equal(m.correos.length, 1);
   const [c] = m.correos;
   assert.equal(c.para, 'ana@example.com');
-  for (const x of [c.texto, c.html]) { assert.match(x, /29,90 €/); assert.match(x, new RegExp(`/baja\\?a=${codigoDeBaja(id('b'), ENV)}`)); }
+  for (const x of [c.texto, c.html]) { assert.match(x, /24,90 €/); assert.match(x, new RegExp(`/baja\\?a=${codigoDeBaja(id('b'), ENV)}`)); }
   assert.match(c.cabeceras['List-Unsubscribe'], /\/api\/baja\?a=b{40}[0-9a-f]{24}>$/);
   assert.deepEqual(m.avisos().map((a) => [a.correo, a.leyes]), [['ana@example.com', ['trebep']], ['leo@example.com', ['trebep']]]);
   assert.deepEqual(await (await pide('ley-39-2015')).json(), { enviados: 0, fallidos: 0, quedan: 0, lleno: false }); // repetir no repite

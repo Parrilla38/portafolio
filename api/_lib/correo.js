@@ -5,6 +5,7 @@ export function correoDeCompra({ libro, id, comprador }, { base, clave }) {
   const texto = [
     `Aquí tienes tu libro: ${libro.titulo}`, '', `Descárgalo aquí: ${enlace}`, '',
     'Guarda este correo: el enlace es personal y te sirve para volver a descargarlo. No lo compartas, porque tu ejemplar lleva tu nombre.', '',
+    'Cuando lo hayas usado, ese mismo enlace te deja poner tu opinión. Tienes 30 días y me ayuda mucho, sea buena o mala.', '',
     `Pedido: ${comprador.pedido}`,
     'Pediste recibirlo al momento y aceptaste que, al empezar la descarga, ya no se puede desistir de la compra.',
     `Condiciones: ${base}/condiciones`, '', 'En el extracto del banco puede salir como «COPOSITA* PARRILLAOPOS».', 'Si algo no funciona o necesitas factura, responde a este correo o escribe a parrilla38apps@gmail.com.', '', 'Parrilla_Opos',
@@ -15,6 +16,7 @@ export function correoDeCompra({ libro, id, comprador }, { base, clave }) {
 <p style="font-size:17px;line-height:1.5;margin:0 0 20px">${esc(libro.titulo)}</p>
 <p style="margin:0 0 22px"><a href="${esc(enlace)}" style="display:inline-block;background:#00C853;color:#14161a;font-weight:800;font-size:18px;text-decoration:none;border:3px solid #14161a;border-radius:12px;padding:13px 22px">Descargar mi libro</a></p>
 <p style="font-size:15px;line-height:1.5;margin:0 0 14px">Guarda este correo: el enlace es personal y te sirve para volver a descargarlo. No lo compartas, porque tu ejemplar lleva tu nombre.</p>
+<p style="font-size:15px;line-height:1.5;margin:0 0 14px">Cuando lo hayas usado, ese mismo enlace te deja <a href="${esc(enlace)}#opinion" style="color:#14161a">poner tu opinión</a>. Tienes 30 días y me ayuda mucho, sea buena o mala.</p>
 <p style="font-size:14px;line-height:1.5;color:#4a505c;margin:0 0 14px">Pedido ${esc(comprador.pedido)}. Pediste recibirlo al momento y aceptaste que, al empezar la descarga, ya no se puede desistir de la compra. <a href="${base}/condiciones" style="color:#14161a">Condiciones</a>.</p>
 <p style="font-size:14px;line-height:1.5;color:#4a505c;margin:0">En el extracto del banco puede salir como «COPOSITA* PARRILLAOPOS». Si algo no funciona o necesitas factura, responde a este correo o escribe a <a href="mailto:parrilla38apps@gmail.com" style="color:#14161a">parrilla38apps@gmail.com</a>.</p>
 </div></body></html>`;

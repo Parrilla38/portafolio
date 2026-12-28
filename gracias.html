@@ -27,6 +27,20 @@
   <div id="empieza" hidden>
     <h2>Para empezar</h2>
     <ol class="guia"><li>Guarda el PDF en tu móvil o en tu nube.</li><li>Lee la página 2: explica los colores y cómo repasar.</li><li>Empieza por el principio y ve parte a parte. Si tienes prisa, toca «Repasa los trucos», en la página 4.</li></ol>
+    <form class="opinar" id="opinion" hidden novalidate>
+      <h2>¿Qué te parece?</h2>
+      <p>Úsalo primero y vuelve cuando quieras: tienes 30 días desde la compra. Sea buena o mala, me ayuda a mejorarlo.</p>
+      <fieldset class="puntos"><legend>Tus estrellas</legend>
+        <label><input type="radio" name="estrellas" value="1"><span>1</span></label><label><input type="radio" name="estrellas" value="2"><span>2</span></label><label><input type="radio" name="estrellas" value="3"><span>3</span></label><label><input type="radio" name="estrellas" value="4"><span>4</span></label><label><input type="radio" name="estrellas" value="5"><span>5</span></label>
+      </fieldset>
+      <label class="campo" for="op-texto">Tu opinión</label>
+      <textarea id="op-texto" name="texto" rows="4" maxlength="600"></textarea>
+      <label class="campo" for="op-nombre">Nombre que se verá (si quieres)</label>
+      <input id="op-nombre" type="text" name="nombre" maxlength="30" autocomplete="off">
+      <button class="boton" type="submit">Enviar mi opinión</button>
+      <p class="aviso" role="alert"></p>
+      <p class="nota">Saldrá en la web con las estrellas, el texto, la fecha y ese nombre. Si lo dejas vacío, pondrá «Comprador». <a href="/privacidad">Privacidad</a>.</p>
+    </form>
     <h2>Lo siguiente</h2>
     <p>Estamos preparando una plataforma para estudiar, en Coposita. Si quieres, te avisamos cuando abra.</p>
     <p><a class="boton ambar" href="https://www.coposita.es/proximamente?ref=parrillaopos-compra">Unirme a la lista de espera</a></p>

@@ -6,7 +6,7 @@ export const LIBROS = {
     titulo: 'La Constitución, planta por planta',
     resumen: 'Son 531 páginas con la Constitución entera, resumida y ordenada como un edificio, más de 200 trucos y 223 preguntas con solución.',
     descripcion: 'La Constitución entera, resumida y con trucos para el test. Libro digital en PDF.',
-    precio: 2990,
+    precio: 2490, // El precio va escrito también en index, constitucion, ley-39-2015, regalo.html y regalo.js: una prueba lo comprueba.
     moneda: 'eur',
     aLaVentaDesde: '2026-12-28T15:30:00+01:00', // El embudo del panel cuenta desde aquí
     archivo: 'libros/constitucion.pdf',
@@ -17,7 +17,7 @@ export const LIBROS = {
     titulo: 'La Ley 39/2015, parada a parada',
     resumen: 'Son 503 páginas con la ley entera, resumida y contada como un viaje en tren, más de 190 trucos y 175 preguntas con solución.',
     descripcion: 'La Ley 39/2015 entera, resumida y con trucos para el test. Libro digital en PDF.',
-    precio: 2990, // También va escrito en ley-39-2015.html y regalo.js.
+    precio: 2490,
     moneda: 'eur',
     aLaVentaDesde: '2026-12-28T20:55:00+01:00',
     archivo: 'libros/ley-39-2015.pdf',

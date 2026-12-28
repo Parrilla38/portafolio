@@ -40,4 +40,6 @@
 .espera p{flex-basis:100%;margin:0}.espera p:empty{display:none}
 .espera .boton{width:auto;min-height:46px;font-size:1.05rem;padding:8px 16px}
 .caja details{margin-top:14px}.caja summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.opinion{padding:14px 0;border-top:1.5px solid #dcdacf}.opinion p{margin:4px 0;overflow-wrap:anywhere}.opinion .hacer{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.opinion button,.opinion select{min-height:44px;font:800 1rem/1 var(--t);border:2.5px solid var(--tinta);border-radius:10px;background:#fff;color:var(--tinta);padding:8px 12px;max-width:100%}.opinion .si{background:var(--marca)}
 @media(max-width:480px){.cifras{grid-template-columns:1fr 1fr}.cifra{padding:12px}.cifra b{font-size:1.6rem}.rangos button{padding:8px 11px}.caja{padding:16px}}

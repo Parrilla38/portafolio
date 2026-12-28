@@ -32,3 +32,21 @@ export async function leerAvisos(o) {
 /** Cambia un aviso solo si sigue igual que cuando se leyó: si esa persona se ha dado de baja, no se vuelve a crear. */
 export const guardarDeNuevo = (archivo, datos, version) => put(archivo, JSON.stringify(datos), { access: 'private', contentType: 'application/json', allowOverwrite: true, ifMatch: version });
 export const borrarAvisos = async (archivos) => { if (archivos.length) await del(archivos); };
+
+/** Archivos JSON del almacén, siempre los de ahora. */
+export async function leerJson(archivo) {
+  const r = await get(archivo, { access: 'private', useCache: false });
+  return r?.statusCode === 200 ? { datos: await new Response(r.stream).json(), version: r.blob.etag } : null;
+}
+export async function listarJson(prefix) {
+  const archivos = [], todo = [];
+  let cursor;
+  do { const p = await list({ prefix, cursor, limit: 1000 }); archivos.push(...p.blobs.map((b) => b.pathname)); cursor = p.hasMore ? p.cursor : undefined; } while (cursor);
+  for (let i = 0; i < archivos.length; i += 25) todo.push(...(await Promise.all(archivos.slice(i, i + 25).map(async (archivo) => { const r = await leerJson(archivo); return r && { archivo, datos: r.datos }; }))).filter(Boolean));
+  return todo;
+}
+export const guardarJson = (archivo, datos) => put(archivo, JSON.stringify(datos), { access: 'private', contentType: 'application/json', allowOverwrite: true });
+/** Lo crea solo si no existía. Devuelve si lo ha creado. */
+export async function crearJson(archivo, datos) {
+  try { await put(archivo, JSON.stringify(datos), { access: 'private', contentType: 'application/json', allowOverwrite: false }); return true; } catch (e) { if (await leerJson(archivo)) return false; throw e; }
+}

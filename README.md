@@ -53,7 +53,11 @@ Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. Lo normal es avisar desde `/p
 | `METRICAS_TOKEN` | Clave de Vercel limitada a este proyecto y con caducidad. Ojo: también puede modificarlo |
 | `METRICAS_EQUIPO`, `METRICAS_PROYECTO` | Identificadores de Vercel |
 
-Visitas y clics salen de una consulta de Vercel sin documentar (`/v2/observability/query`): si cambia, esa parte lo dice y el resto sigue. Antes de publicar, `/api/panel` y `/api/baja` van al límite por IP del cortafuegos. Al poner una ley a la venta, rellena `resumen` y `aLaVentaDesde` en el catálogo.
+Visitas y clics salen de una consulta de Vercel sin documentar (`/v2/observability/query`): si cambia, esa parte lo dice y el resto sigue. Antes de publicar, `/api/panel`, `/api/baja`, `/api/opinion` y `/api/opiniones` van al límite por IP del cortafuegos. Al poner una ley a la venta, rellena `resumen` y `aLaVentaDesde` en el catálogo.
+
+## Opiniones
+
+Solo opina quien compró, desde `/gracias` con su enlace, una vez por pedido y hasta 30 días después (art. 20.4 del Real Decreto Legislativo 1/2007). Se guardan en el almacén privado (`opiniones/`) y salen en la ficha al publicarlas en `/panel`. Las malas también se publican.
 
 ## Enlaces
 

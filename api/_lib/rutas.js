@@ -9,7 +9,7 @@ export const json = (cuerpo, estado = 200, extra = {}) => new Response(JSON.stri
 const REF = /^[a-z0-9_-]{1,24}$/;
 export const baseDe = (env, peticion) => (env.BASE_URL || (env.VERCEL_ENV === 'production' ? 'https://www.parrillaopos.es' : new URL(peticion.url).origin)).replace(/\/$/, '');
 
-const MENSAJES = {
+export const MENSAJES = {
   'no-existe': [404, 'No encuentro ese pedido. Abre el enlace del correo tal como te llegó.'],
   'sin-pagar': [402, 'El pago todavía no consta. Si acabas de pagar, espera un momento y recarga.'],
   'otro-aparato': [403, 'Por seguridad, el libro se recoge desde el enlace que te mandamos por correo. Mira también en spam.'],

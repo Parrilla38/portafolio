@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { EN_CAMINO, LIBROS, libroDe } from './catalogo.js';
 import { correoDeSalida } from './correo.js';
 import { diaDe, listaDeDias, resumenDeEspera, ventasDe, visitasYClics } from './metricas.js';
+import { MOTIVOS, decidirOpinion, opinionesDelPanel } from './opiniones.js';
 import { baseDe, json } from './rutas.js';
 import { claveBuena, cookieDeSesion, cookieFuera, dentro, panelListo } from './sesion-panel.js';
 
@@ -10,17 +11,19 @@ const no = (error, estado) => json({ error }, estado, PRIVADO);
 const DIAS = [1, 7, 30, 90], POR_TANDA = 40;
 
 /** GET /api/panel?dias=7. Si una fuente falla, las demás se enseñan igual y se dice cuál falta. */
-export const verPanel = ({ env, stripe, consultarMetricas, leerAvisos }) => async (peticion) => {
+export const verPanel = (d) => async (peticion) => {
+  const { env, stripe, consultarMetricas, leerAvisos } = d;
   if (!dentro(peticion, env)) return no('Entra con tu clave.', 401);
   const pedidos = Number(new URL(peticion.url).searchParams.get('dias')), ahora = Date.now(), dias = listaDeDias(DIAS.includes(pedidos) ? pedidos : 7, ahora);
   const leer = async (nombre, f) => { try { return await f(); } catch (e) { console.error('panel', nombre, e?.message ?? e); return null; } };
-  const [web, ventas, espera] = await Promise.all([
+  const [web, ventas, espera, opiniones] = await Promise.all([
     leer('visitas', () => visitasYClics({ consultar: consultarMetricas, env, dias, ahora })),
     leer('ventas', () => ventasDe({ stripe: stripe(), env, dias })),
     leer('espera', async () => resumenDeEspera(await leerAvisos({ copia: true }), EN_CAMINO)),
+    leer('opiniones', () => opinionesDelPanel(d)),
   ]);
   return json({
-    leido: new Date(ahora).toISOString(), dias, web, ventas, espera,
+    leido: new Date(ahora).toISOString(), dias, web, ventas, espera, opiniones, motivos: MOTIVOS,
     libros: Object.values(LIBROS).map((l) => ({ slug: l.slug, titulo: l.titulo, precio: l.precio, desde: diaDe(Date.parse(l.aLaVentaDesde)) })),
   }, 200, PRIVADO);
 };
@@ -39,6 +42,7 @@ export const ordenPanel = (d) => async (peticion) => {
   if (!dentro(peticion, env)) return no('Entra con tu clave.', 401);
   if (datos?.orden === 'salir') return json({ dentro: false }, 200, { ...PRIVADO, 'Set-Cookie': cookieFuera() });
   if (datos?.orden === 'avisar') return avisarSalida(d, datos.ley, baseDe(env, peticion));
+  if (datos?.orden === 'opinion') return decidirOpinion(d, datos);
   return no('Petición no válida.', 400);
 };
 

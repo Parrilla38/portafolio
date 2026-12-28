@@ -75,6 +75,21 @@
     });
     c.append(u);return c;
   }
+  function opiniones(d){
+    var c=caja('Opiniones','Publica también las malas: por ley solo puedes retirar una por uno de los motivos de la lista.');
+    if(!d.opiniones)return falla(c,'las opiniones');
+    if(!d.opiniones.length){c.append(el('p',{class:'pie',texto:'Todavía no ha opinado nadie.'}));return c;}
+    var titulo={};d.libros.forEach(function(l){titulo[l.slug]=l.titulo.split(',')[0];});
+    d.opiniones.forEach(function(o){
+      var hacer=el('div',{class:'hacer'}),aviso=el('p',{class:'pie',role:'status'}),quita=el('select',{'aria-label':'Retirar por un motivo'},el('option',{value:'',texto:'Retirar porque…'}));
+      Object.keys(d.motivos).forEach(function(k){quita.append(el('option',{value:k,texto:d.motivos[k]}));});
+      function decide(estado,motivo){hacer.hidden=true;aviso.textContent='Guardando…';pide({orden:'opinion',id:o.id,estado:estado,motivo:motivo}).then(function(){aviso.textContent=estado==='publicada'?'Publicada. En la web sale en 1 minuto.':'Retirada.';},function(e){aviso.textContent=e.message;hacer.hidden=false;});}
+      if(o.estado!=='publicada'){var si=el('button',{type:'button',class:'si',texto:'Publicar'});si.addEventListener('click',function(){decide('publicada');});hacer.append(si);}
+      quita.addEventListener('change',function(){if(quita.value)decide('retirada',quita.value);});if(o.estado!=='retirada')hacer.append(quita);
+      c.append(el('div',{class:'opinion'},el('b',{texto:o.estrellas+' de 5 · '+(titulo[o.slug]||o.slug)}),el('p',{texto:o.texto}),el('p',{class:'pie',texto:(o.nombre||'Comprador')+' · '+cuando(o.fecha)+' · pedido '+o.pedido+' · '+o.estado+(o.motivo?' ('+(d.motivos[o.motivo]||o.motivo)+')':'')}),hacer,aviso));
+    });
+    return c;
+  }
   // Instagram y Facebook llegan con varias direcciones: se juntan en una
   function redes(lista){
     var junto=Object.create(null);lista.forEach(function(x){if(/(^|\.)parrillaopos\.es$/.test(x.web))return;var t=!x.web?'Directo o sin decir':/(^|\.)instagram\.com$/.test(x.web)?'Instagram':/(^|\.)facebook\.com$/.test(x.web)?'Facebook':/(^|\.)tiktok\.com$/.test(x.web)?'TikTok':/(^|\.)google\.[a-z.]+$/.test(x.web)?'Google':x.web;junto[t]=(junto[t]||0)+x.n;});
@@ -86,7 +101,7 @@
     [[o(w&&w.personas,num),d.dias.length>1?'Visitantes (cada uno cuenta 1 vez al día)':'Visitantes hoy'],[o(w&&w.veces,num),'Páginas vistas'],[o(clics('comprar'),num),'Clics en comprar'],[o(v&&v.lista.length,num),'Ventas'],[o(v&&v.cobrado-v.devuelto,euros),v&&v.devuelto?'Cobrado, ya sin '+euros(v.devuelto)+' devueltos':'Cobrado'],[o(e&&e.personas,num),'En lista de espera ahora'+(w?'. Apuntados en este periodo: '+num(clics('avisame')):'')]]
       .forEach(function(x){cifras.append(el('div',{class:'cifra'},el('b',{texto:x[0]}),el('span',{texto:x[1]})));});
     hoja.append(cifras,grafico(d));
-    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});hoja.append(emb,ventas(d),espera(d));
+    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});hoja.append(emb,ventas(d),opiniones(d),espera(d));
     var c=caja('Qué pulsan','Cuántas veces se ha pulsado cada cosa y en qué página. Tus propias pruebas también cuentan. Salen los 100 más pulsados.');
     if(w)c.append(barras(w.clics.filter(function(x){return x.clic.indexOf('llega_')!==0;}).map(function(x){return{t:nombreClic(x.clic),s:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay clics.'));else falla(c,'los clics');
     var p=caja('Qué páginas ven','Personas por página.');if(w)p.append(barras(w.paginas.map(function(x){return{t:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay visitas.'));else falla(p,'las páginas');

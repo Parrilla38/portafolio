@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
@@ -35,14 +36,14 @@ test('comprar: el precio y el libro los pone el servidor, y el origen llega a St
   assert.equal(r.status, 200);
   assert.deepEqual(await r.json(), { url: 'https://checkout.stripe.com/c/pay/x' });
   const c = m.creadas[0];
-  assert.equal(c.line_items[0].price_data.unit_amount, 2990);
+  assert.equal(c.line_items[0].price_data.unit_amount, 2490);
   assert.equal(c.line_items[0].price_data.currency, 'eur');
   assert.deepEqual(c.allowed_payment_method_types, ['card']); // Stripe retiró payment_method_types el 30-09-2026
   assert.equal('payment_method_types' in c, false);
   assert.deepEqual(c.managed_payments, { enabled: false });
   assert.equal(c.metadata.ref, 'tt');
   assert.equal(c.metadata.entrega_inmediata, 'aceptada');
-  assert.equal(c.metadata.precio, '2990');
+  assert.equal(c.metadata.precio, '2490');
   const galleta = r.headers.get('set-cookie');
   assert.match(galleta, /^__Host-compra=.+HttpOnly; Secure; SameSite=Lax$/);
   assert.deepEqual(credencial(de('pedido', ID, galleta.split(';')[0]), ENV), { id: ID, autorizado: true });
@@ -210,4 +211,13 @@ test('la Ley 39/2015 se cobra con su precio y entrega su propio archivo', async 
   assert.equal(r.status, 200);
   assert.match(JSON.stringify(pedido), /libros\/ley-39-2015\.pdf/);
   assert.match(r.headers.get('content-disposition'), /filename="La Ley 39-2015/);
+});
+test('el precio escrito en la web es el que se cobra', async () => {
+  for (const f of ['index.html', 'constitucion.html', 'ley-39-2015.html', 'regalo.html', 'regalo.js']) {
+    const precios = (await readFile(new URL(`../${f}`, import.meta.url), 'utf8')).match(/\d+,\d\d €/g);
+    assert.ok(precios.length); for (const p of precios) for (const l of Object.values(LIBROS)) assert.equal(p, `${(l.precio / 100).toFixed(2).replace('.', ',')} €`, f);
+  }
+});
+test('quien compró a otro precio sigue teniendo su libro', async () => {
+  assert.equal((await pedido(montar().d)(de('pedido'))).status, 200); // se pagó a 29,90 €
 });

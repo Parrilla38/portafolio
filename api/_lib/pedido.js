@@ -22,7 +22,7 @@ export function juzgar(sesion, env = {}) {
   if (sesion.payment_intent?.metadata?.bloqueado === 'si') return { ok: false, motivo: 'bloqueado' };
   const correo = sesion.customer_details?.email?.trim() || '';
   const nombre = sesion.collected_information?.individual_name?.trim() || sesion.customer_details?.name?.trim() || correo.split('@')[0] || 'Opositor';
-  return { ok: true, libro, id: sesion.id, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
+  return { ok: true, libro, id: sesion.id, fecha: (sesion.created ?? 0) * 1000, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
 }
 
 /** `quien` es lo que trae la petición (ver acceso.js). Sin la clave buena, ni se pregunta a Stripe. */
