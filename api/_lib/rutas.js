@@ -57,6 +57,8 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
 
 /** POST /api/avisar: apunta un correo para avisar cuando salga una ley. */
 export const avisar = ({ env, guardarAviso }) => async (peticion) => {
+  // Con otro tipo, cualquier web podría apuntar correos desde el navegador de sus visitas.
+  if (!/^application\/json\b/i.test(peticion.headers.get('content-type') ?? '')) return json({ error: 'Petición no válida.' }, 415);
   let datos;
   try { datos = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
   // Casilla trampa: no se ve, así que solo la rellena un programa. Se le dice que sí y no se guarda nada.

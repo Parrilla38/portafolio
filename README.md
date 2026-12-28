@@ -39,8 +39,9 @@ Las páginas de «Próximamente» y la portada recogen correos con `POST /api/av
 
 - Ver los correos de una ley: `node herramientas/avisos.mjs lista ley-39-2015`
 - Dar de baja: `node herramientas/avisos.mjs borrar correo@ejemplo.es`
+- Después de avisar de una ley: `node herramientas/avisos.mjs avisada ley-39-2015`
 
-Las dos piden `BLOB_READ_WRITE_TOKEN` en el entorno. El envío del aviso no está automatizado. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
+Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. El envío del aviso no está automatizado: cada correo tiene que llevar cómo darse de baja y, si sale por Resend, hay que decirlo en `/privacidad`. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
 
 ## Enlaces
 

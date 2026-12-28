@@ -167,7 +167,7 @@ test('correo: usa la clave de idempotencia y avisa si Resend lo rechaza', async 
   await assert.rejects(enviarCorreo(c, ENV, async () => ({ ok: false, status: 422 })), /422/);
 });
 
-const apuntar = (cuerpo) => new Request('https://tienda.test/api/avisar', { method: 'POST', body: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo) });
+const apuntar = (cuerpo, tipo = 'application/json') => new Request('https://tienda.test/api/avisar', { method: 'POST', headers: { 'content-type': tipo }, body: typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo) });
 function montarAvisos(env = ENV) { const guardados = []; return { guardados, d: { env, guardarAviso: async (archivo, datos) => { guardados.push({ archivo, datos }); } } }; }
 test('avisar: guarda el correo limpio con sus leyes, y repetir no crea otro archivo', async () => {
   const m = montarAvisos();
@@ -182,10 +182,11 @@ test('avisar: guarda el correo limpio con sus leyes, y repetir no crea otro arch
 });
 test('avisar: correo malo, ley que no está en camino o petición rota no guardan nada', async () => {
   const m = montarAvisos();
-  for (const correo of ['', 'ana', 'ana@', 'ana@example', 'a b@example.com', 'ana@example.com,b@example.com', `${'a'.repeat(250)}@example.com`, ['ana@example.com'], null])
+  for (const correo of ['', 'ana', 'ana@', 'ana@example', 'a b@example.com', 'ana@example.com,b@example.com', '`id`@example.com', 'x|calc&@example.com', '-a@example.com', 'a\u0007@example.com', `${'a'.repeat(250)}@example.com`, ['ana@example.com'], null])
     assert.equal((await avisar(m.d)(apuntar({ correo, leyes: ['trebep'] }))).status, 400);
   for (const leyes of [[], undefined, 'trebep', ['constitucion'], ['__proto__'], [['trebep']]])
     assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes }))).status, 400);
+  assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }, 'text/plain'))).status, 415); // otra web
   for (const roto of ['x', 'null']) assert.equal((await avisar(m.d)(apuntar(roto))).status, 400);
   assert.equal(m.guardados.length, 0);
 });

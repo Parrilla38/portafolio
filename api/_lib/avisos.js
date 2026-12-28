@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { EN_CAMINO } from './catalogo.js';
 
-const CORREO = /^[^\s@<>"',;:()[\]\\]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/;
+const CORREO = /^[a-z0-9_][a-z0-9._%+-]{0,63}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/;
 export const TEXTO_AVISO = 'aviso-de-salida-2026-12-28';
 
 /** El correo limpio, o null si no lo parece. */

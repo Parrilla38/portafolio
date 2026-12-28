@@ -4,3 +4,5 @@ libros-privados
 *.bak
 .env*
 herramientas
+avisos*.txt
+avisos*.csv
