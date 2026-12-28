@@ -120,11 +120,6 @@
       "statusCode": 302
     },
     {
-      "source": "/constitucion",
-      "destination": "/",
-      "statusCode": 302
-    },
-    {
       "source": "/assets/regalos/muestra-pack-parrilla-opos.pdf",
       "destination": "/assets/regalos/muestra-constitucion.pdf",
       "statusCode": 302

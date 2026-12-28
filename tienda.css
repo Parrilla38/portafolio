@@ -69,7 +69,7 @@ figcaption{font:800 1.08rem/1.25 var(--t);margin-top:11px}figcaption span{displa
 .duo [data-grande]{cursor:zoom-in;background:#fff}
 .duo video,.duo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .duo figcaption{font-size:1rem;margin-top:8px}.duo figcaption i{font:400 .95rem/1 var(--x);color:var(--suave)}
-.clip.parado::after{content:"";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;border:3px solid var(--tinta);background:var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.500z' fill='%2314161a'/%3E%3C/svg%3E") center/34px no-repeat}
+button.clip.parado::after{content:"";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;border:3px solid var(--tinta);background:var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.500z' fill='%2314161a'/%3E%3C/svg%3E") center/34px no-repeat}
 
 /* El índice es el edificio */
 #trae{background:var(--cielo);border-block:4px solid var(--tinta)}
@@ -98,11 +98,34 @@ figcaption{font:800 1.08rem/1.25 var(--t);margin-top:11px}figcaption span{displa
 .cuenta h2{margin-bottom:18px}
 .cuenta ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:22px}
 .cuenta li{font-size:1.04rem;line-height:1.2}.cuenta li b{display:block;font:900 clamp(1.9rem,8.4vw,2.9rem)/1 var(--t);letter-spacing:-.04em}
+.cuenta .enlace{display:inline-block;margin-top:14px;padding:8px 0;font-weight:700}
 .cuenta .precio small{color:var(--tinta)}.cuenta .boton{max-width:420px;margin-top:16px;background:var(--ambar)}
 
 .leyes{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px}
+.leyes a,.historias a{text-decoration:none;display:block}.leyes a:hover b,.historias a:hover b{text-decoration:underline}
 .leyes img{border:3px solid var(--tinta);border-radius:4px 8px 8px 4px;width:100%}
 .leyes b{display:block;font:800 1rem/1.2 var(--t);margin-top:10px}.leyes span{font-size:.95rem;color:var(--suave);line-height:1.3;display:block}
+
+/* Portada general: las leyes, contadas a mi manera */
+.cartel{display:inline-block;font:800 .95rem/1 var(--t);background:var(--ambar);border:2.5px solid var(--tinta);border-radius:8px;padding:6px 10px;transform:rotate(-2deg)}.cartel.verde{background:var(--verde)}
+.inicio .saludo,.inicio .destacado,.proxima .saludo,.proxima .pantalla{grid-column:1/-1}
+.inicio h1,.proxima h1{font-size:clamp(2.5rem,11.4vw,4.6rem)}.inicio .lema,.proxima .lema{margin-top:16px;max-width:36ch}
+.destacado{display:grid;grid-template-columns:minmax(0,40%) 1fr;gap:16px;text-decoration:none;background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:16px;box-shadow:6px 6px 0 var(--tinta);align-items:center}
+.destacado img{border:3px solid var(--tinta);border-radius:4px 9px 9px 4px}.destacado .datos{display:grid;gap:9px;justify-items:start}
+.destacado strong{font:900 1.45rem/1.06 var(--t);letter-spacing:-.02em}.destacado .resumen{font-size:1rem;line-height:1.32}.destacado .precio{font-size:2.1rem}.destacado .boton{grid-column:1/-1}
+.destacado:hover .boton{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
+.historias{list-style:none;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(50% - 50vw);padding:4px 18px 14px;scroll-padding-inline:18px;scrollbar-width:thin;scrollbar-color:var(--tinta) transparent}
+.historias li{flex:0 0 min(66vw,320px);scroll-snap-align:start}.historias a{position:relative}
+.historias .clip{display:block;border:3px solid var(--tinta);border-radius:14px;overflow:hidden;aspect-ratio:540/792;background:var(--cielo)}.historias video{width:100%;height:100%;object-fit:cover;display:block}
+.historias .cartel{position:absolute;left:12px;top:-4px}.historias b{display:block;font:900 1.35rem/1.15 var(--t);margin-top:12px}.historias a>span:last-child{display:block;line-height:1.35;margin-top:3px}
+#metodo{padding-top:20px}
+.pasos{list-style:none;display:grid;gap:26px;margin-top:22px}
+.pasos li{display:grid;grid-template-columns:minmax(0,40%) 1fr;gap:16px;align-items:center}
+.pasos button{display:block;width:100%;padding:0;border:3px solid var(--tinta);border-radius:12px;overflow:hidden;background:#fff;position:relative;aspect-ratio:480/692;cursor:zoom-in}.pasos .clip{cursor:pointer}
+.pasos video,.pasos img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.pasos b{font:900 1.25rem/1.15 var(--t)}.pasos p{line-height:1.38;margin-top:5px}
+.pantalla{width:min(72vw,300px);margin:6px auto 0}.pantalla button{display:block;width:100%;padding:0;border:4px solid var(--tinta);border-radius:18px;overflow:hidden;position:relative;background:var(--cielo);box-shadow:6px 6px 0 var(--tinta)}.pantalla video{display:block;width:100%;height:auto}
+.proxima .cartel{font-size:1.1rem;margin-bottom:14px}.proxima .boton{max-width:420px;margin-top:22px}
 
 .plataforma{background:var(--tinta);color:#fff;overflow:hidden;padding:0}
 .plataforma .ancho{display:grid;grid-template-columns:1fr;position:relative;padding-block:50px}
@@ -136,6 +159,10 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{display:inline-b
   .portada .dcha{grid-column:2;grid-row:1/3}.portada .compra{grid-column:1}.libro3d{width:min(100%,360px)}
   section{padding:84px 0}
   .paginas{margin-inline:0;padding-inline:4px 8px}
+  .inicio .saludo,.proxima .saludo{grid-column:1}.inicio .destacado,.proxima .pantalla{grid-column:2}.portada.inicio .ancho,.portada.proxima .ancho{grid-template-columns:1.1fr .9fr}
+  .inicio .lema{font-size:1.3rem}.destacado{padding:22px;gap:22px}.destacado strong{font-size:1.7rem}.pantalla{width:320px}
+  .historias{margin-inline:0;padding-inline:0 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;overflow:visible}
+  .pasos{grid-template-columns:repeat(3,1fr);gap:28px}.pasos li{grid-template-columns:1fr;align-content:start}
   .pares{grid-template-columns:1fr 1fr;gap:64px 56px}.duo{gap:16px}
   .par.grande{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center}.grande h3{font-size:2.1rem;margin-bottom:12px}.grande .dice p{font-size:1.16rem}
   .reparto{grid-template-columns:1.35fr 1fr;gap:60px}.lleva{padding-top:46px;gap:26px}.bloque li{grid-template-columns:62px 1fr auto;padding:10px 14px}

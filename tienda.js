@@ -9,6 +9,9 @@
   });
   document.querySelectorAll('[data-evento]').forEach(function(a){a.addEventListener('click',function(){evento(a.getAttribute('data-evento'));});});
 
+  // Dentro de la web, la visita conserva de dónde venía
+  if(REF!=='web')document.querySelectorAll('a[href^="/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref',REF);a.href=u.pathname+u.search+u.hash;});
+
   // ¿Está abierta la venta? Lo decide el servidor
   fetch('/api/venta').then(function(r){return r.json();}).then(function(v){
     document.documentElement.dataset.venta=v.abierta?'abierta':'cerrada';
@@ -32,9 +35,14 @@
     });
     // Al volver atrás desde el pago, el botón vuelve a estar listo
     window.addEventListener('pageshow',function(){boton.disabled=false;boton.textContent=rotulo;});
-    var barra=document.querySelector('.barra'),bb=barra.querySelector('button');
     document.querySelectorAll('[data-barra]').forEach(function(b){b.addEventListener('click',function(){forma.scrollIntoView({block:'center'});if(acepta.checked)forma.requestSubmit();else acepta.focus({preventScroll:true});});});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){var ver=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;barra.classList.toggle('ver',ver);barra.setAttribute('aria-hidden',ver?'false':'true');bb.tabIndex=ver?0:-1;}).observe(forma);
+  }
+
+  // La barra del móvil sale cuando el sitio de comprar ya ha quedado arriba
+  var barra=document.querySelector('.barra'),vigila=forma||document.querySelector('[data-vigila]');
+  if(barra&&vigila&&'IntersectionObserver' in window){
+    var bb=barra.querySelector('.boton');
+    new IntersectionObserver(function(es){var ver=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;barra.classList.toggle('ver',ver);barra.setAttribute('aria-hidden',ver?'false':'true');bb.tabIndex=ver?0:-1;}).observe(vigila);
   }
 
   // Los trozos de vídeo van sin sonido y solo corren mientras se ven. Un toque los para o los sigue
@@ -43,7 +51,7 @@
   clips.forEach(function(b){
     if(quieto)b.dataset.mano='1';
     b.classList.add('parado');
-    b.addEventListener('click',function(){var si=b.querySelector('video').paused;b.dataset.mano=si?'':'1';mueve(b,si);});
+    if(b.tagName==='BUTTON')b.addEventListener('click',function(){var si=b.querySelector('video').paused;b.dataset.mano=si?'':'1';mueve(b,si);});
   });
   if('IntersectionObserver' in window){var ojo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.dataset.mano!=='1')mueve(e.target,e.isIntersecting);else if(!e.isIntersecting)mueve(e.target,false);});},{threshold:.5});clips.forEach(function(b){ojo.observe(b);});}
 

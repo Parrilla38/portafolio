@@ -32,7 +32,7 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 ## Añadir un libro
 
 1. Genera el PDF en `parrilla-packs` (`npx tsx libros/<ley>/libro.ts`) y súbelo al almacén privado como `libros/<slug>.pdf`.
-2. Añádelo en `api/_lib/catalogo.js` y su ficha en `index.html`.
+2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». Cada ley en camino tiene ya su página: `ley-39-2015.html`, `ley-40-2015.html` y `trebep.html`.
 
 ## Enlaces
 
