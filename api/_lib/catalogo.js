@@ -14,7 +14,7 @@ export const LIBROS = {
     slug: 'ley-39-2015',
     titulo: 'La Ley 39/2015, parada a parada',
     descripcion: 'La Ley 39/2015 entera, resumida y con trucos para el test. Libro digital en PDF.',
-    precio: 2990, // PROPUESTO: lo decide Jesús antes de publicar. También va escrito en ley-39-2015.html y regalo.js.
+    precio: 2990, // También va escrito en ley-39-2015.html y regalo.js.
     moneda: 'eur',
     archivo: 'libros/ley-39-2015.pdf',
     descarga: 'La Ley 39-2015, parada a parada · Parrilla_Opos.pdf',
