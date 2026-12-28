@@ -61,6 +61,23 @@
       ]
     },
     {
+      "source": "/(panel|baja)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
       "source": "/gracias",
       "headers": [
         {
@@ -147,6 +164,9 @@
     }
   ],
   "functions": {
+    "api/panel.js": {
+      "maxDuration": 60
+    },
     "api/descarga.js": {
       "maxDuration": 300,
       "memory": 2048

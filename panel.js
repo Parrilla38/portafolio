@@ -1,0 +1,116 @@
+// El panel. Todo lo que llega se escribe como texto, nunca como HTML: el nombre de un clic lo puede inventar cualquiera.
+(function(){
+  var $=function(i){return document.getElementById(i);},cuerpo=$('cuerpo'),dias=7,turno=0;
+  function el(t,o){var e=document.createElement(t);Object.keys(o||{}).forEach(function(k){if(k==='class')e.className=o[k];else if(k==='texto')e.textContent=o[k];else e.setAttribute(k,o[k]);});for(var i=2;i<arguments.length;i++)if(arguments[i])e.append(arguments[i]);return e;}
+  var num=function(n){return Number(n||0).toLocaleString('es-ES',{useGrouping:'always'});};
+  var euros=function(c){return (c/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';};
+  var parte=function(a,b){return b?(a/b*100).toLocaleString('es-ES',{maximumFractionDigits:a/b<.1?1:0})+' %':'—';};
+  var corto=function(d){return d.slice(8)+'/'+d.slice(5,7);};
+  var cuando=function(iso){return new Date(iso).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});};
+  var REFS={tt:'TikTok',ig:'Instagram',web:'Sin marcar',aviso:'Correo de aviso'};
+  var CLICS={comprar:'Comprar y descargar',barra_comprar:'Comprar, en la barra de abajo',avisame:'Se apuntó a un aviso',pagina_ampliada:'Ampliar una página del libro',muestra:'Muestra de la Constitución',muestra_ley_39:'Muestra de la Ley 39',portada_constitucion:'Portada: la Constitución',portada_ley_39:'Portada: la Ley 39',regalo_libro:'Del regalo al libro',llega_tt:'Llega desde el enlace de TikTok',llega_ig:'Llega desde el enlace de Instagram',llega_aviso:'Llega desde el correo de aviso',lista_espera_cabecera:'Lista de espera de Coposita (arriba)',lista_espera_bloque:'Lista de espera de Coposita (bloque)'};
+  var ANTIGUA=/^(empieza_|regalo_(descarga|otro)|ficha_|punto_cero|visor_|muestra_portada|pack)/; // clics de la web de antes del 28-12-2026
+  var nombreClic=function(c){return ANTIGUA.test(c)?c.replace(/_/g,' ')+' (web antigua)':(Object.hasOwn(CLICS,c)&&CLICS[c])||(c.indexOf('descarga_')===0?'Descarga gratis: '+c.slice(9):c.indexOf('clic: ')===0?'«'+c.slice(6)+'»':c.replace(/_/g,' '));};
+  var nombrePagina=function(p){return p==='/'?'Portada':p;};
+
+  function caja(titulo,pie){var c=el('section',{class:'caja'},el('h2',{texto:titulo}));if(pie)c.append(el('p',{class:'pie',texto:pie}));return c;}
+  function barras(filas,vacio){
+    if(!filas.length)return el('p',{class:'pie',texto:vacio});
+    var max=Math.max.apply(null,filas.map(function(f){return f.n;}));
+    function lista(fs){var u=el('ul',{class:'barras'});fs.forEach(function(f){var i=el('i');i.style.width=(f.n/max*100)+'%';u.append(el('li',null,el('span',{texto:f.t},f.s?el('small',{texto:f.s}):null),el('b',{texto:num(f.n)}),el('div',{class:'via'},i)));});return u;}
+    var d=document.createDocumentFragment();d.append(lista(filas.slice(0,8)));
+    if(filas.length>8)d.append(el('details',null,el('summary',{texto:'Ver los '+(filas.length-8)+' que faltan'}),lista(filas.slice(8))));
+    return d;
+  }
+  function falla(c,que){c.append(el('p',{class:'falla',texto:'No he podido leer '+que+'. Recarga en un rato: el resto del panel está bien.'}));return c;}
+
+  function grafico(d){
+    var c=caja('Visitas por día','Personas distintas de cada día. Toca una barra para ver el detalle.');
+    if(!d.web)return falla(c,'las visitas');
+    var filas=d.web.porDia.map(function(f){var v=d.ventas?d.ventas.lista.filter(function(x){return x.dia===f.dia;}).length:null;return{dia:f.dia,personas:f.personas,veces:f.veces,ventas:v,esperan:d.espera?d.espera.porDia[f.dia]||0:null};});
+    var max=Math.max(1,Math.max.apply(null,filas.map(function(f){return f.personas;}))),dibujo=el('div',{class:'dias'}),ficha=el('p',{class:'ficha-dia',role:'status'});
+    var frase=function(f){return corto(f.dia)+': '+num(f.personas)+' personas, '+num(f.veces)+' páginas vistas'+(f.ventas===null?'':', '+num(f.ventas)+(f.ventas===1?' venta':' ventas'));};
+    filas.forEach(function(f){var i=el('i'),b=el('button',{type:'button','aria-label':frase(f)},i);i.style.height=(f.personas/max*100)+'%';['click','focus','mouseenter'].forEach(function(e){b.addEventListener(e,function(){ficha.textContent=frase(f);});});dibujo.append(b);});
+    ficha.textContent=frase(filas[filas.length-1]);
+    c.append(ficha,dibujo,el('div',{class:'ejes'},el('span',{texto:corto(filas[0].dia)}),filas.length>1?el('span',{texto:'Máximo: '+num(max)}):null,filas.length>1?el('span',{texto:corto(filas[filas.length-1].dia)}):null));
+    c.append(el('details',null,el('summary',{texto:'Ver en tabla'}),tabla(['Día','Personas','Páginas','Ventas','Siguen en espera'],filas.slice().reverse().map(function(f){return[corto(f.dia),num(f.personas),num(f.veces),f.ventas===null?'—':num(f.ventas),f.esperan===null?'—':num(f.esperan)];}),1)));
+    return c;
+  }
+  function tabla(cab,filas,desde){
+    var t=el('table'),h=el('tr');cab.forEach(function(x,i){h.append(el('th',{texto:x,scope:'col',class:i>=desde?'num':''}));});t.append(el('thead',null,h));
+    var b=el('tbody');filas.forEach(function(f){var r=el('tr');f.forEach(function(x,i){r.append(el('td',{texto:x,class:i>=desde?'num':''}));});b.append(r);});t.append(b);return el('div',{class:'rueda',tabindex:'0'},t);
+  }
+  function embudo(d,l){
+    var c=caja(l.titulo,'Desde que salió a la venta, el '+corto(l.desde)+', dentro del periodo elegido.');
+    if(!d.web||!d.ventas)return falla(c,!d.web?'las visitas':'las ventas de Stripe');
+    var f=d.web.fichas[l.slug],pagos=d.ventas.lista.filter(function(v){return v.slug===l.slug;}).length;
+    var pasos=[['Vieron la ficha',f.vieron,'personas'],['Pulsaron comprar',f.pulsaron,'personas'],['Se abrió el pago',d.ventas.abiertos[l.slug]||0,'veces'],['Pagaron',pagos,'pedidos']],max=Math.max.apply(null,pasos.map(function(p){return p[1];}))||1,u=el('ol',{class:'embudo'});
+    pasos.forEach(function(p,i){var r=el('i');r.style.width=(p[1]/max*100)+'%';u.append(el('li',null,el('span',{texto:p[0]}),el('b',{texto:num(p[1])+' '+p[2]}),el('div',{class:'via'},r),i&&pasos[i-1][1]?el('small',{texto:parte(p[1],pasos[i-1][1])+' del paso anterior'}):null));});
+    c.append(u,el('p',{class:'pie',texto:'De cada 100 que ven la ficha, compran: '+(f.vieron?(pagos/f.vieron*100).toLocaleString('es-ES',{maximumFractionDigits:1}):'—')+'.'}));return c;
+  }
+  function ventas(d){
+    var c=caja('Ventas','Según Stripe, antes de su comisión y del IVA. Cada pedido se busca en Stripe por sus 8 letras finales.');
+    if(!d.ventas)return falla(c,'las ventas de Stripe');
+    if(!d.ventas.completo)c.append(el('p',{class:'falla',texto:'Hay tantos pagos en la cuenta que no caben todos: elige menos días.'}));
+    if(!d.ventas.lista.length){c.append(el('p',{class:'pie',texto:'Todavía no hay ventas en este periodo.'}));return c;}
+    var titulo={};d.libros.forEach(function(l){titulo[l.slug]=l.titulo.split(',')[0];});
+    c.append(tabla(['Cuándo','Libro','Viene de','Pedido','Estado','Importe'],d.ventas.lista.map(function(v){return[cuando(v.fecha),titulo[v.slug]||v.slug,(Object.hasOwn(REFS,v.ref)&&REFS[v.ref])||v.ref,v.pedido,v.estado,euros(v.importe-v.devuelto)];}),5));return c;
+  }
+  function espera(d){
+    var c=caja('Lista de espera','Quién espera ahora mismo. Al avisar, esa ley se quita de su lista.');
+    if(!d.espera)return falla(c,'la lista de espera');
+    var u=el('ul',{class:'espera'});
+    d.espera.leyes.forEach(function(l){
+      var li=el('li',null,el('span',null,el('b',{texto:l.nombre}),' · '+num(l.esperan)+(l.esperan===1?' persona':' personas')));
+      if(l.aLaVenta&&l.esperan){
+        var b=el('button',{class:'boton',type:'button',texto:'Avisar de que ha salido'}),aviso=el('p',{class:'pie',role:'status'}),seguro=false;
+        b.addEventListener('click',function(){
+          if(!seguro){seguro=true;b.textContent='Sí, enviar '+num(l.esperan)+(l.esperan===1?' correo':' correos');aviso.textContent='Se envían en cuanto pulses otra vez.';return;}
+          b.disabled=true;b.textContent='Enviando…';
+          pide({orden:'avisar',ley:l.slug}).then(function(r){aviso.textContent='Enviados: '+r.enviados+(r.fallidos?'. Han fallado: '+r.fallidos:'')+(r.lleno?'. Se ha acabado el cupo de correos de hoy: sigue mañana':'')+(r.quedan?'. Quedan: '+r.quedan:'')+'.';b.hidden=!r.quedan;seguro=false;b.disabled=false;b.textContent='Enviar los que quedan';},function(e){aviso.textContent=e.message;b.textContent='Recarga la página';});
+        });
+        li.append(b,aviso);
+      }
+      u.append(li);
+    });
+    c.append(u);return c;
+  }
+  // Instagram y Facebook llegan con varias direcciones: se juntan en una
+  function redes(lista){
+    var junto=Object.create(null);lista.forEach(function(x){if(/(^|\.)parrillaopos\.es$/.test(x.web))return;var t=!x.web?'Directo o sin decir':/(^|\.)instagram\.com$/.test(x.web)?'Instagram':/(^|\.)facebook\.com$/.test(x.web)?'Facebook':/(^|\.)tiktok\.com$/.test(x.web)?'TikTok':/(^|\.)google\.[a-z.]+$/.test(x.web)?'Google':x.web;junto[t]=(junto[t]||0)+x.n;});
+    return Object.keys(junto).map(function(t){return{t:t,n:junto[t]};}).sort(function(a,b){return b.n-a.n;});
+  }
+  function pinta(d){
+    var w=d.web,v=d.ventas,e=d.espera,hoja=document.createDocumentFragment(),cifras=el('div',{class:'cifras'});
+    var clics=function(n){return w?w.clave[n]:null;},o=function(x,f){return x===null||x===undefined?'—':f(x);};
+    [[o(w&&w.personas,num),d.dias.length>1?'Visitantes (cada uno cuenta 1 vez al día)':'Visitantes hoy'],[o(w&&w.veces,num),'Páginas vistas'],[o(clics('comprar'),num),'Clics en comprar'],[o(v&&v.lista.length,num),'Ventas'],[o(v&&v.cobrado-v.devuelto,euros),v&&v.devuelto?'Cobrado, ya sin '+euros(v.devuelto)+' devueltos':'Cobrado'],[o(e&&e.personas,num),'En lista de espera ahora'+(w?'. Apuntados en este periodo: '+num(clics('avisame')):'')]]
+      .forEach(function(x){cifras.append(el('div',{class:'cifra'},el('b',{texto:x[0]}),el('span',{texto:x[1]})));});
+    hoja.append(cifras,grafico(d));
+    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});hoja.append(emb,ventas(d),espera(d));
+    var c=caja('Qué pulsan','Cuántas veces se ha pulsado cada cosa y en qué página. Tus propias pruebas también cuentan. Salen los 100 más pulsados.');
+    if(w)c.append(barras(w.clics.filter(function(x){return x.clic.indexOf('llega_')!==0;}).map(function(x){return{t:nombreClic(x.clic),s:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay clics.'));else falla(c,'los clics');
+    var p=caja('Qué páginas ven','Personas por página.');if(w)p.append(barras(w.paginas.map(function(x){return{t:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay visitas.'));else falla(p,'las páginas');
+    var g=caja('De dónde vienen','La web que les trajo. TikTok casi nunca lo dice: por eso se cuentan aparte sus enlaces.');
+    if(w){
+      g.append(barras(redes(w.origenes),'Todavía no hay visitas.'),el('h3',{texto:'Por tus enlaces'}),barras(['llega_tt','llega_ig','llega_aviso'].map(function(k){return{t:nombreClic(k).replace('Llega desde el e','E').replace('Llega desde el c','C'),n:clics(k)};}).filter(function(x){return x.n;}),'Se empieza a contar cuando se publique el panel.'));
+    }else falla(g,'los orígenes');
+    var a=caja('Con qué aparato');if(w)a.append(barras(w.aparatos.map(function(x){return{t:({mobile:'Móvil',desktop:'Ordenador',tablet:'Tableta'})[x.aparato]||x.aparato||'Sin decir',n:x.n};}),'Todavía no hay visitas.'));else falla(a,'los aparatos');
+    hoja.append(el('div',{class:'pareja'},c,p),el('div',{class:'pareja'},g,a));cuerpo.replaceChildren(hoja);
+  }
+  function lee(r){return r.json().catch(function(){return{};}).then(function(d){if(r.status===401){fuera();}if(!r.ok)throw new Error(d.error||'No he podido leer el panel. Prueba otra vez.');return d;});}
+  function pide(o){return fetch('/api/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(lee);}
+  function fuera(){turno++;cuerpo.replaceChildren();$('dentro').hidden=true;$('salir').hidden=true;$('entrada').hidden=false;}
+  function carga(){
+    var mio=++turno;document.querySelectorAll('[data-dias]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.getAttribute('data-dias'))===dias));});
+    cuerpo.setAttribute('aria-busy','true');$('leido').textContent='Leyendo…';
+    fetch('/api/panel?dias='+dias).then(lee).then(function(d){if(mio!==turno)return;$('entrada').hidden=true;$('dentro').hidden=false;$('salir').hidden=false;pinta(d);$('leido').textContent='Leído el '+cuando(d.leido);cuerpo.removeAttribute('aria-busy');})
+      .catch(function(e){if(mio!==turno)return;$('dentro').hidden=false;cuerpo.removeAttribute('aria-busy');$('leido').textContent=e instanceof TypeError?'No hay conexión. Recarga en un momento.':e.message;});
+  }
+  document.querySelectorAll('[data-dias]').forEach(function(b){b.addEventListener('click',function(){dias=Number(b.getAttribute('data-dias'));carga();});});
+  $('salir').addEventListener('click',function(){pide({orden:'salir'}).then(fuera,fuera);});
+  $('entrada').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,b=f.querySelector('[type=submit]');b.disabled=true;$('mal').textContent='';
+    pide({orden:'entrar',clave:f.elements.clave.value}).then(function(){f.reset();carga();},function(x){$('mal').textContent=x instanceof TypeError?'No hay conexión.':x.message;}).then(function(){b.disabled=false;});
+  });
+  carga();
+})();

@@ -21,12 +21,33 @@ export function correoDeCompra({ libro, id, comprador }, { base, clave }) {
   return { asunto: `Tu libro: ${libro.titulo}`, texto, html };
 }
 
+/** El aviso para quien pidió saber cuándo salía una ley. */
+export function correoDeSalida({ libro, base, codigo }) {
+  const enlace = `${base}/${libro.slug}?ref=aviso`, fuera = `${base}/baja?a=${codigo}`, precio = `${(libro.precio / 100).toFixed(2).replace('.', ',')} €`;
+  const texto = [
+    'Hola:', '', `Me pediste que te avisara, y ya está: «${libro.titulo}» ha salido a la venta.`, '',
+    libro.resumen, '', `Cuesta ${precio}, un solo pago, y es tuyo para siempre.`, '', `Mira cómo es por dentro: ${enlace}`, '', 'Un saludo,', 'Parrilla_Opos', '',
+    `Te escribo solo porque dejaste tu correo en parrillaopos.es para saber cuándo salía. ¿No quieres más avisos? Date de baja: ${fuera}`,
+  ].join('\n');
+  const p = (t, mas = '') => `<p style="font-size:17px;line-height:1.5;margin:0 0 16px${mas}">${t}</p>`;
+  const html = `<!doctype html><html lang="es"><body style="margin:0;background:#FFFDF6;font-family:Arial,Helvetica,sans-serif;color:#14161a"><div style="max-width:520px;margin:0 auto;padding:28px 20px">
+<p style="font-weight:800;margin:0 0 18px">Parrilla_Opos</p>
+<h1 style="font-size:26px;line-height:1.15;margin:0 0 14px">Ya está aquí: ${esc(libro.titulo)}</h1>
+${p('Me pediste que te avisara, y ya ha salido a la venta.')}
+${p(esc(libro.resumen))}
+${p(`Cuesta <b>${precio}</b>, un solo pago, y es tuyo para siempre.`)}
+<p style="margin:0 0 24px"><a href="${esc(enlace)}" style="display:inline-block;background:#00C853;color:#14161a;font-weight:800;font-size:18px;text-decoration:none;border:3px solid #14161a;border-radius:12px;padding:13px 22px">Ver el libro por dentro</a></p>
+<p style="font-size:14px;line-height:1.5;color:#4a505c;margin:0">Te escribo solo porque dejaste tu correo en parrillaopos.es para saber cuándo salía. ¿No quieres más avisos? <a href="${esc(fuera)}" style="color:#14161a">Date de baja</a>.</p>
+</div></body></html>`;
+  return { asunto: `Ya está a la venta: ${libro.titulo}`, texto, html };
+}
+
 /** Lo envía con Resend. La clave de idempotencia evita un segundo correo si Stripe repite el aviso. */
-export async function enviarCorreo({ para, asunto, texto, html, clave }, env, pedir = fetch) {
+export async function enviarCorreo({ para, asunto, texto, html, clave, cabeceras }, env, pedir = fetch) {
   const r = await pedir('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': clave },
-    body: JSON.stringify({ from: env.CORREO_DESDE || 'Parrilla_Opos <libros@parrillaopos.es>', to: [para], reply_to: env.CORREO_RESPUESTA || 'parrilla38apps@gmail.com', subject: asunto, text: texto, html }),
+    body: JSON.stringify({ from: env.CORREO_DESDE || 'Parrilla_Opos <libros@parrillaopos.es>', to: [para], reply_to: env.CORREO_RESPUESTA || 'parrilla38apps@gmail.com', subject: asunto, text: texto, html, ...(cabeceras ? { headers: cabeceras } : {}) }),
   });
-  if (!r.ok) throw new Error(`Resend respondió ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(`Resend respondió ${r.status}`), { estado: r.status });
 }

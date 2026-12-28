@@ -5,7 +5,7 @@ import { correoDeCompra } from './correo.js';
 import { juzgar, leerPedido } from './pedido.js';
 import { ventaAbierta } from './venta.js';
 
-const json = (cuerpo, estado = 200, extra = {}) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
+export const json = (cuerpo, estado = 200, extra = {}) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
 const REF = /^[a-z0-9_-]{1,24}$/;
 export const baseDe = (env, peticion) => (env.BASE_URL || (env.VERCEL_ENV === 'production' ? 'https://www.parrillaopos.es' : new URL(peticion.url).origin)).replace(/\/$/, '');
 

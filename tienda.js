@@ -5,9 +5,16 @@
   // Los enlaces a la lista de espera dicen de dónde viene la visita
   document.querySelectorAll('[data-espera]').forEach(function(a){
     a.href+=(a.href.indexOf('?')<0?'?':'&')+'ref=parrillaopos-'+REF;
-    a.addEventListener('click',function(){evento('lista_espera_'+a.getAttribute('data-espera'));});
   });
-  document.querySelectorAll('[data-evento]').forEach(function(a){a.addEventListener('click',function(){evento(a.getAttribute('data-evento'));});});
+  // Cada clic se cuenta una vez, con su nombre. Comprar, avisar y ampliar una página ya cuentan por su lado.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button,summary');
+    if(!a||a.matches('[type=submit],[data-grande],[data-barra]')||a.closest('dialog'))return;
+    var espera=a.getAttribute('data-espera'),nombre=a.getAttribute('data-evento');
+    evento(espera?'lista_espera_'+espera:nombre||'clic: '+(a.classList.contains('clip')?'vídeo':(a.getAttribute('aria-label')||a.textContent)).replace(/\s+/g,' ').trim().slice(0,60));
+  },true);
+  // De qué red llega cada visita: así se ve en el panel si funciona el enlace de TikTok o el de Instagram
+  if(/^(tt|ig|aviso)$/.test(REF)&&!(document.referrer&&new URL(document.referrer).host===location.host))evento('llega_'+REF);
 
   // Dentro de la web, la visita conserva de dónde venía
   if(REF!=='web')document.querySelectorAll('a[href^="/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref',REF);a.href=u.pathname+u.search+u.hash;});
@@ -32,7 +39,7 @@
     });
     // Al volver atrás desde el pago, el botón vuelve a estar listo
     window.addEventListener('pageshow',function(){boton.disabled=false;boton.textContent=rotulo;});
-    document.querySelectorAll('[data-barra]').forEach(function(b){b.addEventListener('click',function(){forma.scrollIntoView({block:'center'});if(acepta.checked)forma.requestSubmit();else acepta.focus({preventScroll:true});});});
+    document.querySelectorAll('[data-barra]').forEach(function(b){b.addEventListener('click',function(){evento('barra_comprar');forma.scrollIntoView({block:'center'});if(acepta.checked)forma.requestSubmit();else acepta.focus({preventScroll:true});});});
   }
 
   // Dejar el correo para saber cuándo sale una ley

@@ -1,4 +1,4 @@
-import { get, head, put, BlobNotFoundError } from '@vercel/blob';
+import { del, get, head, list, put, BlobNotFoundError } from '@vercel/blob';
 import { readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
@@ -15,3 +15,20 @@ export async function guardarAviso(archivo, datos) {
   try { await head(archivo); return; } catch (e) { if (!(e instanceof BlobNotFoundError)) throw e; }
   await put(archivo, JSON.stringify(datos), { access: 'private', contentType: 'application/json', allowOverwrite: true });
 }
+
+/** Un aviso, o null si ya no está. Para el panel vale una copia reciente; para avisar o dar de baja, no. */
+export async function leerAviso(archivo, { copia = false } = {}) {
+  const r = await get(archivo, { access: 'private', useCache: copia });
+  return r?.statusCode === 200 ? { ...(await new Response(r.stream).json()), archivo, version: r.blob.etag } : null;
+}
+/** Todos los avisos, de 25 en 25. */
+export async function leerAvisos(o) {
+  const archivos = [], avisos = [];
+  let cursor;
+  do { const p = await list({ prefix: 'avisos/', cursor, limit: 1000 }); archivos.push(...p.blobs.map((b) => b.pathname)); cursor = p.hasMore ? p.cursor : undefined; } while (cursor);
+  for (let i = 0; i < archivos.length; i += 25) avisos.push(...(await Promise.all(archivos.slice(i, i + 25).map((a) => leerAviso(a, o)))).filter(Boolean));
+  return avisos;
+}
+/** Cambia un aviso solo si sigue igual que cuando se leyó: si esa persona se ha dado de baja, no se vuelve a crear. */
+export const guardarDeNuevo = (archivo, datos, version) => put(archivo, JSON.stringify(datos), { access: 'private', contentType: 'application/json', allowOverwrite: true, ifMatch: version });
+export const borrarAvisos = async (archivos) => { if (archivos.length) await del(archivos); };

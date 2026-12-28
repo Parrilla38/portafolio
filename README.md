@@ -41,7 +41,19 @@ Las páginas de «Próximamente» y la portada recogen correos con `POST /api/av
 - Dar de baja: `node herramientas/avisos.mjs borrar correo@ejemplo.es`
 - Después de avisar de una ley: `node herramientas/avisos.mjs avisada ley-39-2015`
 
-Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. El envío del aviso no está automatizado: cada correo tiene que llevar cómo darse de baja y, si sale por Resend, hay que decirlo en `/privacidad`. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
+Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. Lo normal es avisar desde `/panel`: manda un correo por persona con su baja y quita esa ley de su aviso, así que no hace falta `avisada`. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
+
+## Panel
+
+`/panel` enseña visitas, embudo de cada libro, ventas, clics y lista de espera, siempre en números: sin nombres ni correos. Variables, solo en Production y como sensibles:
+
+| Variable | Qué es |
+|---|---|
+| `PANEL_CLAVE` | Clave para entrar: 32 caracteres al azar. Al cambiarla se cierran las sesiones |
+| `METRICAS_TOKEN` | Clave de Vercel limitada a este proyecto y con caducidad. Ojo: también puede modificarlo |
+| `METRICAS_EQUIPO`, `METRICAS_PROYECTO` | Identificadores de Vercel |
+
+Visitas y clics salen de una consulta de Vercel sin documentar (`/v2/observability/query`): si cambia, esa parte lo dice y el resto sigue. Antes de publicar, `/api/panel` y `/api/baja` van al límite por IP del cortafuegos. Al poner una ley a la venta, rellena `resumen` y `aLaVentaDesde` en el catálogo.
 
 ## Enlaces
 
