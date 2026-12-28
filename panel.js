@@ -25,7 +25,7 @@
   function falla(c,que){c.append(el('p',{class:'falla',texto:'No he podido leer '+que+'. Recarga en un rato: el resto del panel está bien.'}));return c;}
 
   function grafico(d){
-    var c=caja('Visitas por día','Personas distintas de cada día. Toca una barra para ver el detalle.');
+    var c=caja('Visitas por día','Personas distintas de cada día. Vercel empieza el día a la 1:00 (a las 2:00 en verano). Toca una barra para ver el detalle.');
     if(!d.web)return falla(c,'las visitas');
     var filas=d.web.porDia.map(function(f){var v=d.ventas?d.ventas.lista.filter(function(x){return x.dia===f.dia;}).length:null;return{dia:f.dia,personas:f.personas,veces:f.veces,ventas:v,esperan:d.espera?d.espera.porDia[f.dia]||0:null};});
     var max=Math.max(1,Math.max.apply(null,filas.map(function(f){return f.personas;}))),dibujo=el('div',{class:'dias'}),ficha=el('p',{class:'ficha-dia',role:'status'});

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { claveDe } from '../api/_lib/acceso.js';
-import { consultarVercel, listaDeDias, medianoche, ventasDe } from '../api/_lib/metricas.js';
+import { consultarVercel, listaDeDias, medianoche, ventasDe, visitasYClics } from '../api/_lib/metricas.js';
 import { baja, codigoDeBaja, ordenPanel, verPanel } from '../api/_lib/panel.js';
 import { cookieDeSesion } from '../api/_lib/sesion-panel.js';
 
@@ -20,7 +20,7 @@ function montar({ sesiones = [sesion()], env = ENV } = {}) {
   let avisos = AVISOS(); const correos = [], consultas = [];
   return { correos, consultas, avisos: () => avisos, d: {
     env, stripe: () => ({ checkout: { sessions: { list: async function* () { yield* sesiones; } } } }),
-    consultarMetricas: async (o) => { consultas.push(o); return { resumen: [{ event_name: 'comprar', request_path: '/constitucion', referrer_hostname: '', device_type: 'mobile', n: 4 }], serie: [] }; },
+    consultarMetricas: async (o) => { consultas.push(o); return [{ eventName: 'comprar', requestPath: '/constitucion', referrerHostname: '', deviceType: 'mobile', timestamp: '2026-12-28T00:00:00.000Z', personas: 4, veces: 9 }, { eventName: 'Others', requestPath: 'Others', referrerHostname: 'Others', deviceType: 'tablet', timestamp: '2020-01-01T00:00:00.000Z', personas: 0, veces: 0 }]; },
     leerAvisos: async () => avisos.map((a) => ({ ...a })), leerAviso: async (x) => avisos.find((a) => a.archivo === x) ?? null,
     guardarDeNuevo: async (archivo, datos) => { avisos = avisos.map((a) => (a.archivo === archivo ? { ...datos, archivo } : a)); },
     borrarAvisos: async (xs) => { avisos = avisos.filter((a) => !xs.includes(a.archivo)); },
@@ -121,10 +121,15 @@ test('fechas: el día empieza a medianoche de España, en invierno y en verano',
   assert.deepEqual(listaDeDias(2, Date.parse('2026-12-28T23:30:00Z')), ['2026-12-28', '2026-12-29']);
 });
 test('visitas: pregunta solo por la web publicada, y sin clave o con error lo dice', async () => {
-  const env = { METRICAS_TOKEN: 't', METRICAS_EQUIPO: 'team_x', METRICAS_PROYECTO: 'prj_x' }, o = { que: 'pageview', unicos: true, por: ['request_path'], desde: 0, hasta: 86400000 };
-  let visto; const r = await consultarVercel(o, env, async (u, p) => { visto = JSON.parse(p.body); return Response.json({ summary: [{ request_path: '/', vercel_analytics_pageview_count_unique_visitor_id: 5 }], data: [] }); });
-  assert.deepEqual(r.resumen, [{ request_path: '/', n: 5 }]);
-  assert.match(visto.filter, /environment eq 'production'/); assert.deepEqual(visto.scope.projectIds, ['prj_x']);
+  const env = { METRICAS_TOKEN: 't', METRICAS_EQUIPO: 'team_x', METRICAS_PROYECTO: 'prj_x' }, o = { que: 'visits', por: ['requestPath'], desde: 0, hasta: 86400000 };
+  let visto; const r = await consultarVercel(o, env, async (u, p) => { visto = [new URL(u), p.headers.Authorization]; return Response.json({ data: [{ requestPath: '/', visitors: 5, pageviews: 8 }] }); });
+  assert.deepEqual(r, [{ requestPath: '/', personas: 5, veces: 8 }]);
+  assert.equal(visto[0].pathname, '/v1/query/web-analytics/visits/aggregate'); assert.deepEqual(visto[0].searchParams.getAll('by'), ['requestPath']); assert.equal(visto[0].searchParams.get('projectId'), env.METRICAS_PROYECTO); assert.match(visto[1], /^Bearer /);
   await assert.rejects(consultarVercel(o, {}), /METRICAS_/);
   await assert.rejects(consultarVercel(o, env, async () => new Response('', { status: 403 })), /403/);
+});
+test('visitas: 90 días se piden en trozos que Vercel admite, sin dejar ninguno', async () => {
+  const pedidos = [], dias = listaDeDias(90), consultar = async (o) => { if (o.por[0] !== 'day') return []; pedidos.push(o); const f = []; for (let t = o.desde; t <= o.hasta; t += 86400000) f.push({ timestamp: new Date(t).toISOString(), personas: 1, veces: 2 }); return f; };
+  const w = await visitasYClics({ consultar, env: {}, dias, ahora: Date.now() });
+  assert.ok(pedidos.every((o) => o.hasta - o.desde < 61 * 86400000)); assert.ok(w.porDia.slice(0, -1).every((d) => d.personas === 1)); assert.equal(w.porDia.length, 90);
 });

@@ -17,54 +17,50 @@ export function listaDeDias(dias, ahora = Date.now()) {
   return Array.from({ length: dias }, (_, i) => new Date(hoy - (dias - 1 - i) * DIA).toISOString().slice(0, 10));
 }
 
-/** Pregunta a Vercel. `por`: en qué se reparte. `unicos`: personas distintas de cada día en vez de veces. */
-export async function consultarVercel({ que, por = [], unicos = false, desde, hasta, filtro = '', limite = 100 }, env, pedir = fetch) {
+/**
+ * Pregunta a la API oficial de Vercel Web Analytics. `que`: visits o events; `por`: en qué se reparte.
+ * `personas` son distintas dentro de cada día. Fuera de los días, las horas de inicio y fin se respetan.
+ */
+export async function consultarVercel({ que, por, desde, hasta, filtro, limite = 100 }, env, pedir = fetch) {
   if (!env.METRICAS_TOKEN || !env.METRICAS_EQUIPO || !env.METRICAS_PROYECTO) throw new Error('faltan las variables METRICAS_');
-  const metric = `vercel.analytics_${que}.count`, aggregation = unicos ? 'unique/visitor_id' : 'sum';
-  const r = await pedir(`https://api.vercel.com/v2/observability/query?teamId=${encodeURIComponent(env.METRICAS_EQUIPO)}`, {
-    method: 'POST', signal: AbortSignal.timeout(15000),
-    headers: { Authorization: `Bearer ${env.METRICAS_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      scope: { type: 'project', ownerId: env.METRICAS_EQUIPO, projectIds: [env.METRICAS_PROYECTO] }, metric, aggregation,
-      startTime: new Date(desde).toISOString(), endTime: new Date(hasta).toISOString(), granularity: { days: 1 }, bucketTimezone: ZONA,
-      ...(por.length ? { groupBy: por } : {}), filter: `environment eq 'production'${filtro ? ` and ${filtro}` : ''}`, limit: limite,
-    }),
-  });
+  const q = new URLSearchParams({ teamId: env.METRICAS_EQUIPO, projectId: env.METRICAS_PROYECTO, since: desde, until: hasta, limit: limite, ...(filtro ? { filter: filtro } : {}) });
+  for (const p of por) q.append('by', p);
+  const r = await pedir(`https://api.vercel.com/v1/query/web-analytics/${que}/aggregate?${q}`, { signal: AbortSignal.timeout(15000), headers: { Authorization: `Bearer ${env.METRICAS_TOKEN}` } });
   if (!r.ok) throw new Error(`Vercel respondió ${r.status}`);
-  const d = await r.json(), columna = metric.replace(/\./g, '_') + (unicos ? '_unique_visitor_id' : '_sum');
-  const fila = (f) => ({ ...Object.fromEntries(por.map((p) => [p, f[p] ?? ''])), n: Number(f[columna]) || 0 });
-  return { resumen: (d.summary ?? []).map(fila).sort((a, b) => b.n - a.n), serie: (d.data ?? []).map((f) => ({ dia: diaDe(Date.parse(f.timestamp)), ...fila(f) })) };
+  return (await r.json()).data.map(({ visitors, pageviews, count, ...f }) => ({ ...f, personas: visitors ?? 0, veces: pageviews ?? count ?? 0 }));
 }
 
-// Vercel devuelve como mucho 100 filas: estos se piden aparte para que su total no dependa de cuántos clics distintos haya.
-const CLAVE = ['comprar', 'avisame', 'llega_tt', 'llega_ig', 'llega_aviso'];
+// Vercel devuelve como mucho 100 filas y junta el resto en «Others»: estos se piden aparte para que su total sea siempre exacto.
+const CLAVE = ['comprar', 'avisame', 'llega_tt', 'llega_ig', 'llega_aviso'], RESTO = 'Others';
 
 export async function visitasYClics({ consultar, env, dias, ahora }) {
-  const desde = medianoche(dias[0]), hasta = ahora, q = (o) => consultar({ desde, hasta, ...o }, env);
+  const desde = medianoche(dias[0]), q = (o) => consultar({ desde, hasta: ahora, ...o }, env);
   const libros = Object.values(LIBROS);
-  const [personas, veces, paginas, clics, clave, origenes, aparatos, ...fichas] = await Promise.all([
-    q({ que: 'pageview', unicos: true }), q({ que: 'pageview' }),
-    q({ que: 'pageview', unicos: true, por: ['request_path'] }),
-    q({ que: 'event', por: ['event_name', 'request_path'] }),
-    q({ que: 'event', por: ['event_name'], filtro: `(${CLAVE.map((c) => `event_name eq '${c}'`).join(' or ')})` }),
-    q({ que: 'pageview', unicos: true, por: ['referrer_hostname'], limite: 30 }),
-    q({ que: 'pageview', unicos: true, por: ['device_type'], limite: 10 }),
+  const [porDia, paginas, clics, clave, origenes, aparatos, ...fichas] = await Promise.all([
+    // Vercel corta los días en horario UTC y no da más de 62 de una vez
+    Promise.all(dias.filter((_, i) => i % 60 === 0).map((d) => q({ que: 'visits', por: ['day'], desde: Date.parse(d), hasta: Math.min(ahora, Date.parse(d) + 59 * DIA) }))).then((t) => t.flat()),
+    q({ que: 'visits', por: ['requestPath'] }),
+    q({ que: 'events', por: ['eventName', 'requestPath'] }),
+    q({ que: 'events', por: ['eventName'], filtro: `eventName in (${CLAVE.map((c) => `'${c}'`).join(',')})` }),
+    q({ que: 'visits', por: ['referrerHostname'], limite: 30 }),
+    q({ que: 'visits', por: ['deviceType'] }),
     // El embudo de cada libro cuenta desde que se puede comprar: antes, su página no vendía.
     ...libros.flatMap((l) => {
-      const o = { desde: Math.max(desde, Date.parse(l.aLaVentaDesde)), unicos: true, filtro: `request_path eq '/${l.slug}'` };
-      return [q({ ...o, que: 'pageview' }), q({ ...o, que: 'event', filtro: `${o.filtro} and event_name eq 'comprar'` })];
+      const o = { desde: Math.max(desde, Date.parse(l.aLaVentaDesde)), por: ['requestPath'], filtro: `requestPath eq '/${l.slug}'` };
+      return [q({ ...o, que: 'visits' }), q({ ...o, que: 'events', filtro: `${o.filtro} and eventName eq 'comprar'` })];
     }),
   ]);
-  const total = (r) => r.resumen.reduce((t, f) => t + f.n, 0), del = (r, d) => r.serie.filter((f) => f.dia === d).reduce((t, f) => t + f.n, 0);
+  const total = (filas, k) => filas.reduce((t, f) => t + f[k], 0), lista = (filas, k, pon) => filas.filter((f) => f[k] !== RESTO).sort((a, b) => b.personas - a.personas).map(pon);
+  const delDia = Object.fromEntries(porDia.map((f) => [f.timestamp.slice(0, 10), f]));
   return {
-    personas: total(personas), veces: total(veces),
-    porDia: dias.map((dia) => ({ dia, personas: del(personas, dia), veces: del(veces, dia) })),
-    paginas: paginas.resumen.map((f) => ({ pagina: f.request_path, n: f.n })),
-    clics: clics.resumen.map((f) => ({ clic: f.event_name, pagina: f.request_path, n: f.n })),
-    clave: Object.fromEntries(CLAVE.map((c) => [c, clave.resumen.find((f) => f.event_name === c)?.n ?? 0])),
-    origenes: origenes.resumen.map((f) => ({ web: f.referrer_hostname, n: f.n })),
-    aparatos: aparatos.resumen.map((f) => ({ aparato: f.device_type, n: f.n })),
-    fichas: Object.fromEntries(libros.map((l, i) => [l.slug, { vieron: total(fichas[i * 2]), pulsaron: total(fichas[i * 2 + 1]) }])),
+    personas: total(aparatos, 'personas'), veces: total(aparatos, 'veces'), // Cada visitante usa un solo aparato, así que su suma es el total
+    porDia: dias.map((dia) => ({ dia, personas: delDia[dia]?.personas ?? 0, veces: delDia[dia]?.veces ?? 0 })),
+    paginas: lista(paginas, 'requestPath', (f) => ({ pagina: f.requestPath, n: f.personas })),
+    clics: clics.filter((f) => f.eventName !== RESTO && f.requestPath !== RESTO).map((f) => ({ clic: f.eventName, pagina: f.requestPath, n: f.veces })).sort((a, b) => b.n - a.n),
+    clave: Object.fromEntries(CLAVE.map((c) => [c, clave.find((f) => f.eventName === c)?.veces ?? 0])),
+    origenes: lista(origenes, 'referrerHostname', (f) => ({ web: f.referrerHostname, n: f.personas })),
+    aparatos: lista(aparatos, 'deviceType', (f) => ({ aparato: f.deviceType, n: f.personas })),
+    fichas: Object.fromEntries(libros.map((l, i) => [l.slug, { vieron: total(fichas[i * 2], 'personas'), pulsaron: total(fichas[i * 2 + 1], 'personas') }])),
   };
 }
 
