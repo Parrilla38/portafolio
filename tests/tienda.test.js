@@ -37,7 +37,9 @@ test('comprar: el precio y el libro los pone el servidor, y el origen llega a St
   const c = m.creadas[0];
   assert.equal(c.line_items[0].price_data.unit_amount, 2990);
   assert.equal(c.line_items[0].price_data.currency, 'eur');
-  assert.deepEqual(c.payment_method_types, ['card']);
+  assert.deepEqual(c.allowed_payment_method_types, ['card']); // Stripe retiró payment_method_types el 30-09-2026
+  assert.equal('payment_method_types' in c, false);
+  assert.deepEqual(c.managed_payments, { enabled: false });
   assert.equal(c.metadata.ref, 'tt');
   assert.equal(c.metadata.entrega_inmediata, 'aceptada');
   assert.equal(c.metadata.precio, '2990');

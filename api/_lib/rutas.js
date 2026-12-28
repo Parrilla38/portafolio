@@ -35,8 +35,10 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
       mode: 'payment',
       locale: 'es',
       // Solo tarjeta (incluye Apple Pay y Google Pay): se confirma en el acto y el libro se entrega al momento.
-      payment_method_types: ['card'],
+      allowed_payment_method_types: ['card'],
       adaptive_pricing: { enabled: false },
+      // Vende Parrilla_Opos, no Stripe por su cuenta: así no depende de cómo esté puesto en el panel.
+      managed_payments: { enabled: false },
       line_items: [{ quantity: 1, price_data: { currency: libro.moneda, unit_amount: libro.precio, product_data: { name: libro.titulo, description: libro.descripcion } } }],
       name_collection: { individual: { enabled: true, optional: false } },
       branding_settings: { display_name: 'Parrilla_Opos', background_color: '#FFFDF6', button_color: '#00C853', border_style: 'rounded' },
