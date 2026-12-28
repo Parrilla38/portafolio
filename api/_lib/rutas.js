@@ -1,4 +1,4 @@
-import { claveDe, credencial, nuevaCompra } from './acceso.js';
+import { claveDe, cookieDe, credencial } from './acceso.js';
 import { VERSION_CONDICIONES, libroDe } from './catalogo.js';
 import { correoDeCompra } from './correo.js';
 import { juzgar, leerPedido } from './pedido.js';
@@ -28,8 +28,7 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
   if (!libro) return json({ error: 'Ese libro no existe.' }, 404);
   if (datos.acepta !== true) return json({ error: 'Marca la casilla para recibir el libro al momento.' }, 400);
   const base = baseDe(env, peticion);
-  const compra = nuevaCompra();
-  const metadata = { tipo: 'libro', slug: libro.slug, precio: String(libro.precio), navegador: compra.navegador, ref: REF.test(datos.ref ?? '') ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
+  const metadata = { tipo: 'libro', slug: libro.slug, precio: String(libro.precio), ref: typeof datos.ref === 'string' && REF.test(datos.ref) ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
   try {
     const sesion = await stripe().checkout.sessions.create({
       mode: 'payment',
@@ -48,7 +47,7 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
       success_url: `${base}/gracias?pedido={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/${libro.slug}?ref=${metadata.ref}`,
     });
-    return json({ url: sesion.url }, 200, { 'Set-Cookie': compra.cookie });
+    return json({ url: sesion.url }, 200, { 'Set-Cookie': cookieDe(sesion.id, env) });
   } catch (e) {
     console.error('comprar', e?.code ?? '', e?.message ?? e);
     return json({ error: 'No he podido abrir el pago. Prueba otra vez en un momento.' }, 502);

@@ -2,3 +2,4 @@ tests
 README.md
 libros-privados
 *.bak
+.env*

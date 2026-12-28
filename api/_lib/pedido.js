@@ -1,4 +1,3 @@
-import { autorizado } from './acceso.js';
 import { libroDe } from './catalogo.js';
 
 const ID_PEDIDO = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/;
@@ -26,14 +25,12 @@ export function juzgar(sesion, env = {}) {
   return { ok: true, libro, id: sesion.id, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
 }
 
-/** `quien` es lo que trae la petición (ver acceso.js). Sin nada que la acredite, ni se pregunta a Stripe. */
+/** `quien` es lo que trae la petición (ver acceso.js). Sin la clave buena, ni se pregunta a Stripe. */
 export async function leerPedido(stripe, quien, env = {}) {
   if (!ID_PEDIDO.test(quien.id)) return { ok: false, motivo: 'no-existe' };
-  if (!quien.firmado && !quien.navegador) return { ok: false, motivo: 'otro-aparato' };
+  if (!quien.autorizado) return { ok: false, motivo: 'otro-aparato' };
   try {
     const sesion = await stripe.checkout.sessions.retrieve(quien.id, { expand: ['payment_intent.latest_charge'] }), p = juzgar(sesion, env);
-    if (p.motivo === 'no-existe') return p;
-    if (!autorizado(quien, sesion)) return { ok: false, motivo: 'otro-aparato' };
     // Sin el cargo a la vista no se sabe si se devolvió: mejor un error que entregar a ciegas.
     if (p.ok && typeof sesion.payment_intent?.latest_charge?.refunded !== 'boolean') throw new Error('Stripe no ha devuelto el cargo');
     return p;

@@ -1,23 +1,19 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 
 // Quién puede recoger un pedido. El id de Stripe no basta: sale en la dirección de la página de pago y cualquiera puede verlo.
-// Vale el navegador que empezó la compra (cookie) o el enlace firmado que va en el correo.
+// Hace falta además la clave firmada de ese pedido, que llega por dos sitios: la cookie del navegador que compró o el enlace del correo.
+// Se comprueba aquí, sin preguntar a Stripe: una petición inventada no gasta llamadas de la cuenta.
 const COOKIE = '__Host-compra';
-const huella = (s) => createHash('sha256').update(s).digest('hex');
-const iguales = (a, b) => typeof a === 'string' && typeof b === 'string' && a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const iguales = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 
-export function nuevaCompra() {
-  const secreto = randomBytes(24).toString('base64url');
-  return { navegador: huella(secreto), cookie: `${COOKIE}=${secreto}; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax` };
-}
 export function claveDe(id, env) {
   if (!env.SECRETO_ENLACES) throw new Error('falta SECRETO_ENLACES');
   return createHmac('sha256', env.SECRETO_ENLACES).update(id).digest('hex').slice(0, 40);
 }
-/** Lo que trae la petición, antes de preguntar nada a Stripe. */
+export const cookieDe = (id, env) => `${COOKIE}=${claveDe(id, env)}; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`;
+/** Lo que trae la petición: el pedido y si su clave es buena. */
 export function credencial(peticion, env) {
-  const q = new URL(peticion.url).searchParams, id = q.get('pedido') ?? '', clave = q.get('clave') ?? '';
+  const q = new URL(peticion.url).searchParams, id = q.get('pedido') ?? '';
   const cookie = (peticion.headers.get('cookie') ?? '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
-  return { id, firmado: clave !== '' && iguales(clave, claveDe(id, env)), navegador: cookie ? huella(cookie) : '' };
+  return { id, autorizado: [q.get('clave'), cookie].some((clave) => Boolean(clave) && iguales(clave, claveDe(id, env))) };
 }
-export const autorizado = (c, sesion) => c.firmado || (c.navegador !== '' && iguales(c.navegador, sesion.metadata?.navegador));
