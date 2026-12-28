@@ -3,6 +3,7 @@
 //   1. Copia el PDF a assets/regalos/ (nombre en minúsculas, sin espacios ni tildes) y su primera página como .webp con el mismo nombre (600 px de ancho).
 //   2. Añade una entrada aquí abajo. La clave es el final del enlace: parrillaopos.es/regalo/<slug>
 //   3. En el vídeo, usa parrillaopos.es/regalo/<slug>?ref=ig (o ?ref=tt).
+// libro (opcional): el libro que se ofrece debajo; si falta, el de la Constitución.
 // Campos: titulo, descripcion (nada que el PDF no diga), archivo, paginas y fecha (AAAA-MM-DD, ordena la lista).
 window.REGALOS = {
   "muestra": {
@@ -11,6 +12,14 @@ window.REGALOS = {
     archivo: "muestra-constitucion.pdf",
     paginas: 12,
     fecha: "2026-12-28"
+  },
+  "muestra-ley-39": {
+    titulo: "Muestra del libro de la Ley 39/2015",
+    descripcion: "Mira el libro por dentro: la ruta entera y cómo se cuentan los plazos, con la ley en claro y sus trucos.",
+    archivo: "muestra-ley-39.pdf",
+    paginas: 12,
+    fecha: "2026-12-28",
+    libro: "ley-39-2015"
   },
   "constitucion": {
     titulo: "La Constitución en trucos para el test",

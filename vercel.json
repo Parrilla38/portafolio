@@ -91,12 +91,17 @@
       "statusCode": 302
     },
     {
-      "source": "/ig/:ley(constitucion|ley-39-2015|ley-40-2015|trebep|muestra)",
+      "source": "/muestra-ley-39",
+      "destination": "/regalo/muestra-ley-39",
+      "statusCode": 302
+    },
+    {
+      "source": "/ig/:ley(constitucion|ley-39-2015|ley-40-2015|trebep|muestra|muestra-ley-39)",
       "destination": "/:ley?ref=ig",
       "statusCode": 302
     },
     {
-      "source": "/tt/:ley(constitucion|ley-39-2015|ley-40-2015|trebep|muestra)",
+      "source": "/tt/:ley(constitucion|ley-39-2015|ley-40-2015|trebep|muestra|muestra-ley-39)",
       "destination": "/:ley?ref=tt",
       "statusCode": 302
     },

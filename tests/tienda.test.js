@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
+import { LIBROS } from '../api/_lib/catalogo.js';
 import { claveDe, cookieDe, credencial } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
@@ -171,11 +172,11 @@ const apuntar = (cuerpo, tipo = 'application/json') => new Request('https://tien
 function montarAvisos(env = ENV) { const guardados = []; return { guardados, d: { env, guardarAviso: async (archivo, datos) => { guardados.push({ archivo, datos }); } } }; }
 test('avisar: guarda el correo limpio con sus leyes, y repetir no crea otro archivo', async () => {
   const m = montarAvisos();
-  assert.deepEqual(await (await avisar(m.d)(apuntar({ correo: ' Ana@Example.com ', leyes: ['trebep', 'ley-39-2015', 'trebep'], ref: 'tt' }))).json(), { apuntado: true });
-  await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['ley-39-2015', 'trebep'], ref: '<x>' }));
+  assert.deepEqual(await (await avisar(m.d)(apuntar({ correo: ' Ana@Example.com ', leyes: ['trebep', 'ley-40-2015', 'trebep'], ref: 'tt' }))).json(), { apuntado: true });
+  await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['ley-40-2015', 'trebep'], ref: '<x>' }));
   const [a, b] = m.guardados;
   assert.equal(a.datos.correo, 'ana@example.com');
-  assert.deepEqual(a.datos.leyes, ['ley-39-2015', 'trebep']);
+  assert.deepEqual(a.datos.leyes, ['ley-40-2015', 'trebep']);
   assert.equal(a.datos.ref, 'tt'); assert.equal(b.datos.ref, 'web');
   assert.match(a.archivo, /^avisos\/[0-9a-f]{40}\.json$/);
   assert.equal(a.archivo, b.archivo);
@@ -184,7 +185,7 @@ test('avisar: correo malo, ley que no está en camino o petición rota no guarda
   const m = montarAvisos();
   for (const correo of ['', 'ana', 'ana@', 'ana@example', 'a b@example.com', 'ana@example.com,b@example.com', '`id`@example.com', 'x|calc&@example.com', '-a@example.com', 'a\u0007@example.com', `${'a'.repeat(250)}@example.com`, ['ana@example.com'], null])
     assert.equal((await avisar(m.d)(apuntar({ correo, leyes: ['trebep'] }))).status, 400);
-  for (const leyes of [[], undefined, 'trebep', ['constitucion'], ['__proto__'], [['trebep']]])
+  for (const leyes of [[], undefined, 'trebep', ['constitucion'], ['ley-39-2015'], ['__proto__'], [['trebep']]])
     assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes }))).status, 400);
   assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }, 'text/plain'))).status, 415); // otra web
   for (const roto of ['x', 'null']) assert.equal((await avisar(m.d)(apuntar(roto))).status, 400);
@@ -197,4 +198,16 @@ test('avisar: la casilla trampa no guarda, y un fallo del almacén se dice', asy
   m.d.guardarAviso = async () => { throw new Error('caído'); };
   assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }))).status, 502);
   assert.equal((await avisar(montarAvisos({ ...ENV, SECRETO_ENLACES: '' }).d)(apuntar({ correo: 'ana@example.com', leyes: ['trebep'] }))).status, 502);
+});
+test('la Ley 39/2015 se cobra con su precio y entrega su propio archivo', async () => {
+  const m = montar(); await comprar(m.d)(post({ slug: 'ley-39-2015', ref: 'ig', acepta: true, precio: 1 }));
+  const c = m.creadas[0];
+  assert.equal(c.line_items[0].price_data.unit_amount, LIBROS['ley-39-2015'].precio);
+  assert.equal(c.metadata.slug, 'ley-39-2015');
+  const n = montar({ s: sesion({ amount_total: LIBROS['ley-39-2015'].precio, metadata: { tipo: 'libro', slug: 'ley-39-2015', precio: String(LIBROS['ley-39-2015'].precio), ref: 'ig' } }) });
+  let pedido; n.d.leerLibro = async (...a) => { pedido = a; return pdfDe(3); };
+  const r = await descarga(n.d)(de('descarga'));
+  assert.equal(r.status, 200);
+  assert.match(JSON.stringify(pedido), /libros\/ley-39-2015\.pdf/);
+  assert.match(r.headers.get('content-disposition'), /filename="La Ley 39-2015/);
 });

@@ -12,6 +12,11 @@
     if(!/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent))b.setAttribute('download',g.archivo);
     b.addEventListener('click',function(){$('r-hecho').hidden=false;});
     $('r-meta').textContent='PDF de '+paginas(g.paginas)+'.';$('r-caja').hidden=false;
+    if(g.libro==='ley-39-2015'){
+      var l=$('libro'),v=['503','+190','175'];l.querySelector('img').src='/assets/libros/ley-39-2015-libro.webp';
+      l.querySelectorAll('li b').forEach(function(x,i){x.textContent=v[i];});l.querySelector('.boton').setAttribute('href','/ley-39-2015');
+      l.querySelector('.precio').firstChild.textContent='29,90 € ';$('r-venta').textContent=slug==='muestra-ley-39'?'¿Quieres el libro entero?':'La Ley 39/2015 entera, con mis trucos';
+    }
     if(slug==='muestra'){$('dentro').hidden=false;$('r-venta').textContent='¿Quieres el libro entero?';}
   }else if(slug){$('r-titulo').textContent='Ese enlace ya no está';$('r-desc').textContent='Puede que esté mal copiado. Aquí abajo tienes todo lo que hay ahora.';}
   if(!g){$('r-mas').textContent='Elige el tuyo';$('libro').parentNode.insertBefore($('mas'),$('libro'));}

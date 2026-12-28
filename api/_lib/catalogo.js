@@ -10,10 +10,19 @@ export const LIBROS = {
     archivo: 'libros/constitucion.pdf',
     descarga: 'La Constitución, planta por planta · Parrilla_Opos.pdf',
   },
+  'ley-39-2015': {
+    slug: 'ley-39-2015',
+    titulo: 'La Ley 39/2015, parada a parada',
+    descripcion: 'La Ley 39/2015 entera, resumida y con trucos para el test. Libro digital en PDF.',
+    precio: 2990, // PROPUESTO: lo decide Jesús antes de publicar. También va escrito en ley-39-2015.html y regalo.js.
+    moneda: 'eur',
+    archivo: 'libros/ley-39-2015.pdf',
+    descarga: 'La Ley 39-2015, parada a parada · Parrilla_Opos.pdf',
+  },
 };
 
 // Leyes en camino: de estas se puede pedir aviso. Al ponerse una a la venta, pasa a LIBROS y sale de aquí.
-export const EN_CAMINO = { 'ley-39-2015': 'Ley 39/2015', 'ley-40-2015': 'Ley 40/2015', trebep: 'TREBEP' };
+export const EN_CAMINO = { 'ley-40-2015': 'Ley 40/2015', trebep: 'TREBEP' };
 
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
 export const VERSION_CONDICIONES = '2026-12-28';
