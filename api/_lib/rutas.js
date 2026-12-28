@@ -44,7 +44,7 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
       metadata,
       payment_intent_data: { description: libro.titulo, statement_descriptor_suffix: 'PARRILLAOPOS', metadata },
       success_url: `${base}/gracias?pedido={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${base}/${libro.slug}`,
+      cancel_url: `${base}/${libro.slug}?ref=${metadata.ref}`,
     });
     return json({ url: sesion.url }, 200, { 'Set-Cookie': compra.cookie });
   } catch (e) {

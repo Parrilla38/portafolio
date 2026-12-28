@@ -1,5 +1,5 @@
 (function(){
-  var REF=(new URLSearchParams(location.search).get('ref')||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24)||'web';
+  var REF=(new URLSearchParams(location.search).get('ref')||document.documentElement.dataset.origen||'web').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24)||'web';
   function evento(n){try{window.va('event',{name:n,data:{ref:REF}});}catch(e){}}
 
   // Los enlaces a la lista de espera dicen de dónde viene la visita

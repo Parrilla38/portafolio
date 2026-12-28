@@ -1,75 +1,43 @@
-// Lista de regalos descargables de /regalo/<slug>.
+// Material gratis de /regalo/<slug>.
 // Para añadir uno nuevo (un vídeo nuevo):
-//   1. Copia el PDF a assets/regalos/ (nombre en minúsculas, sin espacios ni tildes).
-//   2. Añade una entrada aquí abajo. La clave es el slug de la URL: parrillaopos.es/regalo/<slug>
-//   3. Pon en Muse el enlace parrillaopos.es/regalo/<slug>?ref=ig (o ?ref=tt).
-// Campos:
-//   titulo      Título del recurso, tal cual aparece en el PDF.
-//   resaltado   Parte del título que se subraya en amarillo (debe estar dentro de titulo). Opcional.
-//   etiqueta    Texto pequeño encima del título (p. ej. «Esquema gratis · Constitución»).
-//   descripcion Una o dos frases sacadas del propio PDF. Nada que el PDF no diga.
-//   archivo     Nombre del PDF dentro de assets/regalos/.
-//   paginas     Número de páginas del PDF.
-//   color       Color de la portada: lila, azul, verde, rosa, naranja o amarillo.
-//   relacionado Ancla de la tienda que más encaja (constitucion).
-//   fecha       Día de publicación (AAAA-MM-DD). Ordena la lista de /regalo.
-//   nota, saludo  Textos de arriba si el recurso no viene de un vídeo. Opcionales.
+//   1. Copia el PDF a assets/regalos/ (nombre en minúsculas, sin espacios ni tildes) y su primera página como .webp con el mismo nombre (600 px de ancho).
+//   2. Añade una entrada aquí abajo. La clave es el final del enlace: parrillaopos.es/regalo/<slug>
+//   3. En el vídeo, usa parrillaopos.es/regalo/<slug>?ref=ig (o ?ref=tt).
+// Campos: titulo, descripcion (nada que el PDF no diga), archivo, paginas y fecha (AAAA-MM-DD, ordena la lista).
 window.REGALOS = {
   "muestra": {
-    titulo: "La Constitución, planta por planta",
-    resaltado: "planta por planta",
-    etiqueta: "Muestra gratis · Libro",
-    descripcion: "Páginas reales del libro: el edificio entero y el principio de La Corona, con la ley en claro y sus trucos.",
+    titulo: "Muestra del libro de la Constitución",
+    descripcion: "Mira el libro por dentro: el edificio entero y el principio de la Corona, con la ley en claro y sus trucos.",
     archivo: "muestra-constitucion.pdf",
-    paginas: 11,
-    color: "azul",
-    relacionado: "constitucion",
-    fecha: "2026-12-28",
-    nota: "míralo por dentro",
-    saludo: "Aquí tienes la muestra del libro"
+    paginas: 12,
+    fecha: "2026-12-28"
   },
   "constitucion": {
     titulo: "La Constitución en trucos para el test",
-    resaltado: "en trucos",
-    etiqueta: "Esquema gratis · Constitución",
     descripcion: "Lo que más se pregunta, la trampa con la que te lo preguntan y el truco para no fallarlo. Del Título preliminar a la reforma constitucional.",
     archivo: "constitucion-en-trucos.pdf",
     paginas: 8,
-    color: "lila",
-    relacionado: "constitucion",
     fecha: "2026-12-15"
   },
   "plazos": {
     titulo: "Cómo contar un plazo sin quedarte fuera",
-    resaltado: "un plazo",
-    etiqueta: "Hoja gratis · Ley 39/2015",
     descripcion: "Diez días hábiles para subsanar (art. 68.1). Cinco reglas y un ejemplo resuelto con fechas.",
     archivo: "contar-un-plazo.pdf",
     paginas: 1,
-    color: "verde",
-    relacionado: "constitucion",
     fecha: "2026-12-16"
   },
   "vigente": {
     titulo: "¿Está al día tu temario?",
-    resaltado: "al día",
-    etiqueta: "Checklist gratis · Antes de estudiar cada tema",
     descripcion: "Cinco comprobaciones. Si fallas en una, para y actualiza ese tema antes de seguir.",
     archivo: "temario-al-dia.pdf",
     paginas: 1,
-    color: "azul",
-    relacionado: "constitucion",
     fecha: "2026-12-16"
   },
   "hoja": {
     titulo: "Hoja de respuestas de 10 en 10",
-    resaltado: "de 10 en 10",
-    etiqueta: "Simulacro gratis · 100 preguntas",
     descripcion: "Imprímela y úsala en tus simulacros. Marca las dos casillas de cada bloque cuando compruebes que número y casilla coinciden.",
     archivo: "hoja-de-respuestas.pdf",
     paginas: 2,
-    color: "naranja",
-    relacionado: "constitucion",
     fecha: "2026-12-16"
   }
 };

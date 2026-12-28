@@ -37,6 +37,7 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 ## Enlaces
 
 - `/ig` y `/tt` llevan a la portada y guardan el origen (`ref`). `/pack`, `/empieza` y `/enlaces` también van a la portada.
+- `/tt/constitucion` o `/ig/constitucion` llevan directos a la compra; también valen `ley-39-2015`, `ley-40-2015`, `trebep` y `muestra`.
 - `/regalo/<slug>`: material gratis de los vídeos. Se añade en `assets/regalos/regalos.js`. `/muestra` es la muestra del libro.
 - Lista de espera de la plataforma: `https://www.coposita.es/proximamente`, con el origen en `ref`.
 

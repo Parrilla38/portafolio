@@ -147,6 +147,13 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{display:inline-b
 .visor::backdrop{background:rgba(20,22,26,.82)}.visor img{border-radius:10px;width:100%}
 .visor button{position:sticky;top:8px;float:right;margin:8px 8px -56px 0;z-index:1;min-height:44px;font:800 1rem/1 var(--t);background:var(--ambar);border:2.5px solid var(--tinta);border-radius:30px;padding:9px 16px}
 
+/* Quien viene de TikTok o Instagram lee su propia frase */
+.de-tt,.de-ig,[data-viene] .de-web{display:none}[data-viene=tt] .de-tt,[data-viene=ig] .de-ig{display:inline}
+.regalo h1{font-size:clamp(1.9rem,8vw,3.4rem);line-height:1.02}.regalo h1 .cartel{font-size:1rem;letter-spacing:0;margin-bottom:12px}.regalo h1 span{display:inline;background:none;border:0;box-shadow:none;padding:0;font-size:1em}.regalo h1 br{display:block}
+.regalos{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:20px}.regalos a{display:block;text-decoration:none}.regalos a:hover b{text-decoration:underline}
+.regalos img{border:3px solid var(--tinta);border-radius:10px;width:100%}.regalos b{display:block;font:800 1.05rem/1.2 var(--t);margin-top:10px}.regalos span{color:var(--suave);font-size:1rem}
+.guia{padding-left:22px}
+
 /* Páginas de texto: condiciones, aviso legal, privacidad, gracias, 404 */
 .texto{max-width:680px;padding-block:44px 64px}
 .texto h1{font-size:clamp(2.1rem,8vw,3.1rem);margin-bottom:18px}.texto h2{font-size:1.4rem;margin:32px 0 8px}
@@ -169,6 +176,7 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{display:inline-b
   .cuenta{padding:64px 0}.cuenta .ancho{grid-template-columns:230px 1fr;gap:56px;align-items:center}.cuenta img{display:block;border:4px solid var(--tinta);border-radius:6px 12px 12px 6px;box-shadow:6px 6px 0 var(--tinta);transform:rotate(-2deg)}
   .plataforma .ancho{padding-block:70px;grid-template-columns:1fr 300px;gap:60px;align-items:center}
   .plataforma .parra{display:block;height:300px;overflow:hidden;background:var(--verde);border:4px solid #fff;border-radius:22px;padding:26px 40px 0}
+  .regalos{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.regalo .libro3d{width:min(100%,330px)}
   .barra{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
