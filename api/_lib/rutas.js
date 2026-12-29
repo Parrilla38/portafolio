@@ -1,7 +1,7 @@
 import { claveDe, cookieDe, credencial } from './acceso.js';
 import { TEXTO_AVISO, archivoDeAviso, limpiarCorreo, limpiarLeyes } from './avisos.js';
 import { VERSION_CONDICIONES, compraDe, nombreDe } from './catalogo.js';
-import { apuntarCodigo, mirarCodigo, rebajado, regaloDe, reservarCodigo } from './codigos.js';
+import { DESCUENTO, apuntarCodigo, mirarCodigo, rebajado, regaloDe, reservarCodigo } from './codigos.js';
 import { correoDeCompra } from './correo.js';
 import { juzgar, leerPedido, libroPedido } from './pedido.js';
 import { ventaAbierta } from './venta.js';
@@ -56,6 +56,8 @@ export const comprar = ({ env, stripe, leerJson, guardarDeNuevo }) => async (pet
       custom_text: { submit: { message: `Precio final, IVA incluido. ${compra.libros.length > 1 ? 'Los' : 'Lo'} descargas nada más pagar. [Condiciones](${base}/condiciones)` } },
       metadata,
       payment_intent_data: { description: compra.titulo, statement_descriptor_suffix: 'PARRILLAOPOS', metadata },
+      // Con código, el pago dura poco abierto: así no se puede guardar para después de caducar o de que se devuelva el otro pedido.
+      ...(rebaja ? { expires_at: Math.floor(Date.now() / 1000) + DESCUENTO.minutos * 60 } : {}),
       success_url: `${base}/gracias?pedido={CHECKOUT_SESSION_ID}`,
       cancel_url: esPack ? `${base}/?ref=${metadata.ref}&libros=${compra.libros.map((l) => l.slug).join(',')}${conCodigo}#pack` : `${base}/${compra.slug}?ref=${metadata.ref}${conCodigo}`,
     });

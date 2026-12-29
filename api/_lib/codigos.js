@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto';
 import { leerPedido } from './pedido.js';
 
 // Quien se lleva 3 libros o más gana un código personal para otra compra. Vale una sola vez y caduca al año.
-export const DESCUENTO = { desde: 3, porcentaje: 30, dias: 365 };
+export const DESCUENTO = { desde: 3, porcentaje: 30, minutos: 35 }; // minutos: lo que dura abierto un pago con código. Stripe pide 30 como poco
 
 // Sin letras ni números que se confundan al copiarlo (0 y O, 1 e I…).
 const LETRAS = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
@@ -20,12 +20,16 @@ export function limpiarCodigo(v) {
   return new RegExp(`^PARRA[${LETRAS}]{10}$`).test(c) ? `PARRA-${c.slice(5, 10)}-${c.slice(10)}` : null;
 }
 const archivoDe = (codigo) => `codigos/${codigo}.json`;
-export const caducaEl = (p) => p.fecha + DESCUENTO.dias * 864e5;
-export const diaEscrito = (ms) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }).format(ms);
+/** El día de España de un momento, como «2026-12-29». */
+const diaDe = (ms) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(ms);
+/** El último día que vale: el mismo día del año siguiente, entero. */
+const ultimoDia = (p) => { const [a, m, d] = diaDe(p.fecha).split('-').map(Number); return new Date(Date.UTC(a + 1, m - 1, d)); };
+export const caduco = (p, ahora) => diaDe(ahora) > ultimoDia(p).toISOString().slice(0, 10);
+export const hastaCuando = (p) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(ultimoDia(p));
 export const rebajado = (precio) => Math.round((precio * (100 - DESCUENTO.porcentaje)) / 100);
 
 /** El regalo de un pedido, o null si no llega a los libros que hacen falta. */
-export const regaloDe = (p, env) => (p.ok && p.libros.length >= DESCUENTO.desde ? { codigo: codigoDe(p.id, env), porcentaje: DESCUENTO.porcentaje, hasta: diaEscrito(caducaEl(p)) } : null);
+export const regaloDe = (p, env) => (p.ok && p.libros.length >= DESCUENTO.desde ? { codigo: codigoDe(p.id, env), porcentaje: DESCUENTO.porcentaje, hasta: hastaCuando(p) } : null);
 /** Lo deja apuntado para poder usarlo. Repetirlo no cambia nada. */
 export async function apuntarCodigo(p, codigo, { leerJson, crearJson }) {
   if (!(await leerJson(archivoDe(codigo)))) await crearJson(archivoDe(codigo), { pedido: p.id });
@@ -40,9 +44,11 @@ const USADO = 'Ese código ya se ha usado.';
 export async function mirarCodigo(escrito, { env, stripe, leerJson, ahora = Date.now() }) {
   const codigo = limpiarCodigo(escrito), nota = codigo && (await leerJson(archivoDe(codigo)));
   if (!nota) return no('No encuentro ese código. Míralo otra vez en tu correo.');
+  // Sin la versión no se puede saber si otra petición se adelanta: mejor no abrir el pago.
+  if (!nota.version) throw new Error('el almacén no ha dado la versión del código');
   const p = await leerPedido(stripe, { id: nota.datos.pedido, autorizado: true }, env);
   if (!regaloDe(p, env) || codigoDe(p.id, env) !== codigo) return no('Ese código ya no sirve.');
-  if (ahora > caducaEl(p)) return no(`Ese código caducó el ${diaEscrito(caducaEl(p))}.`);
+  if (caduco(p, ahora)) return no(`Ese código caducó el ${hastaCuando(p)}.`);
   if (nota.datos.pago) {
     const previo = await stripe.checkout.sessions.retrieve(nota.datos.pago);
     if (previo.status === 'complete') return no(USADO);

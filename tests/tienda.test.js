@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
 import { EN_CAMINO, LIBROS, PACK, compraDe, precioDe } from '../api/_lib/catalogo.js';
-import { DESCUENTO, codigoDe, limpiarCodigo, rebajado } from '../api/_lib/codigos.js';
+import { DESCUENTO, caduco, codigoDe, hastaCuando, limpiarCodigo, rebajado } from '../api/_lib/codigos.js';
 import { claveDe, cookieDe, credencial } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
@@ -389,6 +389,23 @@ test('código: vale una sola vez, y volver atrás no lo gasta', async () => {
   m.pagos.get('cs_test_nuevoPago0002').status = 'complete';
   const r = await m.compra(); assert.equal(r.status, 400); assert.match((await r.json()).error, /ya se ha usado/); assert.equal(m.creadas.length, 2);
 });
+test('código: el pago con descuento se cierra a la media hora, y sin él no cambia nada', async () => {
+  const m = await ganado(), antes = Math.floor(Date.now() / 1000); await m.compra(); await m.compra({ codigo: '' });
+  const minutos = (m.creadas[0].expires_at - antes) / 60; assert.ok(minutos > 31 && minutos <= DESCUENTO.minutos + 1, String(minutos)); // Stripe pide 30 como poco
+  assert.equal('expires_at' in m.creadas[1], false);
+});
+test('código: si el almacén no dice la versión, no se abre el pago', async () => {
+  const m = await ganado(), leer = m.d.leerJson; m.d.leerJson = async (a) => { const n = await leer(a); return n && { ...n, version: '' }; };
+  assert.equal((await m.compra()).status, 502); assert.equal(m.creadas.length, 0);
+});
+test('código: vale hasta que acaba en España el día escrito, un año después', () => {
+  for (const [compra, dia, vale, noVale] of [
+    ['2026-12-29T10:00:00Z', '29 de diciembre de 2027', '2027-12-29T22:59:00Z', '2027-12-29T23:01:00Z'],
+    ['2027-03-01T23:30:00Z', '2 de marzo de 2028', '2028-03-02T22:59:00Z', '2028-03-02T23:01:00Z'], // en España ya era día 2
+    ['2028-02-29T10:00:00Z', '1 de marzo de 2029', '2029-03-01T22:59:00Z', '2029-03-01T23:01:00Z'],
+    ['2027-07-15T10:00:00Z', '15 de julio de 2028', '2028-07-15T21:59:00Z', '2028-07-15T22:01:00Z'],
+  ]) { const p = { fecha: Date.parse(compra) }; assert.equal(hastaCuando(p), dia); assert.equal(caduco(p, Date.parse(vale)), false, vale); assert.equal(caduco(p, Date.parse(noVale)), true, noVale); }
+});
 test('código: 2 peticiones a la vez no dejan 2 pagos abiertos', async () => {
   const m = await ganado(), estados = (await Promise.all([m.compra(), m.compra(), m.compra()])).map((r) => r.status);
   assert.equal(estados.filter((e) => e === 200).length, 1);
@@ -396,7 +413,7 @@ test('código: 2 peticiones a la vez no dejan 2 pagos abiertos', async () => {
 });
 test('código: inventado, caducado, de un pedido devuelto o sin poder comprobarlo no abre el pago', async () => {
   for (const codigo of ['PARRA-AAAAA-AAAAA', 'x', 7, null, ['PARRA'], '../../avisos/a', 'Ñ'.repeat(99)]) { const m = await ganado(); assert.equal((await m.compra({ codigo })).status, 400, String(codigo)); assert.equal(m.creadas.length, 0); }
-  const viejo = await ganado(tres({ created: Math.floor(Date.now() / 1000) - (DESCUENTO.dias + 1) * 86400 })), r = await viejo.compra();
+  const viejo = await ganado(tres({ created: Math.floor(Date.now() / 1000) - 367 * 86400 })), r = await viejo.compra();
   assert.equal(r.status, 400); assert.match((await r.json()).error, /caducó/);
   for (const pago of [{ latest_charge: { refunded: true } }, { latest_charge: { disputed: true, refunded: false } }, { metadata: { retirados: 'trebep' }, latest_charge: { refunded: false } }]) {
     const m = await ganado(); m.pagos.set(ID, tres({ payment_intent: pago })); assert.equal((await m.compra()).status, 400); assert.equal(m.creadas.length, 0);
