@@ -8,7 +8,7 @@
   var corto=function(d){return d.slice(8)+'/'+d.slice(5,7);};
   var cuando=function(iso){return new Date(iso).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});};
   var REFS={tt:'TikTok',ig:'Instagram',web:'Sin marcar',aviso:'Correo de aviso'};
-  var CLICS={comprar:'Comprar y descargar',barra_comprar:'Comprar, en la barra de abajo',avisame:'Se apuntó a un aviso',pagina_ampliada:'Ampliar una página del libro',muestra:'Muestra de la Constitución',muestra_ley_39:'Muestra de la Ley 39',muestra_trebep:'Muestra del TREBEP',portada_constitucion:'Portada: la Constitución',portada_ley_39:'Portada: la Ley 39',portada_trebep:'Portada: el TREBEP',regalo_libro:'Del regalo al libro',llega_tt:'Llega desde el enlace de TikTok',llega_ig:'Llega desde el enlace de Instagram',llega_aviso:'Llega desde el correo de aviso',lista_espera_cabecera:'Lista de espera de Coposita (arriba)',lista_espera_bloque:'Lista de espera de Coposita (bloque)'};
+  var CLICS={comprar:'Comprar y descargar',comprar_pack:'Comprar un pack',montar_pack:'De un libro a montar el pack',barra_comprar:'Comprar, en la barra de abajo',avisame:'Se apuntó a un aviso',pagina_ampliada:'Ampliar una página del libro',muestra:'Muestra de la Constitución',muestra_ley_39:'Muestra de la Ley 39',muestra_trebep:'Muestra del TREBEP',portada_constitucion:'Portada: la Constitución',portada_ley_39:'Portada: la Ley 39',portada_trebep:'Portada: el TREBEP',regalo_libro:'Del regalo al libro',llega_tt:'Llega desde el enlace de TikTok',llega_ig:'Llega desde el enlace de Instagram',llega_aviso:'Llega desde el correo de aviso',lista_espera_cabecera:'Lista de espera de Coposita (arriba)',lista_espera_bloque:'Lista de espera de Coposita (bloque)'};
   var ANTIGUA=/^(empieza_|regalo_(descarga|otro)|ficha_|punto_cero|visor_|muestra_portada|pack)/; // clics de la web de antes del 28-12-2026
   var nombreClic=function(c){return ANTIGUA.test(c)?c.replace(/_/g,' ')+' (web antigua)':(Object.hasOwn(CLICS,c)&&CLICS[c])||(c.indexOf('descarga_')===0?'Descarga gratis: '+c.slice(9):c.indexOf('clic: ')===0?'«'+c.slice(6)+'»':c.replace(/_/g,' '));};
   var nombrePagina=function(p){return p==='/'?'Portada':p;};
@@ -48,26 +48,38 @@
     pasos.forEach(function(p,i){var r=el('i');r.style.width=(p[1]/max*100)+'%';u.append(el('li',null,el('span',{texto:p[0]}),el('b',{texto:num(p[1])+' '+p[2]}),el('div',{class:'via'},r),i&&pasos[i-1][1]?el('small',{texto:parte(p[1],pasos[i-1][1])+' del paso anterior'}):null));});
     c.append(u,el('p',{class:'pie',texto:'De cada 100 que ven la ficha, compran: '+(f.vieron?(pagos/f.vieron*100).toLocaleString('es-ES',{maximumFractionDigits:1}):'—')+'.'}));return c;
   }
+  // En un pack, los libros llegan unidos con «+»
+  var nombreVenta=function(d,slug){var t={};d.libros.forEach(function(l){t[l.slug]=l.titulo.split(',')[0];});var s=slug.split('+');return(s.length>1?'Pack: ':'')+s.map(function(x){return Object.hasOwn(t,x)?t[x]:x;}).join(' + ');};
+  function packs(d){
+    var c=caja('Packs','Varios libros en un solo pago, dentro del periodo elegido. No cuentan en el embudo de cada libro.');
+    if(!d.web||!d.ventas)return falla(c,!d.web?'las visitas':'las ventas de Stripe');
+    var es=function(s){return s.indexOf('+')>0;},abiertos=Object.keys(d.ventas.abiertos).filter(es).reduce(function(t,s){return t+d.ventas.abiertos[s];},0),pagos=d.ventas.lista.filter(function(v){return es(v.slug);}).length;
+    c.append(barras([{t:'Pulsaron comprar',n:d.web.clave.comprar_pack},{t:'Se abrió el pago',n:abiertos},{t:'Pagaron',n:pagos}].filter(function(x){return x.n;}),'Todavía nadie ha intentado comprar un pack en este periodo.'));return c;
+  }
   function ventas(d){
     var c=caja('Ventas','Según Stripe, antes de su comisión y del IVA. Cada pedido se busca en Stripe por sus 8 letras finales.');
     if(!d.ventas)return falla(c,'las ventas de Stripe');
     if(!d.ventas.completo)c.append(el('p',{class:'falla',texto:'Hay tantos pagos en la cuenta que no caben todos: elige menos días.'}));
     if(!d.ventas.lista.length){c.append(el('p',{class:'pie',texto:'Todavía no hay ventas en este periodo.'}));return c;}
-    var titulo={};d.libros.forEach(function(l){titulo[l.slug]=l.titulo.split(',')[0];});
-    c.append(tabla(['Cuándo','Libro','Viene de','Pedido','Estado','Importe'],d.ventas.lista.map(function(v){return[cuando(v.fecha),titulo[v.slug]||v.slug,(Object.hasOwn(REFS,v.ref)&&REFS[v.ref])||v.ref,v.pedido,v.estado,euros(v.importe-v.devuelto)];}),5));return c;
+    c.append(tabla(['Cuándo','Libro','Viene de','Pedido','Estado','Importe'],d.ventas.lista.map(function(v){return[cuando(v.fecha),nombreVenta(d,v.slug),(Object.hasOwn(REFS,v.ref)&&REFS[v.ref])||v.ref,v.pedido,v.estado,euros(v.importe-v.devuelto)];}),5));return c;
   }
   function espera(d){
-    var c=caja('Lista de espera','Quién espera ahora mismo. Al avisar, esa ley se quita de su lista.');
+    var c=caja('Lista de espera','Quién espera ahora mismo. A quien ya has avisado de una ley se le quita de esa lista, así que no le puede llegar dos veces.');
     if(!d.espera)return falla(c,'la lista de espera');
     var u=el('ul',{class:'espera'});
     d.espera.leyes.forEach(function(l){
-      var li=el('li',null,el('span',null,el('b',{texto:l.nombre}),' · '+num(l.esperan)+(l.esperan===1?' persona':' personas')));
+      var dice=el('span'),hechas=el('p',{class:'pie'}),li=el('li',null,dice,hechas),avisadas=l.avisadas||{personas:0,ultimo:''};
+      function cuenta(){
+        dice.replaceChildren(el('b',{texto:l.nombre}),' · '+(l.esperan===1?'espera 1 persona':'esperan '+num(l.esperan)+' personas'));
+        hechas.textContent=avisadas.personas?'✓ Ya avisadas: '+num(avisadas.personas)+(avisadas.personas===1?' persona':' personas')+'. Último envío: '+cuando(avisadas.ultimo)+'.':'';hechas.hidden=!avisadas.personas;
+      }
+      cuenta();
       if(l.aLaVenta&&l.esperan){
         var b=el('button',{class:'boton',type:'button',texto:'Avisar de que ha salido'}),aviso=el('p',{class:'pie',role:'status'}),seguro=false;
         b.addEventListener('click',function(){
           if(!seguro){seguro=true;b.textContent='Sí, enviar '+num(l.esperan)+(l.esperan===1?' correo':' correos');aviso.textContent='Se envían en cuanto pulses otra vez.';return;}
           b.disabled=true;b.textContent='Enviando…';
-          pide({orden:'avisar',ley:l.slug}).then(function(r){aviso.textContent='Enviados: '+r.enviados+(r.fallidos?'. Han fallado: '+r.fallidos:'')+(r.lleno?'. Se ha acabado el cupo de correos de hoy: sigue mañana':'')+(r.quedan?'. Quedan: '+r.quedan:'')+'.';b.hidden=!r.quedan;seguro=false;b.disabled=false;b.textContent='Enviar los que quedan';},function(e){aviso.textContent=e.message;b.textContent='Recarga la página';});
+          pide({orden:'avisar',ley:l.slug}).then(function(r){l.esperan=r.quedan;if(r.enviados)avisadas={personas:avisadas.personas+r.enviados,ultimo:new Date().toISOString()};cuenta();aviso.textContent='Enviados: '+r.enviados+(r.fallidos?'. Han fallado: '+r.fallidos:'')+(r.lleno?'. Se ha acabado el cupo de correos de hoy: sigue mañana':'')+(r.quedan?'. Quedan: '+r.quedan:'')+'.';b.hidden=!r.quedan;seguro=false;b.disabled=false;b.textContent='Enviar los que quedan';},function(e){aviso.textContent=e.message;b.textContent='Recarga la página';});
         });
         li.append(b,aviso);
       }
@@ -98,10 +110,10 @@
   function pinta(d){
     var w=d.web,v=d.ventas,e=d.espera,hoja=document.createDocumentFragment(),cifras=el('div',{class:'cifras'});
     var clics=function(n){return w?w.clave[n]:null;},o=function(x,f){return x===null||x===undefined?'—':f(x);};
-    [[o(w&&w.personas,num),d.dias.length>1?'Visitantes (cada uno cuenta 1 vez al día)':'Visitantes hoy'],[o(w&&w.veces,num),'Páginas vistas'],[o(clics('comprar'),num),'Clics en comprar'],[o(v&&v.lista.length,num),'Ventas'],[o(v&&v.cobrado-v.devuelto,euros),v&&v.devuelto?'Cobrado, ya sin '+euros(v.devuelto)+' devueltos':'Cobrado'],[o(e&&e.personas,num),'En lista de espera ahora'+(w?'. Apuntados en este periodo: '+num(clics('avisame')):'')]]
+    [[o(w&&w.personas,num),d.dias.length>1?'Visitantes (cada uno cuenta 1 vez al día)':'Visitantes hoy'],[o(w&&w.veces,num),'Páginas vistas'],[o(w&&w.clave.comprar+w.clave.comprar_pack,num),'Clics en comprar'],[o(v&&v.lista.length,num),'Ventas'],[o(v&&v.cobrado-v.devuelto,euros),v&&v.devuelto?'Cobrado, ya sin '+euros(v.devuelto)+' devueltos':'Cobrado'],[o(e&&e.personas,num),'En lista de espera ahora'+(w?'. Apuntados en este periodo: '+num(clics('avisame')):'')]]
       .forEach(function(x){cifras.append(el('div',{class:'cifra'},el('b',{texto:x[0]}),el('span',{texto:x[1]})));});
     hoja.append(cifras,grafico(d));
-    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});hoja.append(emb,ventas(d),opiniones(d),espera(d));
+    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});emb.append(packs(d));hoja.append(emb,ventas(d),opiniones(d),espera(d));
     var c=caja('Qué pulsan','Cuántas veces se ha pulsado cada cosa y en qué página. Tus propias pruebas también cuentan. Salen los 100 más pulsados.');
     if(w)c.append(barras(w.clics.filter(function(x){return x.clic.indexOf('llega_')!==0;}).map(function(x){return{t:nombreClic(x.clic),s:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay clics.'));else falla(c,'los clics');
     var p=caja('Qué páginas ven','Personas por página.');if(w)p.append(barras(w.paginas.map(function(x){return{t:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay visitas.'));else falla(p,'las páginas');

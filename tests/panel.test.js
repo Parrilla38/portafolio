@@ -18,14 +18,15 @@ const AVISOS = () => [
 ];
 const sesion = (mas = {}) => ({ id: 'cs_live_a1B2c3D4e5F6', livemode: true, created: Math.floor(Date.now() / 1000), payment_status: 'paid', amount_total: 2990, metadata: { tipo: 'libro', slug: 'constitucion', ref: 'tt' }, payment_intent: { latest_charge: { amount_refunded: 0, disputed: false } }, ...mas });
 function montar({ sesiones = [sesion()], env = ENV } = {}) {
-  let avisos = AVISOS(); const correos = [], consultas = [];
+  let avisos = AVISOS(); const correos = [], consultas = [], caja = new Map();
   return { correos, consultas, avisos: () => avisos, d: {
     env, stripe: () => ({ checkout: { sessions: { list: async function* () { yield* sesiones; } } } }),
     consultarMetricas: async (o) => { consultas.push(o); return [{ eventName: 'comprar', requestPath: '/constitucion', referrerHostname: '', deviceType: 'mobile', timestamp: '2026-12-28T00:00:00.000Z', personas: 4, veces: 9 }, { eventName: 'Others', requestPath: 'Others', referrerHostname: 'Others', deviceType: 'tablet', timestamp: '2020-01-01T00:00:00.000Z', personas: 0, veces: 0 }]; },
     leerAvisos: async () => avisos.map((a) => ({ ...a })), leerAviso: async (x) => avisos.find((a) => a.archivo === x) ?? null,
-    guardarDeNuevo: async (archivo, datos) => { avisos = avisos.map((a) => (a.archivo === archivo ? { ...datos, archivo } : a)); },
+    leerJson: async (a) => caja.get(a) ?? null, crearJson: async (a, datos) => { caja.set(a, { datos, version: 'v1' }); return true; },
+    guardarDeNuevo: async (archivo, datos) => { if (caja.has(archivo)) { caja.set(archivo, { datos, version: 'v2' }); return; } avisos = avisos.map((a) => (a.archivo === archivo ? { ...datos, archivo } : a)); },
     borrarAvisos: async (xs) => { avisos = avisos.filter((a) => !xs.includes(a.archivo)); },
-    enviarCorreo: async (c) => { correos.push(c); }, esperar: async () => {}, listarJson: async () => [],
+    enviarCorreo: async (c) => { correos.push(c); }, esperar: async () => {}, listarJson: async (p) => [...caja].filter(([a]) => a.startsWith(p)).map(([archivo, { datos }]) => ({ archivo, datos })),
   } };
 }
 
@@ -84,6 +85,18 @@ test('avisar de una salida: un correo por persona, con su baja, y solo se le qui
   assert.deepEqual(m.avisos().map((a) => [a.correo, a.leyes]), [['ana@example.com', ['regimen-local']], ['leo@example.com', ['regimen-local']]]);
   assert.deepEqual(await (await pide('ley-39-2015')).json(), { enviados: 0, fallidos: 0, quedan: 0, lleno: false }); // repetir no repite
   for (const ley of ['regimen-local', '__proto__', undefined]) assert.equal((await pide(ley)).status, 400); // aún no está a la venta
+});
+test('avisar: quien ya ha recibido el aviso sale de la espera, y el panel dice a cuántos y cuándo, sin correos', async () => {
+  const m = montar(), leyDelPanel = async () => { const t = await (await verPanel(m.d)(ver(galleta()))).text(); assert.doesNotMatch(t, /@example\.com/); return JSON.parse(t).espera.leyes.find((l) => l.slug === 'ley-39-2015'); };
+  assert.equal((await leyDelPanel()).avisadas, null);
+  await avisa(m);
+  const l = await leyDelPanel();
+  assert.equal(l.esperan, 0); assert.equal(l.avisadas.personas, 1); assert.ok(Date.now() - Date.parse(l.avisadas.ultimo) < 5000);
+  await avisa(m); // repetir no envía ni vuelve a contar
+  assert.equal(m.correos.length, 1); assert.equal((await leyDelPanel()).avisadas.personas, 1);
+  const n = montar(); n.d.leerJson = async () => { throw new Error('caído'); };
+  assert.deepEqual(await avisa(n), { enviados: 1, fallidos: 0, quedan: 0, lleno: false }); // si no se puede anotar, el envío vale igual
+  assert.ok(!n.avisos().some((a) => a.leyes.includes('ley-39-2015')));
 });
 const avisa = async (m) => (await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'ley-39-2015' }, galleta()))).json();
 const darseDeBaja = (m, a) => baja(m.d)(new Request(`https://tienda.test/api/baja?a=${encodeURIComponent(a)}`, { method: 'POST' }));

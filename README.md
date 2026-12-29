@@ -13,6 +13,10 @@ No hay base de datos: el registro de pedidos es Stripe. Un pedido devuelto deja 
 
 El libro solo se entrega al navegador que compró (cookie) o con el enlace firmado del correo.
 
+## Packs
+
+Un pack es una sola compra con varios libros. Los precios están en `PACK` (`api/_lib/catalogo.js`): 2 libros, 49,90 €; 3 libros, 64,90 €. `/api/comprar` acepta `slugs` y el precio lo pone siempre el servidor. El pedido guarda sus libros en la metadata de Stripe (`slug` unido con `+`), y cada uno se descarga con `/api/descarga?pedido=…&libro=<slug>`. Llega un solo correo y se puede dejar una opinión por libro. `/pack`, `/tt/pack` e `/ig/pack` abren «Monta tu pack».
+
 ## Abrir o cerrar la venta
 
 `/api/venta` solo dice «abierta» si están estas variables en Vercel. Si falta una, el botón pasa a «Muy pronto a la venta».
@@ -41,7 +45,7 @@ Las páginas de «Próximamente» y la portada recogen correos con `POST /api/av
 - Dar de baja: `node herramientas/avisos.mjs borrar correo@ejemplo.es`
 - Después de avisar de una ley: `node herramientas/avisos.mjs avisada ley-39-2015`
 
-Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. Lo normal es avisar desde `/panel`: manda un correo por persona con su baja y quita esa ley de su aviso, así que no hace falta `avisada`. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
+Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. Lo normal es avisar desde `/panel`: manda un correo por persona con su baja y quita esa ley de su aviso, así que no hace falta `avisada`. A quien ya se avisó no se le vuelve a escribir. En `avisadas/<ley>.json` queda cuántas personas y cuándo, sin correos, y el panel lo enseña. `/api/avisar` va con límite de peticiones por IP en el cortafuegos de Vercel, como comprar, pedido y descarga. En el plan gratuito, pasar de 2.000 escrituras al mes corta el almacén, y con él la entrega de los libros.
 
 ## Panel
 

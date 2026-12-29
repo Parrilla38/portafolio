@@ -74,3 +74,12 @@ test('opiniones: con parámetros no se lee el almacén', async () => {
 test('almacén: la versión de un archivo comprimido vale para volver a guardarlo', () => {
   assert.equal(versionDe({ blob: { etag: 'W/"abc"' } }), '"abc"'); assert.equal(versionDe({ blob: { etag: '"abc"' } }), '"abc"');
 });
+test('pack: una opinión por cada libro comprado, y de los demás ninguna', async () => {
+  const m = montar(sesion({ amount_total: 4990, metadata: { tipo: 'libro', slug: 'constitucion+trebep', precio: '4990' } }));
+  const con = (libro, cuerpo) => new Request(`https://tienda.test/api/opinion?pedido=${ID}&clave=${claveDe(ID, ENV)}&libro=${libro}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
+  for (const l of ['constitucion', 'trebep']) assert.equal((await opinar(m.d)(con(l, BUENA))).status, 200);
+  assert.deepEqual([...m.caja.values()].map((x) => x.datos.slug).sort(), ['constitucion', 'trebep']);
+  assert.equal((await opinar(m.d)(con('trebep', BUENA))).status, 409);
+  assert.equal((await opinar(m.d)(con('ley-39-2015', BUENA))).status, 404);
+  assert.equal((await opinar(m.d)(pide(BUENA))).status, 404); // sin decir cuál
+});

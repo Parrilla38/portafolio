@@ -143,6 +143,16 @@
       "statusCode": 302
     },
     {
+      "source": "/ig/pack",
+      "destination": "/?ref=ig#pack",
+      "statusCode": 302
+    },
+    {
+      "source": "/tt/pack",
+      "destination": "/?ref=tt#pack",
+      "statusCode": 302
+    },
+    {
       "source": "/ig",
       "destination": "/?ref=ig",
       "statusCode": 302
@@ -159,7 +169,7 @@
     },
     {
       "source": "/pack",
-      "destination": "/",
+      "destination": "/#pack",
       "statusCode": 302
     },
     {

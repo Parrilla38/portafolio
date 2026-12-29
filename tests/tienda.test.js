@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
-import { EN_CAMINO, LIBROS } from '../api/_lib/catalogo.js';
+import { EN_CAMINO, LIBROS, PACK, compraDe } from '../api/_lib/catalogo.js';
 import { claveDe, cookieDe, credencial } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
@@ -134,7 +134,7 @@ test('publicada, un pago de prueba no entrega nada', async () => {
   assert.equal(m.correos.length, 0);
 });
 test('pedido: enseña título, correo y referencia, nada más', async () => {
-  assert.deepEqual(await (await pedido(montar().d)(de('pedido'))).json(), { titulo: 'La Constitución, planta por planta', correo: 'ana@example.com', pedido: 'F6G7H8I9' });
+  assert.deepEqual(await (await pedido(montar().d)(de('pedido'))).json(), { titulo: 'La Constitución, planta por planta', correo: 'ana@example.com', pedido: 'F6G7H8I9', libros: [{ slug: 'constitucion', titulo: 'La Constitución, planta por planta' }] });
 });
 
 async function aviso(evento, secreto = ENV.STRIPE_WEBHOOK_SECRET) {
@@ -235,10 +235,67 @@ test('el TREBEP se cobra con su precio y entrega su propio archivo', async () =>
   assert.match(JSON.stringify(pedido), /libros\/trebep\.pdf/);
   assert.match(r.headers.get('content-disposition'), /filename="El TREBEP/);
 });
+const SUELTO = 2990, euros = (c) => `${(c / 100).toFixed(2).replace('.', ',')} €`;
+const ESCRITOS = [euros(SUELTO), ...Object.entries(PACK).flatMap(([n, p]) => [euros(p), euros(n * SUELTO - p)])];
+const DOS = { tipo: 'libro', slug: 'constitucion+trebep', precio: String(PACK[2]), ref: 'tt' };
+const pack = (mas = {}) => sesion({ amount_total: PACK[2], metadata: DOS, ...mas });
+const deLibro = (ruta, libro) => new Request(`https://tienda.test/api/${ruta}?pedido=${ID}${libro === undefined ? '' : `&libro=${libro}`}`, { headers: { cookie: COOKIE } });
+test('pack: el servidor pone el precio según cuántos libros son, en cualquier orden', async () => {
+  const m = montar(), r = await comprar(m.d)(post({ slugs: ['trebep', 'constitucion'], ref: 'tt', acepta: true, precio: 1 }));
+  assert.equal(r.status, 200);
+  const c = m.creadas[0];
+  assert.equal(c.line_items.length, 1);
+  assert.equal(c.line_items[0].price_data.unit_amount, 4990);
+  assert.equal(c.metadata.slug, 'constitucion+trebep');
+  assert.equal(c.metadata.precio, '4990');
+  assert.equal(c.cancel_url, 'https://tienda.test/?ref=tt&libros=constitucion,trebep#pack');
+  await comprar(m.d)(post({ slugs: Object.keys(LIBROS), acepta: true }));
+  assert.equal(m.creadas[1].line_items[0].price_data.unit_amount, 6490);
+  await comprar(m.d)(post({ slugs: ['trebep'], acepta: true }));
+  assert.equal(m.creadas[2].line_items[0].price_data.unit_amount, 2990);
+  assert.equal(m.creadas[2].metadata.slug, 'trebep');
+});
+test('pack: repetidos, inventados, vacíos o de otro tipo no llegan a Stripe', async () => {
+  const m = montar();
+  for (const slugs of [[], ['trebep', 'trebep'], ['trebep', 'ley-40-2015'], ['trebep', '__proto__'], [['trebep'], 'constitucion'], ['constitucion+trebep'], [null], 'trebep', { 0: 'trebep' }])
+    assert.equal((await comprar(m.d)(post({ slugs, acepta: true }))).status, 404, JSON.stringify(slugs));
+  assert.equal((await comprar(m.d)(post({ slugs: ['trebep', 'constitucion'] }))).status, 400); // sin aceptar
+  assert.equal(m.creadas.length, 0);
+});
+test('pack: siempre sale más barato que por separado, y hay precio para todos los libros juntos', () => {
+  for (const [n, precio] of Object.entries(PACK)) assert.ok(precio < n * SUELTO);
+  assert.equal(compraDe(Object.keys(LIBROS)).precio, PACK[Object.keys(LIBROS).length]);
+});
+test('pack: entrega cada libro comprado y ninguno más', async () => {
+  const m = montar({ s: pack() }), leidos = []; m.d.leerLibro = async (a) => { leidos.push(a); return pdfDe(3); };
+  for (const l of ['constitucion', 'trebep']) assert.equal((await descarga(m.d)(deLibro('descarga', l))).status, 200);
+  assert.deepEqual(leidos, ['libros/constitucion.pdf', 'libros/trebep.pdf']);
+  for (const l of ['ley-39-2015', 'otro', '__proto__', '', undefined]) assert.equal((await descarga(m.d)(deLibro('descarga', l))).status, 404, String(l));
+  assert.equal(leidos.length, 2);
+  assert.equal((await descarga(montar().d)(deLibro('descarga', 'trebep'))).status, 404); // quien compró solo la Constitución
+  assert.deepEqual((await (await pedido(m.d)(de('pedido'))).json()).libros.map((l) => l.slug), ['constitucion', 'trebep']);
+});
+test('pack: sin pagar, devuelto, con otro importe o con un libro que no existe no se entrega', async () => {
+  for (const [s, estado] of [[pack({ payment_status: 'unpaid' }), 402], [pack({ payment_intent: { latest_charge: { refunded: true } } }), 403], [pack({ amount_total: 2990 }), 404], [pack({ metadata: { ...DOS, slug: 'constitucion+otro' } }), 404], [pack({ metadata: { ...DOS, slug: 'constitucion+' } }), 404]])
+    assert.equal((await descarga(montar({ s }).d)(deLibro('descarga', 'constitucion'))).status, estado);
+});
+test('pack: un solo correo con todos los títulos', async () => {
+  const m = montar({ s: pack() }); await webhook(m.d)(await aviso(evento(pack({ payment_intent: 'pi_1' }))));
+  assert.equal(m.correos.length, 1);
+  for (const t of ['La Constitución, planta por planta', 'El TREBEP, cajón a cajón']) { assert.ok(m.correos[0].texto.includes(t)); assert.ok(m.correos[0].html.includes(t)); }
+  assert.equal(m.correos[0].asunto, 'Tus libros: La Constitución y El TREBEP');
+});
+test('la portada ofrece en el pack los libros a la venta, con sus precios', () => {
+  const portada = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.deepEqual([...portada.matchAll(/name="libros" value="([^"]+)"/g)].map((m) => m[1]).sort(), Object.keys(LIBROS).sort());
+  const tarifas = Object.fromEntries([...portada.matchAll(/<li data-n="(\d)"><span>[^<]*<\/span><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]));
+  assert.deepEqual(tarifas, { 1: euros(SUELTO), 2: euros(PACK[2]), 3: euros(PACK[3]) });
+});
 test('el precio escrito en la web es el que se cobra', async () => {
   for (const f of ['index.html', 'constitucion.html', 'ley-39-2015.html', 'trebep.html', 'regalo.html', 'regalo.js']) {
     const precios = (await readFile(new URL(`../${f}`, import.meta.url), 'utf8')).match(/\d+,\d\d €/g);
-    assert.ok(precios.length); for (const p of precios) for (const l of Object.values(LIBROS)) assert.equal(p, `${(l.precio / 100).toFixed(2).replace('.', ',')} €`, f);
+    assert.ok(precios.length); for (const l of Object.values(LIBROS)) assert.equal(l.precio, SUELTO);
+    for (const p of precios) assert.ok(ESCRITOS.includes(p), `${f}: ${p}`);
   }
 });
 test('quien compró a otro precio sigue teniendo su libro', async () => {

@@ -1,10 +1,10 @@
 import { createHmac } from 'node:crypto';
 import { credencial } from './acceso.js';
 import { LIBROS } from './catalogo.js';
-import { leerPedido } from './pedido.js';
+import { leerPedido, libroPedido } from './pedido.js';
 import { MENSAJES, json } from './rutas.js';
 
-// Opiniones: una por pedido pagado y hasta 30 días después de comprar (art. 20.4 de la Ley General de Consumidores).
+// Opiniones: una por cada libro de un pedido pagado y hasta 30 días después de comprar (art. 20.4 de la Ley General de Consumidores).
 // Se leen antes de publicarse. No publicar una por ser mala es ilegal: solo se retira por uno de estos motivos.
 export const PLAZO_DIAS = 30, MOTIVOS = { insultos: 'Lleva insultos', datos: 'Lleva datos personales', ajena: 'No habla del libro', autor: 'Lo pide quien la escribió' };
 const PUBLICAS = 'opiniones/publicas.json';
@@ -19,17 +19,19 @@ export const verOpiniones = ({ leerJson }) => async (peticion) => {
   try { return json({ libros: (await leerJson(PUBLICAS))?.datos ?? {} }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' }); } catch (e) { console.error('opiniones', e?.message ?? e); return json({ error: 'No he podido leer las opiniones.' }, 502); }
 };
 
-/** GET y POST /api/opinion?pedido=…: si puede opinar, y guardar su opinión. */
+/** GET y POST /api/opinion?pedido=…&libro=…: si puede opinar, y guardar su opinión. */
 export const opinar = ({ env, stripe, leerJson, crearJson }) => async (peticion) => {
   const escribe = peticion.method === 'POST';
   if (escribe && !/^application\/json\b/i.test(peticion.headers.get('content-type') ?? '')) return json({ error: 'Petición no válida.' }, 415);
   try {
     const p = await leerPedido(stripe(), credencial(peticion, env), env);
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error }, estado); }
-    const archivo = archivoDe(idDeOpinion(p.id, env)), yaEsta = async () => Boolean(await leerJson(archivo));
+    const libro = libroPedido(p, peticion);
+    if (!libro) { const [estado, error] = MENSAJES['otro-libro']; return json({ error }, estado); }
+    const archivo = archivoDe(idDeOpinion(p.libros.length > 1 ? `${p.id}+${libro.slug}` : p.id, env)), yaEsta = async () => Boolean(await leerJson(archivo));
     const estado = await yaEsta() ? 'hecha' : Date.now() - p.fecha > PLAZO_DIAS * 86400000 ? 'fuera-de-plazo' : 'abierta';
     if (!escribe) return json({ estado }, 200, sinCopia);
-    if (estado === 'hecha') return json({ error: 'Ya tengo tu opinión de este pedido. Si quieres cambiarla, escríbeme.' }, 409);
+    if (estado === 'hecha') return json({ error: 'Ya tengo tu opinión de este libro. Si quieres cambiarla, escríbeme.' }, 409);
     if (estado !== 'abierta') return json({ error: `Solo se puede opinar durante los ${PLAZO_DIAS} días después de comprar.` }, 403);
     let d;
     try { d = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
@@ -37,8 +39,8 @@ export const opinar = ({ env, stripe, leerJson, crearJson }) => async (peticion)
     if (!Number.isInteger(d?.estrellas) || d.estrellas < 1 || d.estrellas > 5) return json({ error: 'Elige de 1 a 5 estrellas.' }, 400);
     if (texto === null || texto.length < 10 || texto.length > 600) return json({ error: 'Cuéntamelo en una frase o dos: entre 10 y 600 letras.' }, 400);
     if (nombre === null || nombre.length > 30) return json({ error: 'El nombre puede tener hasta 30 letras.' }, 400);
-    const nueva = await crearJson(archivo, { slug: p.libro.slug, estrellas: d.estrellas, texto, nombre, pedido: p.comprador.pedido, fecha: new Date().toISOString(), estado: 'pendiente' });
-    return nueva ? json({ guardada: true }, 200, sinCopia) : json({ error: 'Ya tengo tu opinión de este pedido. Si quieres cambiarla, escríbeme.' }, 409);
+    const nueva = await crearJson(archivo, { slug: libro.slug, estrellas: d.estrellas, texto, nombre, pedido: p.comprador.pedido, fecha: new Date().toISOString(), estado: 'pendiente' });
+    return nueva ? json({ guardada: true }, 200, sinCopia) : json({ error: 'Ya tengo tu opinión de este libro. Si quieres cambiarla, escríbeme.' }, 409);
   } catch (e) {
     console.error('opinion', e?.message ?? e);
     return json({ error: 'No he podido guardarla. Prueba otra vez en un momento.' }, 502);

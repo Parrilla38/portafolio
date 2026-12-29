@@ -1,8 +1,8 @@
 import { claveDe, cookieDe, credencial } from './acceso.js';
 import { TEXTO_AVISO, archivoDeAviso, limpiarCorreo, limpiarLeyes } from './avisos.js';
-import { VERSION_CONDICIONES, libroDe } from './catalogo.js';
+import { VERSION_CONDICIONES, compraDe, nombreDe } from './catalogo.js';
 import { correoDeCompra } from './correo.js';
-import { juzgar, leerPedido } from './pedido.js';
+import { juzgar, leerPedido, libroPedido } from './pedido.js';
 import { ventaAbierta } from './venta.js';
 
 export const json = (cuerpo, estado = 200, extra = {}) => new Response(JSON.stringify(cuerpo), { status: estado, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
@@ -13,6 +13,7 @@ export const MENSAJES = {
   'no-existe': [404, 'No encuentro ese pedido. Abre el enlace del correo tal como te llegó.'],
   'sin-pagar': [402, 'El pago todavía no consta. Si acabas de pagar, espera un momento y recarga.'],
   'otro-aparato': [403, 'Por seguridad, el libro se recoge desde el enlace que te mandamos por correo. Mira también en spam.'],
+  'otro-libro': [404, 'Ese libro no está en tu pedido. Vuelve al enlace del correo.'],
   bloqueado: [403, 'Este enlace está bloqueado. Escríbeme y lo miramos.'],
   devuelto: [403, 'Este pedido se devolvió, así que el enlace ya no sirve.'],
 };
@@ -25,11 +26,11 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
   if (!ventaAbierta(env)) return json({ error: 'La venta se abre muy pronto.' }, 503);
   let datos;
   try { datos = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
-  const libro = libroDe(datos?.slug);
-  if (!libro) return json({ error: 'Ese libro no existe.' }, 404);
-  if (datos.acepta !== true) return json({ error: 'Marca la casilla para recibir el libro al momento.' }, 400);
+  const esPack = datos?.slugs !== undefined, compra = compraDe(esPack ? datos.slugs : [datos?.slug]);
+  if (!compra) return json({ error: 'Ese libro no existe.' }, 404);
+  if (datos.acepta !== true) return json({ error: `Marca la casilla para recibir ${compra.libros.length > 1 ? 'los libros' : 'el libro'} al momento.` }, 400);
   const base = baseDe(env, peticion);
-  const metadata = { tipo: 'libro', slug: libro.slug, precio: String(libro.precio), ref: typeof datos.ref === 'string' && REF.test(datos.ref) ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
+  const metadata = { tipo: 'libro', slug: compra.slug, precio: String(compra.precio), ref: typeof datos.ref === 'string' && REF.test(datos.ref) ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
   try {
     const sesion = await stripe().checkout.sessions.create({
       mode: 'payment',
@@ -39,14 +40,14 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
       adaptive_pricing: { enabled: false },
       // Vende Parrilla_Opos, no Stripe por su cuenta: así no depende de cómo esté puesto en el panel.
       managed_payments: { enabled: false },
-      line_items: [{ quantity: 1, price_data: { currency: libro.moneda, unit_amount: libro.precio, product_data: { name: libro.titulo, description: libro.descripcion } } }],
+      line_items: [{ quantity: 1, price_data: { currency: compra.moneda, unit_amount: compra.precio, product_data: { name: compra.titulo, description: compra.descripcion } } }],
       name_collection: { individual: { enabled: true, optional: false } },
       branding_settings: { display_name: 'Parrilla_Opos', background_color: '#FFFDF6', button_color: '#00C853', border_style: 'rounded' },
-      custom_text: { submit: { message: `Precio final, IVA incluido. Lo descargas nada más pagar. [Condiciones](${base}/condiciones)` } },
+      custom_text: { submit: { message: `Precio final, IVA incluido. ${compra.libros.length > 1 ? 'Los' : 'Lo'} descargas nada más pagar. [Condiciones](${base}/condiciones)` } },
       metadata,
-      payment_intent_data: { description: libro.titulo, statement_descriptor_suffix: 'PARRILLAOPOS', metadata },
+      payment_intent_data: { description: compra.titulo, statement_descriptor_suffix: 'PARRILLAOPOS', metadata },
       success_url: `${base}/gracias?pedido={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${base}/${libro.slug}?ref=${metadata.ref}`,
+      cancel_url: esPack ? `${base}/?ref=${metadata.ref}&libros=${compra.libros.map((l) => l.slug).join(',')}#pack` : `${base}/${compra.slug}?ref=${metadata.ref}`,
     });
     return json({ url: sesion.url }, 200, { 'Set-Cookie': cookieDe(sesion.id, env) });
   } catch (e) {
@@ -82,26 +83,28 @@ export const pedido = ({ env, stripe }) => async (peticion) => {
   try {
     const p = await leerPedido(stripe(), credencial(peticion, env), env);
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
-    return json({ titulo: p.libro.titulo, correo: p.comprador.correo, pedido: p.comprador.pedido });
+    return json({ titulo: nombreDe(p.libros), correo: p.comprador.correo, pedido: p.comprador.pedido, libros: p.libros.map(({ slug, titulo }) => ({ slug, titulo })) });
   } catch (e) {
     console.error('pedido', e?.message ?? e);
     return json({ error: 'No he podido comprobar el pedido. Recarga en un momento.' }, 502);
   }
 };
 
-/** GET /api/descarga?pedido=…: el libro, con el nombre de quien lo compró. */
+/** GET /api/descarga?pedido=…&libro=…: el libro, con el nombre de quien lo compró. */
 export const descarga = ({ env, stripe, leerLibro, personalizar }) => async (peticion) => {
   try {
     const p = await leerPedido(stripe(), credencial(peticion, env), env);
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
-    const pdf = await personalizar(await leerLibro(p.libro.archivo), p.comprador);
+    const libro = libroPedido(p, peticion);
+    if (!libro) { const [estado, error] = MENSAJES['otro-libro']; return json({ error }, estado); }
+    const pdf = await personalizar(await leerLibro(libro.archivo), p.comprador);
     // En trozos: una respuesta normal de Vercel no puede pasar de 4,5 MB.
     let i = 0;
     const cuerpo = new ReadableStream({ pull(c) { if (i >= pdf.length) return c.close(); c.enqueue(pdf.subarray(i, i + 65536)); i += 65536; } });
-    const ascii = p.libro.descarga.normalize('NFD').replace(/[^\x20-\x7e]/g, '').replace(/"/g, '');
+    const ascii = libro.descarga.normalize('NFD').replace(/[^\x20-\x7e]/g, '').replace(/"/g, '');
     return new Response(cuerpo, { headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(p.libro.descarga)}`,
+      'Content-Disposition': `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(libro.descarga)}`,
       'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex',
     } });
   } catch (e) {

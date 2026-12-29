@@ -19,7 +19,7 @@ export const verPanel = (d) => async (peticion) => {
   const [web, ventas, espera, opiniones] = await Promise.all([
     leer('visitas', () => visitasYClics({ consultar: consultarMetricas, env, dias, ahora })),
     leer('ventas', () => ventasDe({ stripe: stripe(), env, dias })),
-    leer('espera', async () => resumenDeEspera(await leerAvisos({ copia: true }), EN_CAMINO)),
+    leer('espera', async () => resumenDeEspera(await leerAvisos({ copia: true }), EN_CAMINO, await leer('avisadas', () => leerAvisadas(d)) ?? {})),
     leer('opiniones', () => opinionesDelPanel(d)),
   ]);
   return json({
@@ -46,8 +46,24 @@ export const ordenPanel = (d) => async (peticion) => {
   return no('Petición no válida.', 400);
 };
 
+// A cuántas personas se ha avisado de cada ley y cuándo. Solo números: el correo se borra al avisar.
+const AVISADAS = 'avisadas/';
+const leerAvisadas = async ({ listarJson }) => Object.fromEntries((await listarJson(AVISADAS)).map(({ archivo, datos }) => [archivo.slice(AVISADAS.length, -5), datos]));
+/** Los correos ya han salido: si esto falla, se apunta en el registro y no se repite ningún envío. */
+async function anotarAvisadas({ leerJson, crearJson, guardarDeNuevo }, ley, cuantas) {
+  const archivo = `${AVISADAS}${ley}.json`;
+  for (let intento = 1; cuantas && intento <= 3; intento++) {
+    try {
+      const antes = await leerJson(archivo), datos = { personas: (antes?.datos.personas ?? 0) + cuantas, ultimo: new Date().toISOString() };
+      if (antes) await guardarDeNuevo(archivo, datos, antes.version); else if (!await crearJson(archivo, datos)) continue;
+      return;
+    } catch (e) { console.error('avisadas', e?.message ?? e); }
+  }
+}
+
 /** Un correo por persona. Al salir, esa ley se quita de su aviso, y si no esperaba otra se borra su correo. */
-async function avisarSalida({ env, leerAvisos, leerAviso, guardarDeNuevo, borrarAvisos, enviarCorreo, esperar }, ley, base) {
+async function avisarSalida(d, ley, base) {
+  const { env, leerAvisos, leerAviso, guardarDeNuevo, borrarAvisos, enviarCorreo, esperar } = d;
   const libro = libroDe(ley), limite = Date.now() + 40000;
   if (!libro) return no('Esa ley todavía no está a la venta.', 400);
   const quitar = async ({ archivo, version, ...a }) => {
@@ -79,9 +95,11 @@ async function avisarSalida({ env, leerAvisos, leerAviso, guardarDeNuevo, borrar
       enviados++;
       try { await quitar(suyo); } catch (e) { if (await leerAviso(suyo.archivo)) throw e; } // Se dio de baja mientras salía
     }
+    await anotarAvisadas(d, ley, enviados);
     return json({ enviados, fallidos, quedan: personas.size - enviados - bajas, lleno }, 200, PRIVADO);
   } catch (e) {
     console.error('salida', e?.message ?? e);
+    await anotarAvisadas(d, ley, enviados);
     return no(`Se ha parado a medias. Correos enviados: ${enviados}. Recarga antes de repetir.`, 502);
   }
 }

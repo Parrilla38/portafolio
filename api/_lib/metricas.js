@@ -31,7 +31,7 @@ export async function consultarVercel({ que, por, desde, hasta, filtro, limite =
 }
 
 // Vercel devuelve como mucho 100 filas y junta el resto en «Others»: estos se piden aparte para que su total sea siempre exacto.
-const CLAVE = ['comprar', 'avisame', 'llega_tt', 'llega_ig', 'llega_aviso'], RESTO = 'Others';
+const CLAVE = ['comprar', 'comprar_pack', 'avisame', 'llega_tt', 'llega_ig', 'llega_aviso'], RESTO = 'Others';
 
 export async function visitasYClics({ consultar, env, dias, ahora }) {
   const desde = medianoche(dias[0]), q = (o) => consultar({ desde, hasta: ahora, ...o }, env);
@@ -85,10 +85,10 @@ export async function ventasDe({ stripe, env, dias }) {
 }
 
 /** Quién espera cada ley, solo en números: los correos no salen del almacén. */
-export function resumenDeEspera(avisos, nombres) {
+export function resumenDeEspera(avisos, nombres, avisadas = {}) {
   const personas = (l) => new Set(avisos.filter((a) => !l || a.leyes.includes(l)).map((a) => a.correo)).size;
-  const leyes = [...new Set([...Object.keys(nombres), ...avisos.flatMap((a) => a.leyes)])];
+  const leyes = [...new Set([...Object.keys(nombres), ...avisos.flatMap((a) => a.leyes), ...Object.keys(avisadas)])];
   const porDia = {};
   for (const a of avisos) { const d = diaDe(Date.parse(a.fecha)); porDia[d] = (porDia[d] ?? 0) + 1; }
-  return { personas: personas(), porDia, leyes: leyes.map((slug) => ({ slug, nombre: nombres[slug] ?? LIBROS[slug]?.titulo ?? slug, esperan: personas(slug), aLaVenta: Object.hasOwn(LIBROS, slug) })) };
+  return { personas: personas(), porDia, leyes: leyes.map((slug) => ({ slug, nombre: nombres[slug] ?? LIBROS[slug]?.titulo ?? slug, esperan: personas(slug), avisadas: avisadas[slug] ?? null, aLaVenta: Object.hasOwn(LIBROS, slug) })) };
 }

@@ -53,5 +53,18 @@ export const EN_CAMINO = {
 };
 
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
-export const VERSION_CONDICIONES = '2026-12-28b';
+export const VERSION_CONDICIONES = '2026-12-29';
 export const libroDe = (slug) => (typeof slug === 'string' && Object.hasOwn(LIBROS, slug) ? LIBROS[slug] : null);
+
+// Pack: quien compra elige los libros y el precio depende de cuántos son. Va escrito también en index y en la ficha de cada libro: una prueba lo comprueba.
+export const PACK = { 2: 4990, 3: 6490 };
+const corto = (l) => l.titulo.split(',')[0];
+/** «La Constitución, planta por planta» si es uno; «La Constitución y El TREBEP» si son varios. */
+export const nombreDe = (libros) => (libros.length === 1 ? libros[0].titulo : `${libros.slice(0, -1).map(corto).join(', ')} y ${corto(libros.at(-1))}`);
+/** Lo que se cobra por esos libros, o null si no se venden así. El orden en que se piden da igual. */
+export function compraDe(slugs) {
+  if (!Array.isArray(slugs) || !slugs.length || new Set(slugs).size !== slugs.length || !slugs.every((s) => libroDe(s))) return null;
+  const libros = Object.values(LIBROS).filter((l) => slugs.includes(l.slug)), uno = libros.length === 1, precio = uno ? libros[0].precio : PACK[libros.length];
+  if (!precio) return null;
+  return { libros, precio, moneda: libros[0].moneda, slug: libros.map((l) => l.slug).join('+'), titulo: uno ? libros[0].titulo : `Pack de ${libros.length} libros: ${nombreDe(libros)}`, descripcion: uno ? libros[0].descripcion : `${nombreDe(libros)}. Un libro digital en PDF de cada ley.` };
+}

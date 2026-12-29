@@ -6,23 +6,30 @@ const ID_PEDIDO = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/;
 export const referencia = (id) => id.slice(-8).toUpperCase();
 
 /**
- * Decide si una sesión de Stripe da derecho a un libro. Stripe es el registro de pedidos: se pregunta en cada descarga,
+ * Decide si una sesión de Stripe da derecho a sus libros. Stripe es el registro de pedidos: se pregunta en cada descarga,
  * así que un pago devuelto deja de servir.
  */
 export function juzgar(sesion, env = {}) {
-  const libro = sesion.metadata?.tipo === 'libro' ? libroDe(sesion.metadata.slug) : null;
-  if (!libro || sesion.mode !== 'payment') return { ok: false, motivo: 'no-existe' };
+  // Un pack lleva sus libros unidos con «+». Si falta uno en el catálogo, no se entrega a medias.
+  const libros = sesion.metadata?.tipo === 'libro' ? String(sesion.metadata.slug).split('+').map(libroDe) : [];
+  if (!libros.length || !libros.every(Boolean) || sesion.mode !== 'payment') return { ok: false, motivo: 'no-existe' };
   // En la web publicada solo vale dinero de verdad: un pago de prueba no abre nada.
   if (env.VERCEL_ENV === 'production' && sesion.livemode !== true) return { ok: false, motivo: 'no-existe' };
   if (sesion.payment_status !== 'paid') return { ok: false, motivo: 'sin-pagar' };
-  if (sesion.currency !== libro.moneda || !(sesion.amount_total > 0) || String(sesion.amount_total) !== sesion.metadata.precio) return { ok: false, motivo: 'no-existe' };
+  if (sesion.currency !== libros[0].moneda || !(sesion.amount_total > 0) || String(sesion.amount_total) !== sesion.metadata.precio) return { ok: false, motivo: 'no-existe' };
   const cargo = sesion.payment_intent?.latest_charge;
   if (cargo && typeof cargo === 'object' && (cargo.refunded || cargo.disputed)) return { ok: false, motivo: 'devuelto' };
   // Para cortar un enlace que se ha compartido: en Stripe, metadata del pago «bloqueado» = «si».
   if (sesion.payment_intent?.metadata?.bloqueado === 'si') return { ok: false, motivo: 'bloqueado' };
   const correo = sesion.customer_details?.email?.trim() || '';
   const nombre = sesion.collected_information?.individual_name?.trim() || sesion.customer_details?.name?.trim() || correo.split('@')[0] || 'Opositor';
-  return { ok: true, libro, id: sesion.id, fecha: (sesion.created ?? 0) * 1000, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
+  return { ok: true, libros, id: sesion.id, fecha: (sesion.created ?? 0) * 1000, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
+}
+
+/** El libro del pedido que se pide con ?libro=…. Si solo compró uno, no hace falta decirlo. */
+export function libroPedido(p, peticion) {
+  const slug = new URL(peticion.url).searchParams.get('libro');
+  return (slug === null && p.libros.length === 1 ? p.libros[0] : p.libros.find((l) => l.slug === slug)) ?? null;
 }
 
 /** `quien` es lo que trae la petición (ver acceso.js). Sin la clave buena, ni se pregunta a Stripe. */

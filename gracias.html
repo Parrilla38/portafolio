@@ -21,7 +21,7 @@
   <img src="/assets/libros/parra-celebra.svg" alt="" width="140" height="247">
   <h1 id="titulo">Comprobando tu pago…</h1>
   <p id="texto">Un momento.</p>
-  <a class="boton" id="bajar" hidden>Descargar mi libro</a>
+  <div class="bajadas" id="bajar" hidden></div>
   <p class="nota" id="nota" hidden>¿Has pagado desde Instagram o TikTok y no se descarga? Abre el enlace que te hemos mandado por correo: funciona en cualquier aparato.</p>
   <p class="nota" id="ayuda" hidden>¿Algo no va? Escríbeme a <a href="mailto:parrilla38apps@gmail.com">parrilla38apps@gmail.com</a>.</p>
   <div id="empieza" hidden>
@@ -30,6 +30,8 @@
     <form class="opinar" id="opinion" hidden novalidate>
       <h2>¿Qué te parece?</h2>
       <p>Úsalo primero y vuelve cuando quieras: tienes 30 días desde la compra. Sea buena o mala, me ayuda a mejorarlo.</p>
+      <label class="campo" for="op-libro" id="op-cual" hidden>¿De qué libro?</label>
+      <select id="op-libro" name="libro" hidden></select>
       <fieldset class="puntos"><legend>Tus estrellas</legend>
         <label><input type="radio" name="estrellas" value="1"><span>1</span></label><label><input type="radio" name="estrellas" value="2"><span>2</span></label><label><input type="radio" name="estrellas" value="3"><span>3</span></label><label><input type="radio" name="estrellas" value="4"><span>4</span></label><label><input type="radio" name="estrellas" value="5"><span>5</span></label>
       </fieldset>
