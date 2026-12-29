@@ -41,10 +41,14 @@ export async function leerJson(archivo) {
   const r = await get(archivo, { access: 'private', useCache: false });
   return r?.statusCode === 200 ? { datos: await new Response(r.stream).json(), version: versionDe(r) } : null;
 }
-export async function listarJson(prefix) {
-  const archivos = [], todo = [];
+export async function listarNombres(prefix) {
+  const archivos = [];
   let cursor;
   do { const p = await list({ prefix, cursor, limit: 1000 }); archivos.push(...p.blobs.map((b) => b.pathname)); cursor = p.hasMore ? p.cursor : undefined; } while (cursor);
+  return archivos;
+}
+export async function listarJson(prefix) {
+  const archivos = await listarNombres(prefix), todo = [];
   for (let i = 0; i < archivos.length; i += 25) todo.push(...(await Promise.all(archivos.slice(i, i + 25).map(async (archivo) => { const r = await leerJson(archivo); return r && { archivo, datos: r.datos }; }))).filter(Boolean));
   return todo;
 }

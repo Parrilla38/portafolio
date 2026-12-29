@@ -103,6 +103,11 @@
     });
     return c;
   }
+  function enlaceBoeValido(valor){
+    if(!valor)return true;
+    if(valor.length>400||/[\u0000-\u001f\u007f<>"]/.test(valor)||/\s/.test(valor))return false;
+    try{var u=new URL(valor);return u.protocol==='https:'&&u.hostname==='www.boe.es'&&!u.username&&!u.password&&!u.port&&u.pathname.length>1;}catch(e){return false;}
+  }
   function actualizaciones(d){
     var c=caja('Avisar de actualización a compradores','Envía un correo a quienes compraron ese libro en el último año (365 días), por tandas de 40 sin duplicar. Solo se guardan identificadores cifrados, nunca correos.');
     var form=el('form',{class:'form-act',novalidate:''});
@@ -113,17 +118,22 @@
     var inpDonde=el('input',{type:'text',name:'donde',placeholder:'Ej. Art. 49 y páginas 112-115',maxlength:'200',required:''});
     var inpResumen=el('textarea',{name:'resumen',placeholder:'Resumen breve de lo que cambia en la ley y en el libro',maxlength:'1200',required:''});
     var inpBoe=el('input',{type:'url',name:'enlaceBoe',placeholder:'https://www.boe.es/diario_boe/txt.php?id=BOE-A-...',maxlength:'400'});
-    var btn=el('button',{class:'boton',type:'submit',texto:'Avisar de actualización'}),estado=el('p',{class:'pie',role:'status'}),err=el('p',{class:'falla',role:'alert'});
+    var btn=el('button',{class:'boton',type:'submit',texto:'Avisar de actualización'}),btnNuevo=el('button',{class:'secundario',type:'button',texto:'Empezar aviso nuevo',hidden:''});
+    var estado=el('p',{class:'pie',role:'status'}),err=el('p',{class:'falla',role:'alert'});
     var seguro=false,actId='',reanudar=false;
-    function reiniciar(){seguro=false;actId='';reanudar=false;btn.textContent='Avisar de actualización';}
-    [sel,inpFecha,inpDonde,inpResumen,inpBoe].forEach(function(x){x.addEventListener('input',function(){err.textContent='';reiniciar();});});
+    function reiniciar(limpiarCampos){
+      seguro=false;actId='';reanudar=false;btnNuevo.hidden=true;btn.textContent='Avisar de actualización';
+      if(limpiarCampos){inpFecha.value=hoy;inpDonde.value='';inpResumen.value='';inpBoe.value='';estado.textContent='';err.textContent='';}
+    }
+    btnNuevo.addEventListener('click',function(){reiniciar(true);});
+    [sel,inpFecha,inpDonde,inpResumen,inpBoe].forEach(function(x){x.addEventListener('input',function(){err.textContent='';reiniciar(false);});});
     form.append(
       el('label',null,'Libro',sel),
       el('label',null,'Fecha de la actualización',inpFecha),
       el('label',null,'Dónde está el cambio (artículo y página)',inpDonde),
       el('label',null,'Resumen del cambio',inpResumen),
       el('label',null,'Enlace oficial al BOE (opcional)',inpBoe),
-      el('div',{class:'acciones'},btn),
+      el('div',{class:'acciones'},btn,btnNuevo),
       estado,err
     );
     form.addEventListener('submit',function(e){
@@ -132,11 +142,11 @@
       if(fecha.length<3){err.textContent='Indica la fecha de la actualización.';inpFecha.focus();return;}
       if(donde.length<3){err.textContent='Indica dónde está el cambio (artículo y página).';inpDonde.focus();return;}
       if(resumen.length<5){err.textContent='Escribe un resumen breve del cambio.';inpResumen.focus();return;}
-      if(enlaceBoe&&!/^https:\/\/www\.boe\.es\//.test(enlaceBoe)){err.textContent='El enlace del BOE debe empezar por https://www.boe.es/.';inpBoe.focus();return;}
+      if(enlaceBoe&&!enlaceBoeValido(enlaceBoe)){err.textContent='El enlace del BOE debe ser una dirección oficial válida de https://www.boe.es/.';inpBoe.focus();return;}
       if(!seguro){
         seguro=true;
         btn.textContent=reanudar?'Sí, enviar la siguiente tanda':'Sí, enviar aviso a compradores';
-        estado.textContent='Pulsa otra vez para enviar el correo a compradores de los últimos 365 días'+(actId?' (reanudando '+actId+')':'')+'.';
+        estado.textContent='Pulsa otra vez para enviar el correo a compradores de los últimos 365 días'+(actId?' (reanudando '+actId+': solo se enviará a quienes falten)':'')+'.';
         return;
       }
       btn.disabled=true;btn.textContent='Enviando…';estado.textContent='Consultando compradores y enviando correos…';
@@ -147,6 +157,7 @@
         btn.disabled=false;seguro=false;
         actId=r.quedan?r.actualizacionId:'';
         reanudar=Boolean(r.quedan);
+        btnNuevo.hidden=!reanudar;
         btn.textContent=r.quedan?'Seguir con los que quedan ('+num(r.quedan)+')':'Avisar de actualización';
         estado.textContent='Actualización '+r.actualizacionId+': enviados '+num(r.enviados)+' de '+num(r.totalElegibles)+' elegibles (ya notificados: '+num(r.yaNotificados)+')'+(r.fallidos?'. Fallidos: '+num(r.fallidos):'')+(r.lleno?'. Se acabó el cupo de hoy: sigue mañana con el mismo aviso':'')+(r.quedan?'. Quedan: '+num(r.quedan):'. Todos notificados')+'.';
       },function(x){
@@ -160,7 +171,15 @@
       c.append(el('h3',{texto:'Actualizaciones enviadas'}));
       var ul=el('ul',{class:'act-hist'}),tit={};d.libros.forEach(function(l){tit[l.slug]=l.titulo.split(',')[0];});
       d.actualizaciones.slice(0,12).forEach(function(a){
-        ul.append(el('li',null,el('b',{texto:(tit[a.slug]||a.slug)+' · '+a.fecha}),' — ',a.donde,' (notificados: '+num(a.notificados)+', último envío: '+cuando(a.actualizado)+')'));
+        var bReanudar=el('button',{type:'button',class:'reanudar',texto:'Reanudar'});
+        bReanudar.addEventListener('click',function(){
+          sel.value=a.slug;inpFecha.value=a.fecha||'';inpDonde.value=a.donde||'';inpResumen.value=a.resumen||'';inpBoe.value=a.enlaceBoe||'';
+          actId=a.id;reanudar=true;seguro=false;btnNuevo.hidden=false;err.textContent='';
+          btn.textContent='Reanudar aviso';
+          estado.textContent='Reanudando aviso '+a.id+' (solo se enviará a quienes falten).';
+          form.scrollIntoView({behavior:'smooth',block:'nearest'});btn.focus({preventScroll:true});
+        });
+        ul.append(el('li',null,el('span',null,el('b',{texto:(tit[a.slug]||a.slug)+' · '+a.fecha}),' — ',a.donde,' (notificados: '+num(a.notificados)+', último envío: '+cuando(a.actualizado)+')'),bReanudar));
       });
       c.append(ul);
     }

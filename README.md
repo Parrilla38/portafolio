@@ -60,8 +60,12 @@ Las 3 piden `BLOB_READ_WRITE_TOKEN` en el entorno. Lo normal es avisar desde `/p
 | `PANEL_CLAVE` | Clave para entrar: 32 caracteres al azar. Al cambiarla se cierran las sesiones |
 | `METRICAS_TOKEN` | Clave de Vercel limitada a este proyecto y con caducidad. Ojo: también puede modificarlo |
 | `METRICAS_EQUIPO`, `METRICAS_PROYECTO` | Identificadores de Vercel |
+| `CRON_SECRET` | Secreto aleatorio largo (16 caracteres o más) que Vercel envía como `Authorization: Bearer <CRON_SECRET>` al cron diario `/api/vigilar-boe`. Sin él, el endpoint devuelve 503 |
+| `AVISO_BOE_CORREO` | Opcional: correo destinatario de los avisos automáticos del vigilante del BOE (por defecto `parrilla38apps@gmail.com`) |
 
-Visitas y clics salen de una consulta de Vercel sin documentar (`/v2/observability/query`): si cambia, esa parte lo dice y el resto sigue. Antes de publicar, `/api/panel`, `/api/baja`, `/api/opinion` y `/api/opiniones` van al límite por IP del cortafuegos. Al poner una ley a la venta, rellena `resumen` y `aLaVentaDesde` en el catálogo.
+Visitas y clics salen de una consulta de Vercel sin documentar (`/v2/observability/query`): si cambia, esa parte lo dice y el resto sigue. Antes de publicar, `/api/panel`, `/api/baja`, `/api/opinion`, `/api/opiniones` y `/api/vigilar-boe` van al límite por IP del cortafuegos de Vercel (recomendado en `/api/vigilar-boe`: 10 peticiones por minuto por IP). Al poner una ley a la venta, rellena `resumen`, `aLaVentaDesde` y `boe` en el catálogo.
+
+Desde `/panel` también puedes lanzar avisos de actualización a compradores de los últimos 365 días (con reanudación por tandas sin duplicados desde el historial) y comprobar manualmente el estado del vigilante del BOE.
 
 ## Opiniones
 

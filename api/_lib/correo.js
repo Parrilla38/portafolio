@@ -51,14 +51,25 @@ ${p(`Cuesta <b>${precio}</b>, un solo pago, y es tuyo para siempre.`)}
   return { asunto: `Ya está a la venta: ${libro.titulo}`, texto, html };
 }
 
-const ENLACE_BOE = /^https:\/\/www\.boe\.es\/\S+$/;
+const CONTROL_O_HTML = /[\u0000-\u001f\u007f<>"]/;
+
+/** Valida estrictamente un enlace oficial del BOE con new URL(), o devuelve null si no es válido. */
+export function limpiarEnlaceBoe(valor) {
+  if (typeof valor !== 'string') return null;
+  const s = valor.trim();
+  if (!s || s.length > 400 || CONTROL_O_HTML.test(s) || /\s/.test(s)) return null;
+  let u;
+  try { u = new URL(s); } catch { return null; }
+  if (u.protocol !== 'https:' || u.hostname !== 'www.boe.es' || u.username || u.password || u.port || u.pathname.length <= 1) return null;
+  return u.href;
+}
 
 /** Aviso a compradores cuando se actualiza un libro durante su año de actualizaciones incluidas. */
 export function correoDeActualizacion({ libro, fecha, donde, resumen, enlaceBoe = '', base, pedidoId, clave, codigoBaja }) {
   const nombre = libro.nombre ?? libro.titulo;
   const enlace = `${base}/gracias?pedido=${encodeURIComponent(pedidoId)}&clave=${encodeURIComponent(clave)}`;
   const fuera = `${base}/baja?a=${encodeURIComponent(codigoBaja)}`;
-  const boe = typeof enlaceBoe === 'string' && ENLACE_BOE.test(enlaceBoe) ? enlaceBoe : '';
+  const boe = limpiarEnlaceBoe(enlaceBoe) ?? '';
   const texto = [
     'Hola:', '',
     `Hemos actualizado tu libro «${nombre}» (${fecha}).`, '',

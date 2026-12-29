@@ -272,4 +272,5 @@ details.codigo{border:0;margin:0 0 10px}.codigo summary{font:700 1rem/1.3 var(--
   .pasos-act .num-act{grid-row:auto;width:46px;height:46px;font-size:1.45rem}
   .pasos-act h3{font-size:1.32rem}
   .pasos-act p{grid-column:auto}
+  .pie-act{max-width:none}
 }

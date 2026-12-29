@@ -12,10 +12,11 @@ import {
   vigilarBoe,
 } from '../api/_lib/boe.js';
 import { LIBROS, VERSION_CONDICIONES } from '../api/_lib/catalogo.js';
-import { correoDeActualizacion, correoDeCambioBoe, correoDeCompra } from '../api/_lib/correo.js';
+import { correoDeActualizacion, correoDeCambioBoe, correoDeCompra, limpiarEnlaceBoe } from '../api/_lib/correo.js';
 import {
   VENTANA_ACTUALIZACIONES_MS,
   baja,
+  bajaGet,
   codigoDeBaja,
   codigoDeBajaActualizacion,
   ordenPanel,
@@ -62,7 +63,7 @@ function montarPanel({ sesiones = [sesionCompra()], env = ENV, ahora = () => AHO
   let avisos = [
     { archivo: `avisos/${'a'.repeat(40)}.json`, correo: 'ana@example.com', leyes: ['regimen-local'], ref: 'web', fecha: '2026-12-28T10:00:00Z' },
   ];
-  const correos = [], esperas = [], peticionesBoe = [];
+  const correos = [], esperas = [], peticionesBoe = [], stripeListArgs = [], listarJsonPrefijos = [], listarNombresPrefijos = [];
   let versionN = 0;
 
   return {
@@ -70,6 +71,9 @@ function montarPanel({ sesiones = [sesionCompra()], env = ENV, ahora = () => AHO
     correos,
     esperas,
     peticionesBoe,
+    stripeListArgs,
+    listarJsonPrefijos,
+    listarNombresPrefijos,
     avisos: () => avisos,
     d: {
       env,
@@ -77,7 +81,8 @@ function montarPanel({ sesiones = [sesionCompra()], env = ENV, ahora = () => AHO
       stripe: () => ({
         checkout: {
           sessions: {
-            list: async function* () {
+            list: async function* (args) {
+              stripeListArgs.push(args);
               // Simula paginación entregando sesiones en varios pasos
               for (const s of sesiones) yield s;
             },
@@ -102,10 +107,16 @@ function montarPanel({ sesiones = [sesionCompra()], env = ENV, ahora = () => AHO
         }
         avisos = avisos.map((x) => (x.archivo === a ? { ...datos, archivo: a } : x));
       },
-      listarJson: async (prefijo) =>
-        [...caja]
+      listarNombres: async (prefijo) => {
+        listarNombresPrefijos.push(prefijo);
+        return [...caja.keys()].filter((a) => a.startsWith(prefijo));
+      },
+      listarJson: async (prefijo) => {
+        listarJsonPrefijos.push(prefijo);
+        return [...caja]
           .filter(([a]) => a.startsWith(prefijo))
-          .map(([archivo, { datos }]) => ({ archivo, datos: structuredClone(datos) })),
+          .map(([archivo, { datos }]) => ({ archivo, datos: structuredClone(datos) }));
+      },
       enviarCorreo: async (c) => { correos.push(c); },
       esperar: async (ms) => { esperas.push(ms); },
       pedir: async (url) => {
@@ -565,4 +576,130 @@ test('vigilar-boe endpoint y orden comprobar-boe: autorización estricta por CRO
   const manual = await ordenPanel(m.d)(orden({ orden: 'comprobar-boe' }));
   assert.equal(manual.status, 200);
   assert.equal((await manual.json()).boe.leyes.length, 6);
+});
+
+// 6. Correcciones de auditoría: reanudación al día siguiente, GET /api/baja, CRON_SECRET corto, enlaceBoe con new URL(), Stripe status:complete, listarNombres sin N+1 y presupuesto BOE
+test('auditoría: reanudación al día siguiente con actualizacionId explícito, sin duplicados y metadatos completos en GET /api/panel', async () => {
+  const sesiones = Array.from({ length: 42 }, (_, i) =>
+    sesionCompra({
+      id: `cs_live_dia${String(i).padStart(11, '0')}`,
+      customer_details: { email: `op${i}@example.com`, name: `Opositor ${i}` },
+    }),
+  );
+  // Añade una sesión con latest_charge sin expandir para verificar defensa en profundidad
+  sesiones.push(sesionCompra({ id: 'cs_live_sin_expand001', customer_details: { email: 'sinexpand@example.com', name: 'Sin Expandir' }, payment_intent: 'pi_sin_expandir' }));
+
+  let reloj = AHORA;
+  const m = montarPanel({ sesiones, ahora: () => reloj });
+  await m.d.crearJson(`bajas-actualizaciones/${personaDe('op0@example.com', ENV)}.json`, { fecha: '2026-12-29T00:00:00Z' });
+
+  // Día 1: primera tanda (40 de 41 elegibles porque op0 está dado de baja y sin_expand se descarta)
+  const r1 = await (await ordenPanel(m.d)(orden({
+    orden: 'avisar-actualizacion',
+    slug: 'constitucion',
+    fecha: '30 de diciembre de 2026',
+    donde: 'Art. 49 y pág. 112',
+    resumen: 'Actualización del artículo 49.',
+    enlaceBoe: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3099',
+  }))).json();
+  assert.equal(r1.enviados, 40);
+  assert.equal(r1.quedan, 1);
+  assert.equal(r1.totalElegibles, 41);
+
+  // Verifica status: 'complete' en Stripe y listarNombres sin N+1 para bajas-actualizaciones/
+  assert.equal(m.stripeListArgs[0].status, 'complete');
+  assert.deepEqual(m.stripeListArgs[0].expand, ['data.payment_intent.latest_charge']);
+  assert.ok(m.listarNombresPrefijos.includes('bajas-actualizaciones/'));
+  assert.ok(!m.listarJsonPrefijos.includes('bajas-actualizaciones/'));
+  assert.ok(!m.correos.some((c) => c.para === 'sinexpand@example.com'));
+
+  // GET /api/panel devuelve todos los metadatos para reanudar sin PII ni hashes
+  const panelTexto = await (await verPanel(m.d)(ver())).text();
+  assert.doesNotMatch(panelTexto, /@example\.com|cs_live_/);
+  const actPanel = JSON.parse(panelTexto).actualizaciones[0];
+  assert.equal(actPanel.id, r1.actualizacionId);
+  assert.equal(actPanel.slug, 'constitucion');
+  assert.equal(actPanel.fecha, '30 de diciembre de 2026');
+  assert.equal(actPanel.donde, 'Art. 49 y pág. 112');
+  assert.equal(actPanel.resumen, 'Actualización del artículo 49.');
+  assert.equal(actPanel.enlaceBoe, 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3099');
+  assert.equal(actPanel.notificados, 40);
+
+  // Día 2 (24 horas después): reanudación explícita con actPanel.id envía solo el 1 comprador que faltaba, 0 duplicados
+  reloj = AHORA + 86400 * 1000;
+  const r2 = await (await ordenPanel(m.d)(orden({
+    orden: 'avisar-actualizacion',
+    actualizacionId: actPanel.id,
+    slug: actPanel.slug,
+    fecha: actPanel.fecha,
+    donde: actPanel.donde,
+    resumen: actPanel.resumen,
+    enlaceBoe: actPanel.enlaceBoe,
+  }))).json();
+  assert.equal(r2.actualizacionId, actPanel.id);
+  assert.equal(r2.enviados, 1);
+  assert.equal(r2.quedan, 0);
+  assert.equal(r2.yaNotificados, 41);
+  assert.equal(m.correos.length, 41);
+  assert.equal(new Set(m.correos.map((c) => c.para)).size, 41);
+
+  // Panel cliente incluye botón Reanudar y Empezar aviso nuevo
+  const panelJs = readFileSync(new URL('../panel.js', import.meta.url), 'utf8');
+  assert.match(panelJs, /texto:'Reanudar'/);
+  assert.match(panelJs, /texto:'Empezar aviso nuevo'/);
+});
+
+test('auditoría: GET /api/baja redirige 302 a /baja sin mutar estado y CRON_SECRET corto devuelve 503', async () => {
+  const codigoAct = codigoDeBajaActualizacion(personaDe('ana@example.com', ENV), ENV);
+  const rAct = bajaGet(new Request(`https://tienda.test/api/baja?a=${codigoAct}`, { method: 'GET' }));
+  assert.equal(rAct.status, 302);
+  assert.equal(rAct.headers.get('location'), `/baja?a=${codigoAct}`);
+  assert.equal(rAct.headers.get('cache-control'), 'private, no-store');
+
+  const rMal = bajaGet(new Request('https://tienda.test/api/baja?a=https://evil.test', { method: 'GET' }));
+  assert.equal(rMal.status, 302);
+  assert.equal(rMal.headers.get('location'), '/baja');
+
+  const m = montarPanel();
+  for (const corto of ['', '123456789012345', 'corto']) {
+    const r = await rutaVigilarBoe({ ...m.d, env: { ...ENV, CRON_SECRET: corto } })(
+      new Request('https://tienda.test/api/vigilar-boe', { headers: { authorization: `Bearer ${corto}` } }),
+    );
+    assert.equal(r.status, 503, corto);
+  }
+
+  // Presupuesto global de tiempo en vigilarBoe: corta limpiamente y guarda estado
+  const resTiempo = await vigilarBoe({ ...m.d, presupuestoMs: -1 }, { base: 'https://www.parrillaopos.es' });
+  assert.equal(resTiempo.errores[0].fase, 'tiempo');
+  assert.ok(m.caja.has(ESTADO_BOE));
+});
+
+test('auditoría: validación estricta de enlaceBoe con new URL() rechaza casos peligrosos', async () => {
+  assert.equal(limpiarEnlaceBoe('https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3099'), 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3099');
+  const invalidos = [
+    'https://www.boe.es/',
+    'https://www.boe.es',
+    'http://www.boe.es/buscar/act.php?id=BOE-A-1978-31229',
+    'https://user:pass@www.boe.es/buscar/act.php?id=BOE-A-1978-31229',
+    'https://www.boe.es:8443/buscar/act.php?id=BOE-A-1978-31229',
+    'https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229\nX',
+    'https://www.boe.es/buscar/act.php?id="x"',
+    'https://www.boe.es/buscar/act.php?id=<script>',
+    'https://www.boe.es.evil.test/buscar/act.php?id=BOE-A-1978-31229',
+    'javascript:alert(1)',
+  ];
+  const m = montarPanel();
+  for (const enlaceBoe of invalidos) {
+    assert.equal(limpiarEnlaceBoe(enlaceBoe), null, enlaceBoe);
+    const r = await ordenPanel(m.d)(orden({
+      orden: 'avisar-actualizacion',
+      slug: 'constitucion',
+      fecha: '30/12/2026',
+      donde: 'Art. 1',
+      resumen: 'Cambio válido.',
+      enlaceBoe,
+    }));
+    assert.equal(r.status, 400, enlaceBoe);
+  }
+  assert.equal(m.correos.length, 0);
 });

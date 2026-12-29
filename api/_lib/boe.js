@@ -5,7 +5,8 @@ import { baseDe, json } from './rutas.js';
 
 export const ESTADO_BOE = 'vigilante-boe/estado.json';
 const API_BOE = 'https://www.boe.es/datosabiertos/api/legislacion-consolidada/id';
-const TIMEOUT_BOE = 15000;
+const TIMEOUT_BOE = 8000;
+const PRESUPUESTO_BOE_MS = 45000;
 const DESTINO_BOE = 'parrilla38apps@gmail.com';
 const PRIVADO = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
 const MODIFICADORA = /MODIFICA|DEROGA|AÑADE|REFORMA|SUSTITUYE|DECLARA|ACTUALIZA/i;
@@ -140,10 +141,15 @@ export async function vigilarBoe(d, { base = 'https://www.parrillaopos.es' } = {
   };
   const vigiladas = leyesVigiladas();
   const destino = env.AVISO_BOE_CORREO || DESTINO_BOE;
+  const limite = Date.now() + (d.presupuestoMs ?? PRESUPUESTO_BOE_MS);
   let inicializadas = 0;
   const cambios = [], errores = [];
 
   for (const { boeId, libros } of vigiladas) {
+    if (Date.now() > limite) {
+      errores.push({ boeId, fase: 'tiempo', error: 'Presupuesto de tiempo agotado' });
+      break;
+    }
     let meta;
     try {
       meta = await consultarMetadatosBoe(boeId, pedir);
@@ -215,7 +221,7 @@ export async function vigilarBoe(d, { base = 'https://www.parrillaopos.es' } = {
 /** GET/POST /api/vigilar-boe: endpoint para Vercel Cron con autorización estricta por CRON_SECRET. */
 export const rutaVigilarBoe = (d) => async (peticion) => {
   const secreto = d.env?.CRON_SECRET;
-  if (typeof secreto !== 'string' || !secreto.length) return json({ error: 'Vigilante no configurado.' }, 503, PRIVADO);
+  if (typeof secreto !== 'string' || secreto.length < 16) return json({ error: 'Vigilante no configurado.' }, 503, PRIVADO);
   const auth = peticion.headers.get('authorization') ?? '';
   const m = /^Bearer\s+(.+)$/.exec(auth);
   if (!m || !iguales(m[1], secreto)) return json({ error: 'No autorizado.' }, 401, PRIVADO);

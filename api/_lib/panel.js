@@ -3,7 +3,7 @@ import { claveDe } from './acceso.js';
 import { claveDeSalida, limpiarCorreo } from './avisos.js';
 import { estadoBoeDelPanel, vigilarBoe } from './boe.js';
 import { EN_CAMINO, LIBROS, libroConLey, libroDe } from './catalogo.js';
-import { correoDeActualizacion, correoDeSalida } from './correo.js';
+import { correoDeActualizacion, correoDeSalida, limpiarEnlaceBoe } from './correo.js';
 import { diaDe, listaDeDias, resumenDeEspera, ventasDe, visitasYClics } from './metricas.js';
 import { MOTIVOS, decidirOpinion, opinionesDelPanel } from './opiniones.js';
 import { juzgar } from './pedido.js';
@@ -17,7 +17,6 @@ const ACTUALIZACIONES = 'actualizaciones/';
 const BAJAS_ACT = 'bajas-actualizaciones/';
 export const VENTANA_ACTUALIZACIONES_MS = 365 * 86400 * 1000;
 const ID_ACTUALIZACION = /^[a-z0-9][a-z0-9-]{2,60}$/;
-const ENLACE_BOE = /^https:\/\/www\.boe\.es\/\S{1,400}$/;
 
 /** GET /api/panel?dias=7. Si una fuente falla, las demás se enseñan igual y se dice cuál falta. */
 export const verPanel = (d) => async (peticion) => {
@@ -163,17 +162,18 @@ const limpiaTexto = (v, min, max) => {
  * y si una persona compró el mismo libro varias veces conserva la compra válida más reciente.
  */
 export async function compradoresDeLibro(d, slug, ahora = (d.ahora ?? Date.now)()) {
-  const { env, stripe, listarJson } = d;
+  const { env, stripe, listarJson, listarNombres } = d;
   const corte = ahora - VENTANA_ACTUALIZACIONES_MS;
   const desdeSeg = Math.floor(corte / 1000);
   const porCorreo = new Map();
 
-  for await (const s of stripe().checkout.sessions.list({ created: { gte: desdeSeg }, limit: 100, expand: ['data.payment_intent.latest_charge'] })) {
+  for await (const s of stripe().checkout.sessions.list({ status: 'complete', created: { gte: desdeSeg }, limit: 100, expand: ['data.payment_intent.latest_charge'] })) {
     if (s.metadata?.tipo !== 'libro') continue;
     const p = juzgar(s, env);
     if (!p.ok) continue;
     const cargo = s.payment_intent?.latest_charge;
-    if (cargo && typeof cargo === 'object' && (cargo.refunded || cargo.disputed || (cargo.amount_refunded ?? 0) >= s.amount_total)) continue;
+    if (!cargo || typeof cargo !== 'object' || typeof cargo.refunded !== 'boolean') continue;
+    if (cargo.refunded || cargo.disputed || (cargo.amount_refunded ?? 0) >= s.amount_total) continue;
     if (!p.libros.some((l) => l.slug === slug)) continue;
     if (!(p.fecha >= corte)) continue;
     const correo = limpiarCorreo(s.customer_details?.email ?? '');
@@ -184,7 +184,8 @@ export async function compradoresDeLibro(d, slug, ahora = (d.ahora ?? Date.now)(
     }
   }
 
-  const bajas = new Set((await listarJson(BAJAS_ACT)).map(({ archivo }) => archivo.slice(BAJAS_ACT.length, -5)));
+  const archivosBajas = listarNombres ? await listarNombres(BAJAS_ACT) : (await listarJson(BAJAS_ACT)).map(({ archivo }) => archivo);
+  const bajas = new Set(archivosBajas.map((archivo) => archivo.slice(BAJAS_ACT.length, -5)));
   return [...porCorreo.values()].filter((c) => !bajas.has(c.personaHash));
 }
 
@@ -219,8 +220,9 @@ async function avisarActualizacion(d, datos, base) {
   if (!resumen) return no('Escribe un resumen breve del cambio.', 400);
   let enlaceBoe = '';
   if (datos?.enlaceBoe !== undefined && datos?.enlaceBoe !== null && datos?.enlaceBoe !== '') {
-    if (typeof datos.enlaceBoe !== 'string' || !ENLACE_BOE.test(datos.enlaceBoe.trim())) return no('El enlace del BOE debe empezar por https://www.boe.es/.', 400);
-    enlaceBoe = datos.enlaceBoe.trim();
+    const limpio = limpiarEnlaceBoe(datos.enlaceBoe);
+    if (!limpio) return no('El enlace del BOE debe ser una dirección oficial válida de https://www.boe.es/.', 400);
+    enlaceBoe = limpio;
   }
   let actualizacionId;
   if (datos?.actualizacionId !== undefined && datos?.actualizacionId !== null && datos?.actualizacionId !== '') {
@@ -290,6 +292,13 @@ export const personaDe = (correo, env) => createHmac('sha256', env.SECRETO_ENLAC
 export const codigoDeBaja = (id, env) => { if (!env.SECRETO_ENLACES) throw new Error('falta SECRETO_ENLACES'); return id + createHmac('sha256', env.SECRETO_ENLACES).update(JSON.stringify(['baja', id])).digest('hex').slice(0, 24); };
 /** Código firmado específico para darse de baja de avisos de actualización (no toca la lista de espera ni los enlaces de descarga). */
 export const codigoDeBajaActualizacion = (id, env) => { if (!env.SECRETO_ENLACES) throw new Error('falta SECRETO_ENLACES'); return `act-${id}${createHmac('sha256', env.SECRETO_ENLACES).update(JSON.stringify(['baja-act', id])).digest('hex').slice(0, 24)}`; };
+
+/** GET /api/baja: redirección 302 de solo lectura a /baja para clientes antiguos que abren List-Unsubscribe con GET. */
+export const bajaGet = (peticion) => {
+  const a = new URL(peticion.url).searchParams.get('a') ?? '';
+  const destino = /^(act-)?[0-9a-f]{64}$/.test(a) ? `/baja?a=${encodeURIComponent(a)}` : '/baja';
+  return new Response(null, { status: 302, headers: { Location: destino, ...PRIVADO } });
+};
 
 /** POST /api/baja?a=…: borra avisos de lista de espera o registra la baja de avisos de actualización. */
 export const baja = ({ env, leerAvisos, leerAviso, borrarAvisos, leerJson, crearJson }) => async (peticion) => {
