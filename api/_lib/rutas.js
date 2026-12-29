@@ -1,6 +1,7 @@
 import { claveDe, cookieDe, credencial } from './acceso.js';
 import { TEXTO_AVISO, archivoDeAviso, limpiarCorreo, limpiarLeyes } from './avisos.js';
 import { VERSION_CONDICIONES, compraDe, nombreDe } from './catalogo.js';
+import { apuntarCodigo, mirarCodigo, rebajado, regaloDe, reservarCodigo } from './codigos.js';
 import { correoDeCompra } from './correo.js';
 import { juzgar, leerPedido, libroPedido } from './pedido.js';
 import { ventaAbierta } from './venta.js';
@@ -22,7 +23,7 @@ export const MENSAJES = {
 export const venta = ({ env }) => async () => json({ abierta: ventaAbierta(env) }, 200, { 'Cache-Control': 'public, max-age=0, s-maxage=60' });
 
 /** POST /api/comprar: crea el pago y devuelve su dirección. */
-export const comprar = ({ env, stripe }) => async (peticion) => {
+export const comprar = ({ env, stripe, leerJson, guardarDeNuevo }) => async (peticion) => {
   if (!ventaAbierta(env)) return json({ error: 'La venta se abre muy pronto.' }, 503);
   let datos;
   try { datos = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
@@ -30,7 +31,16 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
   if (!compra) return json({ error: 'Ese libro no existe.' }, 404);
   if (datos.acepta !== true) return json({ error: `Marca la casilla para recibir ${compra.libros.length > 1 ? 'los libros' : 'el libro'} al momento.` }, 400);
   const base = baseDe(env, peticion);
-  const metadata = { tipo: 'libro', slug: compra.slug, precio: String(compra.precio), ref: typeof datos.ref === 'string' && REF.test(datos.ref) ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
+  let rebaja = null;
+  if (datos.codigo !== undefined && datos.codigo !== '') {
+    try { rebaja = await mirarCodigo(datos.codigo, { env, stripe: stripe(), leerJson }); } catch (e) {
+      console.error('código', e?.message ?? e);
+      return json({ error: 'No he podido comprobar tu código. Prueba otra vez en un momento.' }, 502);
+    }
+    if (!rebaja.ok) return json({ error: rebaja.error }, rebaja.estado);
+  }
+  const precio = rebaja ? rebajado(compra.precio) : compra.precio, conCodigo = rebaja ? `&codigo=${rebaja.codigo}` : '';
+  const metadata = { tipo: 'libro', slug: compra.slug, precio: String(precio), ...(rebaja ? { codigo: rebaja.codigo } : {}), ref: typeof datos.ref === 'string' && REF.test(datos.ref) ? datos.ref : 'web', condiciones: VERSION_CONDICIONES, entrega_inmediata: 'aceptada' };
   try {
     const sesion = await stripe().checkout.sessions.create({
       mode: 'payment',
@@ -40,15 +50,16 @@ export const comprar = ({ env, stripe }) => async (peticion) => {
       adaptive_pricing: { enabled: false },
       // Vende Parrilla_Opos, no Stripe por su cuenta: así no depende de cómo esté puesto en el panel.
       managed_payments: { enabled: false },
-      line_items: [{ quantity: 1, price_data: { currency: compra.moneda, unit_amount: compra.precio, product_data: { name: compra.titulo, description: compra.descripcion } } }],
+      line_items: [{ quantity: 1, price_data: { currency: compra.moneda, unit_amount: precio, product_data: { name: compra.titulo, description: rebaja ? `${compra.descripcion} Precio con tu código de descuento.` : compra.descripcion } } }],
       name_collection: { individual: { enabled: true, optional: false } },
       branding_settings: { display_name: 'Parrilla_Opos', background_color: '#FFFDF6', button_color: '#00C853', border_style: 'rounded' },
       custom_text: { submit: { message: `Precio final, IVA incluido. ${compra.libros.length > 1 ? 'Los' : 'Lo'} descargas nada más pagar. [Condiciones](${base}/condiciones)` } },
       metadata,
       payment_intent_data: { description: compra.titulo, statement_descriptor_suffix: 'PARRILLAOPOS', metadata },
       success_url: `${base}/gracias?pedido={CHECKOUT_SESSION_ID}`,
-      cancel_url: esPack ? `${base}/?ref=${metadata.ref}&libros=${compra.libros.map((l) => l.slug).join(',')}#pack` : `${base}/${compra.slug}?ref=${metadata.ref}`,
+      cancel_url: esPack ? `${base}/?ref=${metadata.ref}&libros=${compra.libros.map((l) => l.slug).join(',')}${conCodigo}#pack` : `${base}/${compra.slug}?ref=${metadata.ref}${conCodigo}`,
     });
+    if (rebaja && !(await reservarCodigo(rebaja, sesion.id, { stripe: stripe(), guardarDeNuevo }))) return json({ error: 'No he podido aplicar tu código. Prueba otra vez en un momento.' }, 409);
     return json({ url: sesion.url }, 200, { 'Set-Cookie': cookieDe(sesion.id, env) });
   } catch (e) {
     console.error('comprar', e?.code ?? '', e?.message ?? e);
@@ -79,11 +90,14 @@ export const avisar = ({ env, guardarAviso }) => async (peticion) => {
 };
 
 /** GET /api/pedido?pedido=…: lo que enseña la página de gracias. */
-export const pedido = ({ env, stripe }) => async (peticion) => {
+export const pedido = ({ env, stripe, leerJson, crearJson, topeNota = 3000 }) => async (peticion) => {
   try {
     const p = await leerPedido(stripe(), credencial(peticion, env), env);
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
-    return json({ titulo: nombreDe(p.libros), correo: p.comprador.correo, pedido: p.comprador.pedido, libros: p.libros.map(({ slug, titulo }) => ({ slug, titulo })) });
+    let regalo = regaloDe(p, env);
+    // Un código que no se ha podido apuntar no se enseña: no serviría. Los libros se entregan igual.
+    if (regalo) try { await conTope(apuntarCodigo(p, regalo.codigo, { leerJson, crearJson }), topeNota); } catch (e) { console.error('apuntar código', e?.message ?? e); regalo = null; }
+    return json({ ...(regalo ? { regalo } : {}), titulo: nombreDe(p.libros), correo: p.comprador.correo, pedido: p.comprador.pedido, libros: p.libros.map(({ slug, titulo }) => ({ slug, titulo })) });
   } catch (e) {
     console.error('pedido', e?.message ?? e);
     return json({ error: 'No he podido comprobar el pedido. Recarga en un momento.' }, 502);
@@ -121,7 +135,7 @@ export const descarga = ({ env, stripe, leerLibro, personalizar, leerJson, crear
 };
 
 /** POST /api/stripe-webhook: al confirmarse el pago, manda el enlace por correo. */
-export const webhook = ({ env, stripe, enviarCorreo }) => async (peticion) => {
+export const webhook = ({ env, stripe, enviarCorreo, leerJson, crearJson }) => async (peticion) => {
   let evento;
   try {
     evento = await stripe().webhooks.constructEventAsync(await peticion.text(), peticion.headers.get('stripe-signature') ?? '', env.STRIPE_WEBHOOK_SECRET ?? '');
@@ -134,8 +148,10 @@ export const webhook = ({ env, stripe, enviarCorreo }) => async (peticion) => {
   const para = evento.data.object.customer_details?.email;
   if (!p.ok || !para) return json({ recibido: true });
   try {
-    const c = correoDeCompra(p, { base: baseDe(env, peticion), clave: claveDe(p.id, env) });
+    const regalo = regaloDe(p, env), c = correoDeCompra(p, { base: baseDe(env, peticion), clave: claveDe(p.id, env), regalo });
     await enviarCorreo({ para, asunto: c.asunto, texto: c.texto, html: c.html, clave: `libro-${p.id}` }, env);
+    // Después del correo: los libros van primero. Si falla, Stripe repite el aviso y Resend no manda el correo 2 veces.
+    if (regalo) await apuntarCodigo(p, regalo.codigo, { leerJson, crearJson });
   } catch (e) {
     console.error('correo', e?.message ?? e);
     return json({ error: 'El correo no ha salido.' }, 500); // Stripe lo reintenta

@@ -19,6 +19,13 @@
   // Dentro de la web, la visita conserva de dónde venía
   if(REF!=='web')document.querySelectorAll('a[href^="/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref',REF);a.href=u.pathname+u.search+u.hash;});
 
+  // Quien llega con su código lo encuentra ya puesto, también al pasar a la ficha de un libro
+  var CODIGO=(new URLSearchParams(location.search).get('codigo')||'').slice(0,40);
+  if(CODIGO){
+    document.querySelectorAll('[name=codigo]').forEach(function(c){c.value=CODIGO;c.closest('details').open=true;});
+    document.querySelectorAll('a[href^="/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('codigo',CODIGO);a.href=u.pathname+u.search+u.hash;});
+  }
+
   // ¿Está abierta la venta? Lo decide el servidor
   fetch('/api/venta').then(function(r){return r.json();}).then(function(v){
     document.documentElement.dataset.venta=v.abierta?'abierta':'cerrada';
@@ -27,13 +34,14 @@
   // El pago, igual para un libro que para un pack. `que` dice qué se compra, o nada si aún falta elegir
   function pago(forma,que,clic){
     var acepta=forma.elements.acepta,caja=acepta.closest('.acepto'),boton=forma.querySelector('[type=submit]'),aviso=forma.querySelector('.aviso'),rotulo=boton.textContent;
+    forma.elements.codigo.addEventListener('input',function(){aviso.textContent='';});
     acepta.addEventListener('change',function(){caja.classList.remove('falta');aviso.textContent='';});
     forma.addEventListener('submit',function(e){
       e.preventDefault();
       var pide=que();
       if(!pide){aviso.textContent='Marca al menos un libro.';forma.elements.libros[0].focus();return;}
       if(!acepta.checked){caja.classList.add('falta');aviso.textContent='Marca la casilla para poder '+(pide.slugs&&pide.slugs.length>1?'dártelos':'dártelo')+' al momento.';acepta.focus();return;}
-      boton.disabled=true;boton.textContent='Abriendo el pago…';aviso.textContent='';evento(clic(pide));pide.ref=REF;pide.acepta=true;
+      boton.disabled=true;boton.textContent='Abriendo el pago…';aviso.textContent='';evento(clic(pide));pide.ref=REF;pide.acepta=true;pide.codigo=forma.elements.codigo.value.trim();
       fetch('/api/comprar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pide)})
         .then(function(r){return r.json();})
         .then(function(d){if(!d.url)throw new Error(d.error||'');location.href=d.url;})
@@ -53,11 +61,13 @@
   var pack=document.querySelector('form[data-pack]');
   if(pack){
     var marcados=function(){return[].slice.call(pack.querySelectorAll('[name=libros]:checked')).map(function(c){return c.value;});};
+    // «64,90 €» en céntimos, y al revés sin decimales si no hacen falta
+    var centimos=function(li){return Number(li.querySelector('b').textContent.replace(/\D/g,''));},euros=function(c){return(c%100?(c/100).toFixed(2).replace('.',','):c/100)+' €';};
     var cuenta=function(){
       var n=marcados().length,dice=pack.querySelector('.elegido');
       pack.querySelectorAll('.tarifas li').forEach(function(li){li.classList.toggle('va',Number(li.getAttribute('data-n'))===n);});
       var li=pack.querySelector('.tarifas .va'),mas=pack.querySelector('.tarifas [data-n="'+(n+1)+'"]');
-      dice.textContent=!li?'Marca los libros que quieras.':(n===1?'Has marcado 1 libro: ':'Has marcado '+n+' libros: ')+li.querySelector('b').textContent+' en total.'+(mas?' Con uno más, '+mas.querySelector('b').textContent+'.':'');
+      dice.textContent=!li?'Marca los libros que quieras.':(n===1?'Has marcado 1 libro: ':'Has marcado '+n+' libros: ')+li.querySelector('b').textContent+' en total.'+(mas?' Añade otro por solo '+euros(centimos(mas)-centimos(li))+' más.':'');
     };
     (new URLSearchParams(location.search).get('libros')||'').split(',').forEach(function(s){pack.querySelectorAll('[name=libros]').forEach(function(c){if(c.value===s)c.checked=true;});});
     pack.addEventListener('change',function(e){if(e.target.name==='libros'){pack.querySelector('.aviso').textContent='';cuenta();}});

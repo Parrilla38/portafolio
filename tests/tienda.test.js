@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { PDFDocument } from 'pdf-lib';
 import Stripe from 'stripe';
-import { EN_CAMINO, LIBROS, PACK, compraDe } from '../api/_lib/catalogo.js';
+import { EN_CAMINO, LIBROS, PACK, compraDe, precioDe } from '../api/_lib/catalogo.js';
+import { DESCUENTO, codigoDe, limpiarCodigo, rebajado } from '../api/_lib/codigos.js';
 import { claveDe, cookieDe, credencial } from '../api/_lib/acceso.js';
 import { enviarCorreo } from '../api/_lib/correo.js';
 import { personalizar } from '../api/_lib/personalizar.js';
@@ -332,4 +333,83 @@ test('devoluciones: las 4 casillas de compra dicen lo mismo que las condiciones'
     const h = readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8');
     assert.match(h, /una vez comprados?, (pierdo el derecho a desistir y )?no se admiten devoluciones/i); assert.doesNotMatch(h, /puedo pedir que me devuelvan|si todavía no has descargado/i);
   }
+});
+test('precios: cada libro de más cuesta menos que el anterior, y desde el sexto 10 €', () => {
+  const total = [0, SUELTO, ...[2, 3, 4, 5, 6, 7, 12].map(precioDe)];
+  assert.deepEqual(total.slice(1), [2990, 4990, 6490, 7690, 8690, 9690, 10690, 15690]);
+  for (let n = 3; n <= 5; n++) assert.ok(total[n] - total[n - 1] < total[n - 1] - total[n - 2]);
+  for (const f of ['constitucion', 'ley-39-2015', 'trebep', 'index']) assert.match(readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8'), new RegExp(`segundo (libro )?te sale por ${(PACK[2] - SUELTO) / 100} € y el tercero por ${(PACK[3] - PACK[2]) / 100} €`));
+});
+
+// Código de descuento: un Stripe y un almacén de mentira que recuerdan lo que pasa.
+const TRES = Object.keys(LIBROS).join('+'), CODIGO = codigoDe(ID, ENV);
+const tres = (mas = {}) => sesion({ amount_total: PACK[3], created: Math.floor(Date.now() / 1000), metadata: { tipo: 'libro', slug: TRES, precio: String(PACK[3]) }, ...mas });
+function conCodigo(s = tres()) {
+  const m = montar({ s }), pagos = new Map([[ID, s]]), versiones = new Map(); let n = 0;
+  const checkout = { sessions: {
+    create: async (p) => { m.creadas.push(p); const id = `cs_test_nuevoPago000${++n}`; pagos.set(id, { id, status: 'open' }); return { id, url: `https://checkout.stripe.com/c/pay/${n}` }; },
+    retrieve: async (id) => { if (!pagos.has(id)) throw Object.assign(new Error('no'), { code: 'resource_missing' }); return pagos.get(id); },
+    expire: async (id) => { const p = pagos.get(id); if (p.status !== 'open') throw new Error('no está abierto'); p.status = 'expired'; },
+  } }, webhooks = m.d.stripe().webhooks;
+  m.d.stripe = () => ({ checkout, webhooks });
+  const crear = m.d.crearJson; m.d.crearJson = async (a, d) => { const si = await crear(a, d); if (si) versiones.set(a, 1); return si; };
+  m.d.leerJson = async (a) => (m.notas.has(a) ? { datos: m.notas.get(a), version: versiones.get(a) } : null);
+  m.d.guardarDeNuevo = async (a, d, v) => { if (versiones.get(a) !== v) throw new Error('ha cambiado'); m.notas.set(a, d); versiones.set(a, v + 1); };
+  return { ...m, pagos, compra: (mas = {}) => comprar(m.d)(post({ slug: 'trebep', acepta: true, codigo: CODIGO, ...mas })) };
+}
+const ganado = async (s) => { const m = conCodigo(s); await pedido(m.d)(de('pedido')); return m; };
+
+test('código: lo gana quien se lleva 3 libros o más, se ve al pagar y llega en el correo', async () => {
+  const m = conCodigo(), d = await (await pedido(m.d)(de('pedido'))).json();
+  assert.equal(d.regalo.codigo, CODIGO); assert.equal(d.regalo.porcentaje, 30);
+  assert.deepEqual(m.notas.get(`codigos/${CODIGO}.json`), { pedido: ID });
+  await webhook(m.d)(await aviso(evento(tres({ payment_intent: 'pi_1' }))));
+  for (const x of [m.correos[0].texto, m.correos[0].html]) { assert.ok(x.includes(CODIGO)); assert.match(x, /una sola vez, hasta el \d+ de/); }
+  for (const s of [pack(), sesion()]) {
+    const o = conCodigo(s); assert.equal((await (await pedido(o.d)(de('pedido'))).json()).regalo, undefined);
+    await webhook(o.d)(await aviso(evento({ ...s, payment_intent: 'pi_1' }))); assert.doesNotMatch(o.correos[0].texto, /PARRA-/); assert.equal(o.notas.size, 0);
+  }
+});
+test('código: baja un 30 % un libro o un pack, y ese pago entrega sus libros', async () => {
+  const m = await ganado(), r = await m.compra({ codigo: ` ${CODIGO.toLowerCase().replaceAll('-', ' ')} `, ref: 'tt' });
+  assert.equal(r.status, 200);
+  assert.equal(m.creadas[0].line_items[0].price_data.unit_amount, 2093);
+  assert.deepEqual([m.creadas[0].metadata.precio, m.creadas[0].metadata.codigo], ['2093', CODIGO]);
+  assert.equal(m.creadas[0].cancel_url, `https://tienda.test/trebep?ref=tt&codigo=${CODIGO}`);
+  const s = sesion({ amount_total: 2093, metadata: m.creadas[0].metadata });
+  assert.equal((await descarga(montar({ s }).d)(de('descarga'))).status, 200);
+  const o = await ganado(); await o.compra({ slug: undefined, slugs: ['trebep', 'constitucion'] });
+  assert.equal(o.creadas[0].line_items[0].price_data.unit_amount, rebajado(PACK[2]));
+  assert.match(o.creadas[0].cancel_url, new RegExp(`&codigo=${CODIGO}#pack$`));
+});
+test('código: vale una sola vez, y volver atrás no lo gasta', async () => {
+  const m = await ganado();
+  assert.equal((await m.compra()).status, 200); assert.equal((await m.compra()).status, 200);
+  assert.deepEqual([m.pagos.get('cs_test_nuevoPago0001').status, m.pagos.get('cs_test_nuevoPago0002').status], ['expired', 'open']); // nunca 2 abiertos
+  m.pagos.get('cs_test_nuevoPago0002').status = 'complete';
+  const r = await m.compra(); assert.equal(r.status, 400); assert.match((await r.json()).error, /ya se ha usado/); assert.equal(m.creadas.length, 2);
+});
+test('código: 2 peticiones a la vez no dejan 2 pagos abiertos', async () => {
+  const m = await ganado(), estados = (await Promise.all([m.compra(), m.compra(), m.compra()])).map((r) => r.status);
+  assert.equal(estados.filter((e) => e === 200).length, 1);
+  assert.equal([...m.pagos.values()].filter((p) => p.status === 'open').length, 1);
+});
+test('código: inventado, caducado, de un pedido devuelto o sin poder comprobarlo no abre el pago', async () => {
+  for (const codigo of ['PARRA-AAAAA-AAAAA', 'x', 7, null, ['PARRA'], '../../avisos/a', 'Ñ'.repeat(99)]) { const m = await ganado(); assert.equal((await m.compra({ codigo })).status, 400, String(codigo)); assert.equal(m.creadas.length, 0); }
+  const viejo = await ganado(tres({ created: Math.floor(Date.now() / 1000) - (DESCUENTO.dias + 1) * 86400 })), r = await viejo.compra();
+  assert.equal(r.status, 400); assert.match((await r.json()).error, /caducó/);
+  for (const pago of [{ latest_charge: { refunded: true } }, { latest_charge: { disputed: true, refunded: false } }, { metadata: { retirados: 'trebep' }, latest_charge: { refunded: false } }]) {
+    const m = await ganado(); m.pagos.set(ID, tres({ payment_intent: pago })); assert.equal((await m.compra()).status, 400); assert.equal(m.creadas.length, 0);
+  }
+  const caido = await ganado(); caido.d.leerJson = async () => { throw new Error('caído'); }; assert.equal((await caido.compra()).status, 502); assert.equal(caido.creadas.length, 0);
+  const cerca = await ganado(); assert.equal((await cerca.compra({ codigo: '' })).status, 200); assert.equal(cerca.creadas[0].line_items[0].price_data.unit_amount, SUELTO);
+});
+test('código: si no se puede apuntar, los libros se entregan igual y Stripe repite el aviso', async () => {
+  const m = conCodigo(); m.d.crearJson = async () => { throw new Error('caído'); };
+  const r = await pedido(m.d)(de('pedido')), d = await r.json(); assert.equal(r.status, 200); assert.equal(d.regalo, undefined); assert.equal(d.libros.length, 3);
+  assert.equal((await webhook(m.d)(await aviso(evento(tres({ payment_intent: 'pi_1' }))))).status, 500); assert.equal(m.correos.length, 1);
+});
+test('código: no se confunde al copiarlo y cambia con cada pedido', () => {
+  assert.match(CODIGO, /^PARRA-[A-HJKMNP-TV-Z2-9]{5}-[A-HJKMNP-TV-Z2-9]{5}$/);
+  assert.equal(limpiarCodigo(CODIGO.toLowerCase()), CODIGO); assert.notEqual(codigoDe('cs_test_otroPedido123', ENV), CODIGO);
 });

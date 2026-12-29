@@ -23,6 +23,8 @@
           });
           return b;
         }));
+        var g=r.d.regalo;
+        if(g){$('regalo-texto').textContent='Te has llevado '+libros.length+' libros, así que tienes un '+g.porcentaje+' % de descuento en otra compra, sea un libro o un pack.';$('regalo-codigo').textContent=g.codigo;$('regalo-hasta').textContent='Vale una sola vez, hasta el '+g.hasta+'. También va en tu correo.';$('regalo-usar').href='/?codigo='+encodeURIComponent(g.codigo)+'#pack';$('regalado').hidden=false;}
         $('bajar').hidden=false;$('nota').hidden=false;$('empieza').hidden=false;opinion(libros);
       }else if(r.d.motivo==='sin-pagar'&&intentos++<6){setTimeout(mira,2500);}
       else if(r.d.motivo==='otro-aparato')pinta('Mira tu correo',r.d.error);
