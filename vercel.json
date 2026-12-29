@@ -232,9 +232,18 @@
     "api/panel.js": {
       "maxDuration": 60
     },
+    "api/vigilar-boe.js": {
+      "maxDuration": 60
+    },
     "api/descarga.js": {
       "maxDuration": 300,
       "memory": 2048
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/vigilar-boe",
+      "schedule": "0 7 * * *"
+    }
+  ]
 }

@@ -42,4 +42,16 @@
 .caja details{margin-top:14px}.caja summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .opinion{padding:14px 0;border-top:1.5px solid #dcdacf}.opinion p{margin:4px 0;overflow-wrap:anywhere}.opinion .hacer{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .opinion button,.opinion select{min-height:44px;font:800 1rem/1 var(--t);border:2.5px solid var(--tinta);border-radius:10px;background:#fff;color:var(--tinta);padding:8px 12px;max-width:100%}.opinion .si{background:var(--marca)}
+.form-act{display:grid;gap:12px;margin-top:14px;max-width:640px}
+.form-act label{display:grid;gap:6px;font:800 .98rem/1.2 var(--t)}
+.form-act input,.form-act select,.form-act textarea{width:100%;min-height:46px;font:400 1rem/1.4 var(--x);color:var(--tinta);background:var(--papel);border:2.5px solid var(--tinta);border-radius:10px;padding:9px 12px}
+.form-act textarea{min-height:92px;resize:vertical}
+.form-act .acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.form-act .boton,.boe-cab .boton{width:auto;min-height:48px;font-size:1.05rem;padding:10px 18px}
+.boe-cab{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:10px}
+.boe-lista{list-style:none;margin-top:12px}
+.boe-lista li{padding:12px 0;border-top:1.5px solid #dcdacf;display:grid;gap:4px}
+.boe-lista a{font-weight:700;text-underline-offset:2px}
+.act-hist{list-style:none;margin-top:12px}
+.act-hist li{padding:10px 0;border-top:1.5px solid #dcdacf;font-size:.98rem;line-height:1.4}
 @media(max-width:480px){.cifras{grid-template-columns:1fr 1fr}.cifra{padding:12px}.cifra b{font-size:1.6rem}.rangos button{padding:8px 11px}.caja{padding:16px}}

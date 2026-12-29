@@ -11,6 +11,7 @@ export const LIBROS = {
     aLaVentaDesde: '2026-12-28T15:30:00+01:00', // El embudo del panel cuenta desde aquí
     archivo: 'libros/constitucion.pdf',
     descarga: 'La Constitución, planta por planta · Parrilla_Opos.pdf',
+    boe: ['BOE-A-1978-31229'],
   },
   'ley-39-2015': {
     slug: 'ley-39-2015',
@@ -22,6 +23,7 @@ export const LIBROS = {
     aLaVentaDesde: '2026-12-28T20:55:00+01:00',
     archivo: 'libros/ley-39-2015.pdf',
     descarga: 'La Ley 39-2015, parada a parada · Parrilla_Opos.pdf',
+    boe: ['BOE-A-2015-10565'],
   },
   'ley-40-2015': {
     slug: 'ley-40-2015',
@@ -33,6 +35,7 @@ export const LIBROS = {
     aLaVentaDesde: '2026-12-29T17:45:00+01:00',
     archivo: 'libros/ley-40-2015.pdf',
     descarga: 'La Ley 40-2015, puerta a puerta · Parrilla_Opos.pdf',
+    boe: ['BOE-A-2015-10566'],
   },
   trebep: {
     slug: 'trebep',
@@ -44,6 +47,7 @@ export const LIBROS = {
     aLaVentaDesde: '2026-12-29T12:20:00+01:00',
     archivo: 'libros/trebep.pdf',
     descarga: 'El TREBEP, cajón a cajón · Parrilla_Opos.pdf',
+    boe: ['BOE-A-2015-11719'],
   },
   igualdad: {
     slug: 'igualdad',
@@ -55,6 +59,7 @@ export const LIBROS = {
     aLaVentaDesde: '2026-12-29T20:07:00+01:00',
     archivo: 'libros/igualdad.pdf',
     descarga: 'Igualdad y Violencia de Género, calle a calle · Parrilla_Opos.pdf',
+    boe: ['BOE-A-2007-6115', 'BOE-A-2004-21760'],
     espera: ['igualdad', 'violencia-de-genero'], // Se podía pedir aviso de cada ley por separado
   },
 };
@@ -73,7 +78,7 @@ export const EN_CAMINO = {
 };
 
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
-export const VERSION_CONDICIONES = '2026-12-29-codigos';
+export const VERSION_CONDICIONES = '2026-12-29-actualizaciones';
 /** El libro que trae la ley de la que se pidió aviso; si aún no está, la misma ley. */
 export const libroConLey = (ley) => Object.values(LIBROS).find((l) => l.espera?.includes(ley))?.slug ?? ley;
 export const libroDe = (slug) => (typeof slug === 'string' && Object.hasOwn(LIBROS, slug) ? LIBROS[slug] : null);

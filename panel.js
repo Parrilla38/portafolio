@@ -103,6 +103,98 @@
     });
     return c;
   }
+  function actualizaciones(d){
+    var c=caja('Avisar de actualización a compradores','Envía un correo a quienes compraron ese libro en el último año (365 días), por tandas de 40 sin duplicar. Solo se guardan identificadores cifrados, nunca correos.');
+    var form=el('form',{class:'form-act',novalidate:''});
+    var sel=el('select',{name:'slug'});
+    d.libros.forEach(function(l){sel.append(el('option',{value:l.slug,texto:l.titulo.split(',')[0]}));});
+    var hoy=new Date().toLocaleDateString('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long',year:'numeric'});
+    var inpFecha=el('input',{type:'text',name:'fecha',value:hoy,maxlength:'40',required:''});
+    var inpDonde=el('input',{type:'text',name:'donde',placeholder:'Ej. Art. 49 y páginas 112-115',maxlength:'200',required:''});
+    var inpResumen=el('textarea',{name:'resumen',placeholder:'Resumen breve de lo que cambia en la ley y en el libro',maxlength:'1200',required:''});
+    var inpBoe=el('input',{type:'url',name:'enlaceBoe',placeholder:'https://www.boe.es/diario_boe/txt.php?id=BOE-A-...',maxlength:'400'});
+    var btn=el('button',{class:'boton',type:'submit',texto:'Avisar de actualización'}),estado=el('p',{class:'pie',role:'status'}),err=el('p',{class:'falla',role:'alert'});
+    var seguro=false,actId='',reanudar=false;
+    function reiniciar(){seguro=false;actId='';reanudar=false;btn.textContent='Avisar de actualización';}
+    [sel,inpFecha,inpDonde,inpResumen,inpBoe].forEach(function(x){x.addEventListener('input',function(){err.textContent='';reiniciar();});});
+    form.append(
+      el('label',null,'Libro',sel),
+      el('label',null,'Fecha de la actualización',inpFecha),
+      el('label',null,'Dónde está el cambio (artículo y página)',inpDonde),
+      el('label',null,'Resumen del cambio',inpResumen),
+      el('label',null,'Enlace oficial al BOE (opcional)',inpBoe),
+      el('div',{class:'acciones'},btn),
+      estado,err
+    );
+    form.addEventListener('submit',function(e){
+      e.preventDefault();err.textContent='';
+      var slug=sel.value,fecha=inpFecha.value.trim(),donde=inpDonde.value.trim(),resumen=inpResumen.value.trim(),enlaceBoe=inpBoe.value.trim();
+      if(fecha.length<3){err.textContent='Indica la fecha de la actualización.';inpFecha.focus();return;}
+      if(donde.length<3){err.textContent='Indica dónde está el cambio (artículo y página).';inpDonde.focus();return;}
+      if(resumen.length<5){err.textContent='Escribe un resumen breve del cambio.';inpResumen.focus();return;}
+      if(enlaceBoe&&!/^https:\/\/www\.boe\.es\//.test(enlaceBoe)){err.textContent='El enlace del BOE debe empezar por https://www.boe.es/.';inpBoe.focus();return;}
+      if(!seguro){
+        seguro=true;
+        btn.textContent=reanudar?'Sí, enviar la siguiente tanda':'Sí, enviar aviso a compradores';
+        estado.textContent='Pulsa otra vez para enviar el correo a compradores de los últimos 365 días'+(actId?' (reanudando '+actId+')':'')+'.';
+        return;
+      }
+      btn.disabled=true;btn.textContent='Enviando…';estado.textContent='Consultando compradores y enviando correos…';
+      var carga={orden:'avisar-actualizacion',slug:slug,fecha:fecha,donde:donde,resumen:resumen};
+      if(enlaceBoe)carga.enlaceBoe=enlaceBoe;
+      if(actId)carga.actualizacionId=actId;
+      pide(carga).then(function(r){
+        btn.disabled=false;seguro=false;
+        actId=r.quedan?r.actualizacionId:'';
+        reanudar=Boolean(r.quedan);
+        btn.textContent=r.quedan?'Seguir con los que quedan ('+num(r.quedan)+')':'Avisar de actualización';
+        estado.textContent='Actualización '+r.actualizacionId+': enviados '+num(r.enviados)+' de '+num(r.totalElegibles)+' elegibles (ya notificados: '+num(r.yaNotificados)+')'+(r.fallidos?'. Fallidos: '+num(r.fallidos):'')+(r.lleno?'. Se acabó el cupo de hoy: sigue mañana con el mismo aviso':'')+(r.quedan?'. Quedan: '+num(r.quedan):'. Todos notificados')+'.';
+      },function(x){
+        btn.disabled=false;seguro=false;btn.textContent=reanudar?'Seguir con los que quedan':'Avisar de actualización';
+        err.textContent=x.message;
+      });
+    });
+    c.append(form);
+    if(d.actualizaciones===null){falla(c,'el historial de actualizaciones');}
+    else if(d.actualizaciones.length){
+      c.append(el('h3',{texto:'Actualizaciones enviadas'}));
+      var ul=el('ul',{class:'act-hist'}),tit={};d.libros.forEach(function(l){tit[l.slug]=l.titulo.split(',')[0];});
+      d.actualizaciones.slice(0,12).forEach(function(a){
+        ul.append(el('li',null,el('b',{texto:(tit[a.slug]||a.slug)+' · '+a.fecha}),' — ',a.donde,' (notificados: '+num(a.notificados)+', último envío: '+cuando(a.actualizado)+')'));
+      });
+      c.append(ul);
+    }
+    return c;
+  }
+  function vigilanteBoe(d){
+    var c=caja('Vigilante del BOE','Comprueba cada día a las 7:00 UTC si cambia la fecha de actualización consolidada de tus leyes en el BOE y te avisa por correo.');
+    if(!d.boe)return falla(c,'el estado del vigilante del BOE');
+    var info=el('p',{class:'pie',role:'status'}),btn=el('button',{class:'boton',type:'button',texto:'Comprobar BOE ahora'}),lista=el('ul',{class:'boe-lista'});
+    function pintaBoe(b,extra){
+      info.textContent=(b.ultimaComprobacion?'Última comprobación: '+cuando(b.ultimaComprobacion)+'.':'Todavía no se ha ejecutado ninguna comprobación.')+(extra?' '+extra:'');
+      var frag=document.createDocumentFragment();
+      b.leyes.forEach(function(l){
+        var libs=l.libros.map(function(x){return x.titulo.split(',')[0];}).join(', ');
+        var enlace=el('a',{href:l.enlaceBoe,target:'_blank',rel:'noopener',texto:l.boeId});
+        var estadoTxt=!l.fechaActualizacion?'Pendiente de primera comprobación':'BOE actualizado: '+l.fechaActualizacion+(l.estadoConsolidacion?' · '+l.estadoConsolidacion:'')+(l.ultimoCambio?' · Último cambio detectado: '+cuando(l.ultimoCambio):' · Sin cambios');
+        frag.append(el('li',null,el('span',null,enlace,' · ',el('b',{texto:libs})),el('span',{class:'pie',texto:estadoTxt})));
+      });
+      lista.replaceChildren(frag);
+    }
+    pintaBoe(d.boe);
+    btn.addEventListener('click',function(){
+      btn.disabled=true;btn.textContent='Comprobando…';info.textContent='Consultando la API oficial del BOE…';
+      pide({orden:'comprobar-boe'}).then(function(r){
+        btn.disabled=false;btn.textContent='Comprobar BOE ahora';
+        var msg='Comprobadas: '+num(r.total)+'. Inicializadas: '+num(r.inicializadas)+'. Cambios: '+num(r.cambios.length)+(r.errores.length?'. Errores: '+num(r.errores.length):'')+'.';
+        pintaBoe(r.boe,msg);
+      },function(e){
+        btn.disabled=false;btn.textContent='Comprobar BOE ahora';info.textContent=e.message;
+      });
+    });
+    c.append(el('div',{class:'boe-cab'},info,btn),lista);
+    return c;
+  }
   // Instagram y Facebook llegan con varias direcciones: se juntan en una
   function redes(lista){
     var junto=Object.create(null);lista.forEach(function(x){if(/(^|\.)parrillaopos\.es$/.test(x.web))return;var t=!x.web?'Directo o sin decir':/(^|\.)instagram\.com$/.test(x.web)?'Instagram':/(^|\.)facebook\.com$/.test(x.web)?'Facebook':/(^|\.)tiktok\.com$/.test(x.web)?'TikTok':/(^|\.)google\.[a-z.]+$/.test(x.web)?'Google':x.web;junto[t]=(junto[t]||0)+x.n;});
@@ -114,7 +206,7 @@
     [[o(w&&w.personas,num),d.dias.length>1?'Visitantes (cada uno cuenta 1 vez al día)':'Visitantes hoy'],[o(w&&w.veces,num),'Páginas vistas'],[o(w&&w.clave.comprar+w.clave.comprar_pack,num),'Clics en comprar'],[o(v&&v.lista.length,num),'Ventas'],[o(v&&v.cobrado-v.devuelto,euros),v&&v.devuelto?'Cobrado, ya sin '+euros(v.devuelto)+' devueltos':'Cobrado'],[o(e&&e.personas,num),'En lista de espera ahora'+(w?'. Apuntados en este periodo: '+num(clics('avisame')):'')]]
       .forEach(function(x){cifras.append(el('div',{class:'cifra'},el('b',{texto:x[0]}),el('span',{texto:x[1]})));});
     hoja.append(cifras,grafico(d));
-    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});emb.append(packs(d));hoja.append(emb,ventas(d),opiniones(d),espera(d));
+    var emb=el('div',{class:'pareja'});d.libros.forEach(function(l){emb.append(embudo(d,l));});emb.append(packs(d));hoja.append(emb,ventas(d),actualizaciones(d),vigilanteBoe(d),opiniones(d),espera(d));
     var c=caja('Qué pulsan','Cuántas veces se ha pulsado cada cosa y en qué página. Tus propias pruebas también cuentan. Salen los 100 más pulsados.');
     if(w)c.append(barras(w.clics.filter(function(x){return x.clic.indexOf('llega_')!==0;}).map(function(x){return{t:nombreClic(x.clic),s:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay clics.'));else falla(c,'los clics');
     var p=caja('Qué páginas ven','Personas por página.');if(w)p.append(barras(w.paginas.map(function(x){return{t:nombrePagina(x.pagina),n:x.n};}),'Todavía no hay visitas.'));else falla(p,'las páginas');

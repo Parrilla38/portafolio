@@ -250,3 +250,26 @@ details.codigo{border:0;margin:0 0 10px}.codigo summary{font:700 1rem/1.3 var(--
 .codigo input{display:block;width:100%;min-height:54px;margin-top:8px;font:700 1.125rem/1.2 var(--x);text-transform:uppercase;color:var(--tinta);background:var(--papel);border:3px solid var(--tinta);border-radius:12px;padding:10px 14px}.codigo input::placeholder{color:#6b7280}
 .regalado{background:var(--marca);border:3px solid var(--tinta);border-radius:18px;padding:20px 18px;margin:28px 0;box-shadow:6px 6px 0 var(--tinta)}.regalado[hidden]{display:none}.regalado h2{margin-top:0}
 .cupon{font:900 clamp(1.25rem,6vw,1.7rem)/1.2 var(--t);background:#fff;border:3px dashed var(--tinta);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere;user-select:all}.regalado .ya{margin:14px 0 0}
+
+/* Temario siempre actualizado: 1 año de actualizaciones incluidas */
+.sello-act{margin-top:12px;padding:11px 13px;background:var(--marca);border:2.5px solid var(--tinta);border-radius:12px;font-size:.98rem;line-height:1.35}
+.sello-act b{display:block;font:800 1.05rem/1.2 var(--t);margin-bottom:2px}
+.actualizado{background:var(--marca);border-top:4px solid var(--tinta);border-bottom:4px solid var(--tinta);padding:48px 0}
+.actualizado .cartel{font-size:1rem;margin-bottom:14px}
+.actualizado h2{font-size:clamp(1.95rem,7.2vw,3.05rem);max-width:22ch;margin-bottom:12px}
+.actualizado .entrada{max-width:60ch;margin-bottom:26px}
+.pasos-act{list-style:none;display:grid;gap:16px}
+.pasos-act li{background:#fff;border:3px solid var(--tinta);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--tinta);display:grid;grid-template-columns:42px 1fr;gap:4px 14px;align-items:start}
+.pasos-act .num-act{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:2.5px solid var(--tinta);background:var(--ambar);font:900 1.35rem/1 var(--t)}
+.pasos-act h3{font-size:1.22rem;line-height:1.18}
+.pasos-act p{grid-column:2;font-size:1.02rem;line-height:1.42;color:var(--suave)}
+.pie-act{margin-top:22px;padding:14px 16px;background:var(--papel);border:2.5px solid var(--tinta);border-radius:14px;font-size:1rem;line-height:1.4;max-width:68ch}
+.pie-act b{font-weight:700}
+@media(min-width:820px){
+  .actualizado{padding:72px 0}
+  .pasos-act{grid-template-columns:repeat(3,1fr);gap:22px}
+  .pasos-act li{grid-template-columns:1fr;gap:10px;padding:22px}
+  .pasos-act .num-act{grid-row:auto;width:46px;height:46px;font-size:1.45rem}
+  .pasos-act h3{font-size:1.32rem}
+  .pasos-act p{grid-column:auto}
+}
