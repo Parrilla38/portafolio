@@ -104,7 +104,7 @@ test('avisar: si se envía pero no se puede quitar de la lista, no se cuenta y a
   assert.equal((await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'ley-39-2015' }, galleta()))).status, 502);
   const cuenta = async () => (await (await verPanel(m.d)(ver(galleta()))).json()).espera.leyes.find((l) => l.slug === 'ley-39-2015').avisadas;
   assert.equal(await cuenta(), null);
-  m.d.guardarDeNuevo = guardar; m.d.borrarAvisos = borrar; await borrar([`avisos/${id('a')}.json`]); await avisa(m); // el reintento parte de otro archivo de la misma persona
+  m.d.guardarDeNuevo = guardar; m.d.borrarAvisos = borrar; const otro = { ...AVISOS()[0], archivo: `avisos/${id('d')}.json` }; m.d.leerAvisos = async () => [otro]; m.d.leerAviso = async () => otro; await avisa(m); // el reintento parte de otro archivo de la misma persona
   assert.equal(m.correos.length, 2); assert.equal(m.correos[0].clave, m.correos[1].clave); assert.doesNotMatch(m.correos[0].clave, /ana|@/);
   assert.equal((await cuenta()).personas, 1);
 });
