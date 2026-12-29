@@ -7,7 +7,7 @@ export const referencia = (id) => id.slice(-8).toUpperCase();
 
 /**
  * Decide si una sesión de Stripe da derecho a sus libros. Stripe es el registro de pedidos: se pregunta en cada descarga,
- * así que un pago devuelto deja de servir.
+ * así que un pago devuelto deja de servir. `comprados` es lo que pagó; `libros`, lo que aún puede descargar.
  */
 export function juzgar(sesion, env = {}) {
   // Un pack lleva sus libros unidos con «+». Si falta uno en el catálogo, no se entrega a medias.
@@ -21,9 +21,13 @@ export function juzgar(sesion, env = {}) {
   if (cargo && typeof cargo === 'object' && (cargo.refunded || cargo.disputed)) return { ok: false, motivo: 'devuelto' };
   // Para cortar un enlace que se ha compartido: en Stripe, metadata del pago «bloqueado» = «si».
   if (sesion.payment_intent?.metadata?.bloqueado === 'si') return { ok: false, motivo: 'bloqueado' };
+  // Si se devuelve solo una parte de un pack: en Stripe, metadata del pago «retirados» = los libros devueltos, unidos con «+».
+  const retirados = (sesion.payment_intent?.metadata?.retirados ?? '').split(/[+,\s]+/).filter(Boolean), quedan = libros.filter((l) => !retirados.includes(l.slug));
+  if (retirados.some((s) => !libros.some((l) => l.slug === s))) console.error('retirados', referencia(sesion.id), 'hay un libro que no está en el pedido');
+  if (!quedan.length) return { ok: false, motivo: 'devuelto' };
   const correo = sesion.customer_details?.email?.trim() || '';
   const nombre = sesion.collected_information?.individual_name?.trim() || sesion.customer_details?.name?.trim() || correo.split('@')[0] || 'Opositor';
-  return { ok: true, libros, id: sesion.id, fecha: (sesion.created ?? 0) * 1000, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
+  return { ok: true, libros: quedan, comprados: libros, id: sesion.id, fecha: (sesion.created ?? 0) * 1000, comprador: { nombre, correo: correo || 'sin correo', pedido: referencia(sesion.id) } };
 }
 
 /** El libro del pedido que se pide con ?libro=…. Si solo compró uno, no hace falta decirlo. */

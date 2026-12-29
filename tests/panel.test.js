@@ -98,6 +98,21 @@ test('avisar: quien ya ha recibido el aviso sale de la espera, y el panel dice a
   assert.deepEqual(await avisa(n), { enviados: 1, fallidos: 0, quedan: 0, lleno: false }); // si no se puede anotar, el envío vale igual
   assert.ok(!n.avisos().some((a) => a.leyes.includes('ley-39-2015')));
 });
+test('avisar: si se envía pero no se puede quitar de la lista, no se cuenta y al repetir usa la misma clave', async () => {
+  const m = montar(), guardar = m.d.guardarDeNuevo, borrar = m.d.borrarAvisos;
+  m.d.guardarDeNuevo = async (a, ...x) => { if (a.startsWith('avisos/')) throw new Error('caído'); return guardar(a, ...x); };
+  assert.equal((await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'ley-39-2015' }, galleta()))).status, 502);
+  const cuenta = async () => (await (await verPanel(m.d)(ver(galleta()))).json()).espera.leyes.find((l) => l.slug === 'ley-39-2015').avisadas;
+  assert.equal(await cuenta(), null);
+  m.d.guardarDeNuevo = guardar; m.d.borrarAvisos = borrar; await avisa(m);
+  assert.equal(m.correos.length, 2); assert.equal(m.correos[0].clave, m.correos[1].clave); assert.doesNotMatch(m.correos[0].clave, /ana|@/);
+  assert.equal((await cuenta()).personas, 1);
+});
+test('panel: si no se leen las cuentas de avisadas, lo dice', async () => {
+  const m = montar(); m.d.listarJson = async (p) => { if (p === 'avisadas/') throw new Error('caído'); return []; };
+  const { espera } = await (await verPanel(m.d)(ver(galleta()))).json();
+  assert.equal(espera.sinCuentas, true); assert.equal(espera.personas, 2);
+});
 const avisa = async (m) => (await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'ley-39-2015' }, galleta()))).json();
 const darseDeBaja = (m, a) => baja(m.d)(new Request(`https://tienda.test/api/baja?a=${encodeURIComponent(a)}`, { method: 'POST' }));
 test('avisar: si un correo no sale, sigue en la lista, y sin cupo se para', async () => {

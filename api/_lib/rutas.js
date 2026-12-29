@@ -91,13 +91,15 @@ export const pedido = ({ env, stripe }) => async (peticion) => {
 };
 
 /** GET /api/descarga?pedido=…&libro=…: el libro, con el nombre de quien lo compró. */
-export const descarga = ({ env, stripe, leerLibro, personalizar }) => async (peticion) => {
+export const descarga = ({ env, stripe, leerLibro, personalizar, crearJson }) => async (peticion) => {
   try {
     const p = await leerPedido(stripe(), credencial(peticion, env), env);
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
     const libro = libroPedido(p, peticion);
     if (!libro) { const [estado, error] = MENSAJES['otro-libro']; return json({ error }, estado); }
     const pdf = await personalizar(await leerLibro(libro.archivo), p.comprador);
+    // La primera descarga de cada libro queda anotada: desde ahí no se puede desistir de ese libro. Si no se puede anotar, se entrega igual.
+    try { await crearJson(`descargas/${p.comprador.pedido}-${libro.slug}.json`, { fecha: new Date().toISOString() }); } catch (e) { console.error('anotar descarga', e?.message ?? e); }
     // En trozos: una respuesta normal de Vercel no puede pasar de 4,5 MB.
     let i = 0;
     const cuerpo = new ReadableStream({ pull(c) { if (i >= pdf.length) return c.close(); c.enqueue(pdf.subarray(i, i + 65536)); i += 65536; } });

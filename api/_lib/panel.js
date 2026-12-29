@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { claveDeSalida } from './avisos.js';
 import { EN_CAMINO, LIBROS, libroDe } from './catalogo.js';
 import { correoDeSalida } from './correo.js';
 import { diaDe, listaDeDias, resumenDeEspera, ventasDe, visitasYClics } from './metricas.js';
@@ -19,7 +20,7 @@ export const verPanel = (d) => async (peticion) => {
   const [web, ventas, espera, opiniones] = await Promise.all([
     leer('visitas', () => visitasYClics({ consultar: consultarMetricas, env, dias, ahora })),
     leer('ventas', () => ventasDe({ stripe: stripe(), env, dias })),
-    leer('espera', async () => resumenDeEspera(await leerAvisos({ copia: true }), EN_CAMINO, await leer('avisadas', () => leerAvisadas(d)) ?? {})),
+    leer('espera', async () => resumenDeEspera(await leerAvisos({ copia: true }), EN_CAMINO, await leer('avisadas', () => leerAvisadas(d)))),
     leer('opiniones', () => opinionesDelPanel(d)),
   ]);
   return json({
@@ -70,7 +71,7 @@ async function avisarSalida(d, ley, base) {
     const leyes = a.leyes.filter((l) => l !== ley);
     if (leyes.length) await guardarDeNuevo(archivo, { ...a, leyes }, version); else await borrarAvisos([archivo]);
   };
-  let enviados = 0, fallidos = 0, bajas = 0, lleno = false;
+  let enviados = 0, quitados = 0, fallidos = 0, bajas = 0, lleno = false;
   try {
     const personas = new Map();
     for (const a of await leerAvisos()) if (a.leyes.includes(ley)) personas.set(a.correo, [...(personas.get(a.correo) ?? []), a.archivo]);
@@ -86,7 +87,7 @@ async function avisarSalida(d, ley, base) {
       const suyo = avisos.find((a) => a.leyes.length > 1) ?? avisos[0], codigo = codigoDeBaja(suyo.archivo.slice(7, 47), env);
       for (const a of avisos) if (a !== suyo) await quitar(a);
       try {
-        await enviarCorreo({ para, ...correoDeSalida({ libro, base, codigo }), clave: `salida-${ley}-${codigo.slice(0, 40)}`, cabeceras: { 'List-Unsubscribe': `<${base}/api/baja?a=${codigo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }, env);
+        await enviarCorreo({ para, ...correoDeSalida({ libro, base, codigo }), clave: claveDeSalida(para, ley, env), cabeceras: { 'List-Unsubscribe': `<${base}/api/baja?a=${codigo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }, env);
       } catch (e) {
         fallidos++; console.error('salida', e?.message ?? e);
         if (e?.estado === 429) { lleno = true; break; } // Sin cupo: se para, para no dejar sin correo a quien compra
@@ -94,12 +95,13 @@ async function avisarSalida(d, ley, base) {
       }
       enviados++;
       try { await quitar(suyo); } catch (e) { if (await leerAviso(suyo.archivo)) throw e; } // Se dio de baja mientras salía
+      quitados++; // Quien sigue en la lista no cuenta como avisado: al repetir se contaría dos veces
     }
-    await anotarAvisadas(d, ley, enviados);
+    await anotarAvisadas(d, ley, quitados);
     return json({ enviados, fallidos, quedan: personas.size - enviados - bajas, lleno }, 200, PRIVADO);
   } catch (e) {
     console.error('salida', e?.message ?? e);
-    await anotarAvisadas(d, ley, enviados);
+    await anotarAvisadas(d, ley, quitados);
     return no(`Se ha parado a medias. Correos enviados: ${enviados}. Recarga antes de repetir.`, 502);
   }
 }

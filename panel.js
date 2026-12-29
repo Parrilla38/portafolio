@@ -64,8 +64,9 @@
     c.append(tabla(['Cuándo','Libro','Viene de','Pedido','Estado','Importe'],d.ventas.lista.map(function(v){return[cuando(v.fecha),nombreVenta(d,v.slug),(Object.hasOwn(REFS,v.ref)&&REFS[v.ref])||v.ref,v.pedido,v.estado,euros(v.importe-v.devuelto)];}),5));return c;
   }
   function espera(d){
-    var c=caja('Lista de espera','Quién espera ahora mismo. A quien ya has avisado de una ley se le quita de esa lista, así que no le puede llegar dos veces.');
+    var c=caja('Lista de espera','Quién espera ahora mismo. A quien ya has avisado de una ley se le quita de esa lista, para no escribirle otra vez.');
     if(!d.espera)return falla(c,'la lista de espera');
+    if(d.espera.sinCuentas)c.append(el('p',{class:'falla',texto:'No he podido leer a cuántas personas has avisado ya. Recarga en un momento.'}));
     var u=el('ul',{class:'espera'});
     d.espera.leyes.forEach(function(l){
       var dice=el('span'),hechas=el('p',{class:'pie'}),li=el('li',null,dice,hechas),avisadas=l.avisadas||{personas:0,ultimo:''};

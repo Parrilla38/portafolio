@@ -17,10 +17,10 @@
   <a class="pastilla" data-espera="cabecera" href="https://www.coposita.es/proximamente">Lista de espera</a>
 </div></header>
 <main class="ancho texto">
-<div class="gracias" aria-live="polite">
+<div class="gracias">
   <img src="/assets/libros/parra-celebra.svg" alt="" width="140" height="247">
-  <h1 id="titulo">Comprobando tu pago…</h1>
-  <p id="texto">Un momento.</p>
+  <h1 id="titulo" aria-live="polite">Comprobando tu pago…</h1>
+  <p id="texto" aria-live="polite">Un momento.</p>
   <div class="bajadas" id="bajar" hidden></div>
   <p class="nota" id="nota" hidden>¿Has pagado desde Instagram o TikTok y no se descarga? Abre el enlace que te hemos mandado por correo: funciona en cualquier aparato.</p>
   <p class="nota" id="ayuda" hidden>¿Algo no va? Escríbeme a <a href="mailto:parrilla38apps@gmail.com">parrilla38apps@gmail.com</a>.</p>
@@ -30,6 +30,7 @@
     <form class="opinar" id="opinion" hidden novalidate>
       <h2>¿Qué te parece?</h2>
       <p>Úsalo primero y vuelve cuando quieras: tienes 30 días desde la compra. Sea buena o mala, me ayuda a mejorarlo.</p>
+      <p class="hecho" id="op-hecho" role="status"></p>
       <label class="campo" for="op-libro" id="op-cual" hidden>¿De qué libro?</label>
       <select id="op-libro" name="libro" hidden></select>
       <fieldset class="puntos"><legend>Tus estrellas</legend>

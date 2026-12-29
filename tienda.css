@@ -233,6 +233,7 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{display:inline-b
 .elegido{font-weight:700;margin-top:14px}
 .otra{display:block;margin-top:14px;padding:12px 14px;border:2.5px solid var(--tinta);border-radius:12px;background:var(--azul2);text-decoration:none;line-height:1.35}
 .otra b{display:block;font:800 1.08rem/1.25 var(--t)}
-.bajadas{display:grid;gap:14px}.gracias .bajadas[hidden]{display:none}
+@media(max-width:379px){.tomos .fila{grid-template-columns:1fr}.tomo{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;padding-right:62px}.tomo span{margin:0}.tomo b{font-size:1.08rem}.tomo input{top:50%;right:12px;margin-top:-18px}}
+.bajadas{display:grid;gap:14px}.bajadas.ocupado .boton{opacity:.55;cursor:default}.gracias .bajadas[hidden]{display:none}
 .opinar select{display:block;width:100%;min-height:52px;font:400 1.125rem/1.4 var(--x);color:var(--tinta);background:#fff;border:3px solid var(--tinta);border-radius:12px;padding:10px 14px}.opinar select[hidden],.opinar .campo[hidden]{display:none}
 @media(min-width:820px){.pack{grid-template-columns:1.15fr 1fr;gap:44px;align-items:start}.tomos .fila{gap:18px}}

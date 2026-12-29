@@ -83,3 +83,11 @@ test('pack: una opinión por cada libro comprado, y de los demás ninguna', asyn
   assert.equal((await opinar(m.d)(con('ley-39-2015', BUENA))).status, 404);
   assert.equal((await opinar(m.d)(pide(BUENA))).status, 404); // sin decir cuál
 });
+test('pack: si se devuelve un libro, la opinión ya dada del otro sigue contando', async () => {
+  const s = sesion({ amount_total: 4990, metadata: { tipo: 'libro', slug: 'constitucion+trebep', precio: '4990' } }), m = montar(s);
+  const con = (libro) => new Request(`https://tienda.test/api/opinion?pedido=${ID}&clave=${claveDe(ID, ENV)}&libro=${libro}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(BUENA) });
+  assert.equal((await opinar(m.d)(con('constitucion'))).status, 200);
+  s.payment_intent.metadata = { retirados: 'trebep' };
+  assert.equal((await opinar(m.d)(con('constitucion'))).status, 409);
+  assert.equal((await opinar(m.d)(con('trebep'))).status, 404);
+});

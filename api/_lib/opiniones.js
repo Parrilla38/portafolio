@@ -28,7 +28,7 @@ export const opinar = ({ env, stripe, leerJson, crearJson }) => async (peticion)
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error }, estado); }
     const libro = libroPedido(p, peticion);
     if (!libro) { const [estado, error] = MENSAJES['otro-libro']; return json({ error }, estado); }
-    const archivo = archivoDe(idDeOpinion(p.libros.length > 1 ? `${p.id}+${libro.slug}` : p.id, env)), yaEsta = async () => Boolean(await leerJson(archivo));
+    const archivo = archivoDe(idDeOpinion(p.comprados.length > 1 ? `${p.id}+${libro.slug}` : p.id, env)), yaEsta = async () => Boolean(await leerJson(archivo));
     const estado = await yaEsta() ? 'hecha' : Date.now() - p.fecha > PLAZO_DIAS * 86400000 ? 'fuera-de-plazo' : 'abierta';
     if (!escribe) return json({ estado }, 200, sinCopia);
     if (estado === 'hecha') return json({ error: 'Ya tengo tu opinión de este libro. Si quieres cambiarla, escríbeme.' }, 409);

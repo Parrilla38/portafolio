@@ -70,7 +70,7 @@ export async function ventasDe({ stripe, env, dias }) {
   let vistos = 0, completo = true;
   for await (const s of stripe.checkout.sessions.list({ created: { gte: desde }, limit: 100, expand: ['data.payment_intent.latest_charge'] })) {
     if (++vistos > TOPE_PAGOS) { completo = false; break; }
-    if (s.metadata?.tipo !== 'libro' || (env.VERCEL_ENV === 'production' && s.livemode !== true)) continue;
+    if (s.metadata?.tipo !== 'libro' || !s.metadata.slug || (env.VERCEL_ENV === 'production' && s.livemode !== true)) continue;
     const slug = s.metadata.slug, ref = s.metadata.ref || 'web';
     abiertos[slug] = (abiertos[slug] ?? 0) + 1;
     if (s.payment_status !== 'paid') continue;
@@ -84,11 +84,12 @@ export async function ventasDe({ stripe, env, dias }) {
   return { completo, abiertos, lista: lista.sort((a, b) => b.fecha.localeCompare(a.fecha)), cobrado: lista.reduce((t, v) => t + v.importe, 0), devuelto: lista.reduce((t, v) => t + v.devuelto, 0) };
 }
 
-/** Quién espera cada ley, solo en números: los correos no salen del almacén. */
-export function resumenDeEspera(avisos, nombres, avisadas = {}) {
+/** Quién espera cada ley, solo en números: los correos no salen del almacén. `cuentas`, null si no se han podido leer. */
+export function resumenDeEspera(avisos, nombres, cuentas = {}) {
+  const avisadas = cuentas ?? {};
   const personas = (l) => new Set(avisos.filter((a) => !l || a.leyes.includes(l)).map((a) => a.correo)).size;
   const leyes = [...new Set([...Object.keys(nombres), ...avisos.flatMap((a) => a.leyes), ...Object.keys(avisadas)])];
   const porDia = {};
   for (const a of avisos) { const d = diaDe(Date.parse(a.fecha)); porDia[d] = (porDia[d] ?? 0) + 1; }
-  return { personas: personas(), porDia, leyes: leyes.map((slug) => ({ slug, nombre: nombres[slug] ?? LIBROS[slug]?.titulo ?? slug, esperan: personas(slug), avisadas: avisadas[slug] ?? null, aLaVenta: Object.hasOwn(LIBROS, slug) })) };
+  return { personas: personas(), porDia, sinCuentas: cuentas === null, leyes: leyes.map((slug) => ({ slug, nombre: nombres[slug] ?? LIBROS[slug]?.titulo ?? slug, esperan: personas(slug), avisadas: avisadas[slug] ?? null, aLaVenta: Object.hasOwn(LIBROS, slug) })) };
 }

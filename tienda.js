@@ -32,7 +32,7 @@
       e.preventDefault();
       var pide=que();
       if(!pide){aviso.textContent='Marca al menos un libro.';forma.elements.libros[0].focus();return;}
-      if(!acepta.checked){caja.classList.add('falta');aviso.textContent='Marca la casilla para poder dártelo al momento.';acepta.focus();return;}
+      if(!acepta.checked){caja.classList.add('falta');aviso.textContent='Marca la casilla para poder '+(pide.slugs&&pide.slugs.length>1?'dártelos':'dártelo')+' al momento.';acepta.focus();return;}
       boton.disabled=true;boton.textContent='Abriendo el pago…';aviso.textContent='';evento(clic(pide));pide.ref=REF;pide.acepta=true;
       fetch('/api/comprar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pide)})
         .then(function(r){return r.json();})

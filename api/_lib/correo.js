@@ -4,13 +4,14 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 export function correoDeCompra({ libros, id, comprador }, { base, clave }) {
   const varios = libros.length > 1, tuyo = varios ? 'tus libros' : 'tu libro';
+  const desistir = varios ? 'al empezar la descarga de un libro, ya no se puede desistir de ese libro' : 'al empezar la descarga, ya no se puede desistir de la compra';
   const enlace = `${base}/gracias?pedido=${encodeURIComponent(id)}&clave=${clave}`;
   const texto = [
     ...(varios ? ['Aquí tienes tus libros:', ...libros.map((l) => `- ${l.titulo}`)] : [`Aquí tienes tu libro: ${libros[0].titulo}`]), '', `${varios ? 'Descárgalos' : 'Descárgalo'} aquí: ${enlace}`, '',
     'Guarda este correo: el enlace es personal y te sirve para volver a descargar ' + tuyo + '. No lo compartas, porque cada ejemplar lleva tu nombre.', '',
     `Cuando ${varios ? 'los' : 'lo'} hayas usado, ese mismo enlace te deja poner tu opinión. Tienes 30 días y me ayuda mucho, sea buena o mala.`, '',
     `Pedido: ${comprador.pedido}`,
-    `Pediste ${varios ? 'recibirlos' : 'recibirlo'} al momento y aceptaste que, al empezar la descarga, ya no se puede desistir de la compra.`,
+    `Pediste ${varios ? 'recibirlos' : 'recibirlo'} al momento y aceptaste que, ${desistir}.`,
     `Condiciones: ${base}/condiciones`, '', 'En el extracto del banco puede salir como «COPOSITA* PARRILLAOPOS».', 'Si algo no funciona o necesitas factura, responde a este correo o escribe a parrilla38apps@gmail.com.', '', 'Parrilla_Opos',
   ].join('\n').trim();
   const html = `<!doctype html><html lang="es"><body style="margin:0;background:#FFFDF6;font-family:Arial,Helvetica,sans-serif;color:#14161a"><div style="max-width:520px;margin:0 auto;padding:28px 20px">
@@ -20,7 +21,7 @@ export function correoDeCompra({ libros, id, comprador }, { base, clave }) {
 <p style="margin:0 0 22px"><a href="${esc(enlace)}" style="display:inline-block;background:#00C853;color:#14161a;font-weight:800;font-size:18px;text-decoration:none;border:3px solid #14161a;border-radius:12px;padding:13px 22px">Descargar ${varios ? 'mis libros' : 'mi libro'}</a></p>
 <p style="font-size:15px;line-height:1.5;margin:0 0 14px">Guarda este correo: el enlace es personal y te sirve para volver a descargar ${tuyo}. No lo compartas, porque cada ejemplar lleva tu nombre.</p>
 <p style="font-size:15px;line-height:1.5;margin:0 0 14px">Cuando ${varios ? 'los' : 'lo'} hayas usado, ese mismo enlace te deja <a href="${esc(enlace)}#opinion" style="color:#14161a">poner tu opinión</a>. Tienes 30 días y me ayuda mucho, sea buena o mala.</p>
-<p style="font-size:14px;line-height:1.5;color:#4a505c;margin:0 0 14px">Pedido ${esc(comprador.pedido)}. Pediste ${varios ? 'recibirlos' : 'recibirlo'} al momento y aceptaste que, al empezar la descarga, ya no se puede desistir de la compra. <a href="${base}/condiciones" style="color:#14161a">Condiciones</a>.</p>
+<p style="font-size:14px;line-height:1.5;color:#4a505c;margin:0 0 14px">Pedido ${esc(comprador.pedido)}. Pediste ${varios ? 'recibirlos' : 'recibirlo'} al momento y aceptaste que, ${desistir}. <a href="${base}/condiciones" style="color:#14161a">Condiciones</a>.</p>
 <p style="font-size:14px;line-height:1.5;color:#4a505c;margin:0">En el extracto del banco puede salir como «COPOSITA* PARRILLAOPOS». Si algo no funciona o necesitas factura, responde a este correo o escribe a <a href="mailto:parrilla38apps@gmail.com" style="color:#14161a">parrilla38apps@gmail.com</a>.</p>
 </div></body></html>`;
   return { asunto: `${varios ? 'Tus libros' : 'Tu libro'}: ${nombreDe(libros)}`, texto, html };
