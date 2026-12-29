@@ -6,7 +6,7 @@ export const LIBROS = {
     titulo: 'La Constitución, planta por planta',
     resumen: 'Son 848 páginas con la Constitución entera, resumida y ordenada como un edificio, más de 480 trucos y 223 preguntas con solución.',
     descripcion: 'La Constitución entera, resumida y con trucos para el test. Libro digital en PDF.',
-    precio: 2990, // El precio va escrito también en index, constitucion, ley-39-2015, trebep, regalo.html y regalo.js: una prueba lo comprueba.
+    precio: 2990, // El precio va escrito también en index, constitucion, ley-39-2015, ley-40-2015, trebep, regalo.html y regalo.js: una prueba lo comprueba.
     moneda: 'eur',
     aLaVentaDesde: '2026-12-28T15:30:00+01:00', // El embudo del panel cuenta desde aquí
     archivo: 'libros/constitucion.pdf',
@@ -22,6 +22,17 @@ export const LIBROS = {
     aLaVentaDesde: '2026-12-28T20:55:00+01:00',
     archivo: 'libros/ley-39-2015.pdf',
     descarga: 'La Ley 39-2015, parada a parada · Parrilla_Opos.pdf',
+  },
+  'ley-40-2015': {
+    slug: 'ley-40-2015',
+    titulo: 'La Ley 40/2015, puerta a puerta',
+    resumen: 'Son 1.114 páginas con la ley entera, contada como un hotel, más de 690 trucos y 325 preguntas con solución.',
+    descripcion: 'La Ley 40/2015 entera, en claro y con trucos para el test. Libro digital en PDF.',
+    precio: 2990,
+    moneda: 'eur',
+    aLaVentaDesde: '2026-12-30T12:00:00+01:00', // Ajustar a la hora real al publicar
+    archivo: 'libros/ley-40-2015.pdf',
+    descarga: 'La Ley 40-2015, puerta a puerta · Parrilla_Opos.pdf',
   },
   trebep: {
     slug: 'trebep',
@@ -39,7 +50,6 @@ export const LIBROS = {
 // Leyes en camino: de estas se puede pedir aviso. Al ponerse una a la venta, pasa a LIBROS y sale de aquí.
 // La portada lleva una casilla por cada una y vercel.json su enlace corto (/igualdad, /tt/igualdad): una prueba lo comprueba.
 export const EN_CAMINO = {
-  'ley-40-2015': 'Ley 40/2015',
   'regimen-local': 'Régimen Local (Ley 7/1985)',
   'contratos-publicos': 'Contratos públicos (Ley 9/2017)',
   transparencia: 'Transparencia (Ley 19/2013)',

@@ -28,6 +28,14 @@ window.REGALOS = {
     fecha: "2026-12-29",
     libro: "ley-39-2015"
   },
+  "muestra-ley-40": {
+    titulo: "Muestra del libro de la Ley 40/2015",
+    descripcion: "Mira el libro por dentro: el hotel entero, qué es la competencia y las 5 figuras que te cambian, con la ley en claro, sus trucos y su práctica.",
+    archivo: "muestra-ley-40.pdf",
+    paginas: 12,
+    fecha: "2026-12-29",
+    libro: "ley-40-2015"
+  },
   "muestra-trebep": {
     titulo: "Muestra del libro del TREBEP",
     descripcion: "Mira el libro por dentro: el archivador entero y los cuerpos, escalas y grupos, con la ley en claro, sus trucos y su práctica.",
