@@ -338,7 +338,7 @@ test('precios: cada libro de más cuesta menos que el anterior, y desde el sexto
   const total = [0, SUELTO, ...[2, 3, 4, 5, 6, 7, 12].map(precioDe)];
   assert.deepEqual(total.slice(1), [2990, 4990, 6490, 7690, 8690, 9690, 10690, 15690]);
   for (let n = 3; n <= 5; n++) assert.ok(total[n] - total[n - 1] < total[n - 1] - total[n - 2]);
-  for (const f of ['constitucion', 'ley-39-2015', 'trebep', 'index']) assert.match(readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8'), new RegExp(`segundo (libro )?te sale por ${(PACK[2] - SUELTO) / 100} € y el tercero por ${(PACK[3] - PACK[2]) / 100} €`));
+  for (const f of ['constitucion', 'ley-39-2015', 'trebep', 'index']) assert.match(readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8'), new RegExp(`segundo (libro )?te sale por ${(PACK[2] - SUELTO) / 100} ?(&nbsp;)?€ y el tercero por ${(PACK[3] - PACK[2]) / 100} ?(&nbsp;)?€`));
 });
 
 // Código de descuento: un Stripe y un almacén de mentira que recuerdan lo que pasa.
