@@ -85,7 +85,7 @@ async function avisarSalida(d, ley, base) {
       for (const archivo of archivos) { const a = await leerAviso(archivo); if (espera(a)) avisos.push(a); }
       if (!avisos.length) { bajas++; continue; }
       // Queda un solo aviso con esta ley, y se quita después de enviar: si algo falla, sigue en la lista y no recibe dos correos.
-      const suyo = avisos.find((a) => a.leyes.length > 1) ?? avisos[0], codigo = codigoDeBaja(suyo.archivo.slice(7, 47), env);
+      const suyo = avisos.find((a) => a.leyes.length > 1) ?? avisos[0], codigo = codigoDeBaja(personaDe(para, env), env);
       for (const a of avisos) if (a !== suyo) await quitar(a);
       try {
         await enviarCorreo({ para, ...correoDeSalida({ libro, base, codigo }), clave: claveDeSalida(para, ley, env), cabeceras: { 'List-Unsubscribe': `<${base}/api/baja?a=${codigo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }, env);
@@ -107,7 +107,9 @@ async function avisarSalida(d, ley, base) {
   }
 }
 
-/** Lo que lleva el enlace de baja: el aviso y su firma. Un código inventado se rechaza sin tocar el almacén. */
+/** Quién es, sin decir su correo: sirve aunque sus avisos cambien o se borren después. */
+const personaDe = (correo, env) => createHmac('sha256', env.SECRETO_ENLACES).update(JSON.stringify(['persona', correo])).digest('hex').slice(0, 40);
+/** Lo que lleva el enlace de baja: la persona y su firma. En los correos de antes del 30-12-2026, un aviso y su firma. Un código inventado se rechaza sin tocar el almacén. */
 export const codigoDeBaja = (id, env) => { if (!env.SECRETO_ENLACES) throw new Error('falta SECRETO_ENLACES'); return id + createHmac('sha256', env.SECRETO_ENLACES).update(JSON.stringify(['baja', id])).digest('hex').slice(0, 24); };
 
 /** POST /api/baja?a=…: borra todos los avisos de esa persona. El código no dice de quién es. */
@@ -115,9 +117,10 @@ export const baja = ({ env, leerAvisos, leerAviso, borrarAvisos }) => async (pet
   const codigo = new URL(peticion.url).searchParams.get('a') ?? '';
   try {
     if (!/^[0-9a-f]{64}$/.test(codigo) || !timingSafeEqual(Buffer.from(codigo), Buffer.from(codigoDeBaja(codigo.slice(0, 40), env)))) return no('Ese enlace no está completo. Escríbeme y te borro.', 400);
-    const suyo = await leerAviso(`avisos/${codigo.slice(0, 40)}.json`);
-    if (!suyo) return json({ borrado: false, error: 'Este enlace ya no tiene ningún correo guardado. Si te has vuelto a apuntar, escríbeme y te borro.' }, 200, PRIVADO);
-    await borrarAvisos((await leerAvisos()).filter((a) => a.correo === suyo.correo).map((a) => a.archivo));
+    const quien = codigo.slice(0, 40), antiguo = await leerAviso(`avisos/${quien}.json`);
+    const suyos = (await leerAvisos()).filter((a) => a.correo === antiguo?.correo || personaDe(a.correo, env) === quien);
+    if (!suyos.length) return json({ borrado: false, error: 'Este enlace ya no tiene ningún correo guardado. Si te has vuelto a apuntar, escríbeme y te borro.' }, 200, PRIVADO);
+    await borrarAvisos(suyos.map((a) => a.archivo));
     return json({ borrado: true }, 200, PRIVADO);
   } catch (e) {
     console.error('baja', e?.message ?? e);

@@ -80,8 +80,8 @@ test('avisar de una salida: un correo por persona, con su baja, y solo se le qui
   assert.equal(m.correos.length, 1);
   const [c] = m.correos;
   assert.equal(c.para, 'ana@example.com');
-  for (const x of [c.texto, c.html]) { assert.match(x, /29,90 €/); assert.match(x, new RegExp(`/baja\\?a=${codigoDeBaja(id('b'), ENV)}`)); }
-  assert.match(c.cabeceras['List-Unsubscribe'], /\/api\/baja\?a=b{40}[0-9a-f]{24}>$/);
+  for (const x of [c.texto, c.html]) { assert.match(x, /29,90 €/); assert.match(x, /\/baja\?a=[0-9a-f]{64}/); assert.doesNotMatch(x, /ana@/); }
+  assert.match(c.cabeceras['List-Unsubscribe'], /\/api\/baja\?a=[0-9a-f]{64}>$/);
   assert.deepEqual(m.avisos().map((a) => [a.correo, a.leyes]), [['ana@example.com', ['regimen-local']], ['leo@example.com', ['regimen-local']]]);
   assert.deepEqual(await (await pide('ley-39-2015')).json(), { enviados: 0, fallidos: 0, quedan: 0, lleno: false }); // repetir no repite
   for (const ley of ['regimen-local', '__proto__', undefined]) assert.equal((await pide(ley)).status, 400); // aún no está a la venta
@@ -157,6 +157,26 @@ test('baja: borra todo lo de esa persona, y un código inventado no toca el alma
   assert.equal(m.avisos().length, 3);
   assert.equal((await darseDeBaja(m, codigoDeBaja(id('a'), ENV))).status, 200);
   assert.deepEqual(m.avisos().map((a) => a.correo), ['leo@example.com']);
+});
+test('baja: el enlace de cualquier correo de salida borra todos los avisos de esa persona, los que tenga entonces', async () => {
+  const a = (letra, correo, leyes) => ({ ...AVISOS()[0], archivo: `avisos/${id(letra)}.json`, correo, leyes }), leo = a('e', 'leo@example.com', ['regimen-local']);
+  for (const suyos of [
+    [a('a', 'ana@example.com', ['igualdad', 'violencia-de-genero']), a('b', 'ana@example.com', ['regimen-local', 'igualdad'])], // el primero se queda sin leyes
+    [a('a', 'ana@example.com', ['igualdad']), a('b', 'ana@example.com', ['regimen-local'])], // el que sigue vivo no esperaba Igualdad
+    [a('a', 'ana@example.com', ['igualdad'])], // no queda ninguno, y luego se vuelve a apuntar
+  ]) {
+    const m = montar(); await m.d.borrarAvisos(AVISOS().map((x) => x.archivo));
+    let avisos = [...suyos, leo]; m.d.leerAvisos = async () => avisos; m.d.leerAviso = async (f) => avisos.find((x) => x.archivo === f) ?? null;
+    m.d.borrarAvisos = async (fs) => { avisos = avisos.filter((x) => !fs.includes(x.archivo)); };
+    const guardar = m.d.guardarDeNuevo; m.d.guardarDeNuevo = async (f, x, v) => { if (!f.startsWith('avisos/')) return guardar(f, x, v); avisos = avisos.map((y) => (y.archivo === f ? { ...x, archivo: f } : y)); };
+    assert.equal((await (await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'igualdad' }, galleta()))).json()).enviados, 1);
+    if (suyos.length === 1) avisos.push(a('c', 'ana@example.com', ['transparencia']));
+    assert.equal(avisos.filter((x) => x.correo === 'ana@example.com').length, 1);
+    const codigo = m.correos[0].cabeceras['List-Unsubscribe'].match(/a=([0-9a-f]{64})/)[1];
+    assert.equal((await (await darseDeBaja(m, codigo)).json()).borrado, true);
+    assert.deepEqual(avisos.map((x) => x.correo), ['leo@example.com']);
+    assert.equal((await (await darseDeBaja(m, codigo)).json()).borrado, false); // ya no hay nada: no se dice «borrado»
+  }
 });
 test('fechas: el día empieza a medianoche de España, en invierno y en verano', () => {
   assert.equal(new Date(medianoche('2026-12-28')).toISOString(), '2026-12-27T23:00:00.000Z');
