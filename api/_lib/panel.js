@@ -118,7 +118,7 @@ export const baja = ({ env, leerAvisos, leerAviso, borrarAvisos }) => async (pet
   try {
     if (!/^[0-9a-f]{64}$/.test(codigo) || !timingSafeEqual(Buffer.from(codigo), Buffer.from(codigoDeBaja(codigo.slice(0, 40), env)))) return no('Ese enlace no está completo. Escríbeme y te borro.', 400);
     const quien = codigo.slice(0, 40), antiguo = await leerAviso(`avisos/${quien}.json`);
-    const suyos = (await leerAvisos()).filter((a) => a.correo === antiguo?.correo || personaDe(a.correo, env) === quien);
+    const suyos = (await leerAvisos()).filter((a) => (antiguo && a.correo === antiguo.correo) || personaDe(a.correo, env) === quien);
     if (!suyos.length) return json({ borrado: false, error: 'Este enlace ya no tiene ningún correo guardado. Si te has vuelto a apuntar, escríbeme y te borro.' }, 200, PRIVADO);
     await borrarAvisos(suyos.map((a) => a.archivo));
     return json({ borrado: true }, 200, PRIVADO);
