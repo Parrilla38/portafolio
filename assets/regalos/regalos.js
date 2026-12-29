@@ -21,6 +21,14 @@ window.REGALOS = {
     fecha: "2026-12-28",
     libro: "ley-39-2015"
   },
+  "muestra-trebep": {
+    titulo: "Muestra del libro del TREBEP",
+    descripcion: "Mira el libro por dentro: el archivador entero y los cuerpos, escalas y grupos, con la ley en claro, sus trucos y su práctica.",
+    archivo: "muestra-trebep.pdf",
+    paginas: 12,
+    fecha: "2026-12-29",
+    libro: "trebep"
+  },
   "constitucion": {
     titulo: "La Constitución en trucos para el test",
     descripcion: "Lo que más se pregunta, la trampa con la que te lo preguntan y el truco para no fallarlo. Del Título preliminar a la reforma constitucional.",

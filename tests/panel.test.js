@@ -13,8 +13,8 @@ const orden = (cuerpo, cookie = '', mas = {}) => new Request('https://tienda.tes
 const id = (c) => c.repeat(40);
 const AVISOS = () => [
   { archivo: `avisos/${id('a')}.json`, correo: 'ana@example.com', leyes: ['ley-39-2015'], ref: 'tt', fecha: '2026-12-28T10:00:00Z' },
-  { archivo: `avisos/${id('b')}.json`, correo: 'ana@example.com', leyes: ['ley-39-2015', 'trebep'], ref: 'tt', fecha: '2026-12-28T11:00:00Z' },
-  { archivo: `avisos/${id('c')}.json`, correo: 'leo@example.com', leyes: ['trebep'], ref: 'web', fecha: '2026-12-28T12:00:00Z' },
+  { archivo: `avisos/${id('b')}.json`, correo: 'ana@example.com', leyes: ['ley-39-2015', 'regimen-local'], ref: 'tt', fecha: '2026-12-28T11:00:00Z' },
+  { archivo: `avisos/${id('c')}.json`, correo: 'leo@example.com', leyes: ['regimen-local'], ref: 'web', fecha: '2026-12-28T12:00:00Z' },
 ];
 const sesion = (mas = {}) => ({ id: 'cs_live_a1B2c3D4e5F6', livemode: true, created: Math.floor(Date.now() / 1000), payment_status: 'paid', amount_total: 2990, metadata: { tipo: 'libro', slug: 'constitucion', ref: 'tt' }, payment_intent: { latest_charge: { amount_refunded: 0, disputed: false } }, ...mas });
 function montar({ sesiones = [sesion()], env = ENV } = {}) {
@@ -56,7 +56,7 @@ test('panel: enseña números, sin guardarse en caché y sin correos ni nombres'
   assert.doesNotMatch(t, /@example\.com|cs_live_/);
   assert.equal(d.dias.length, 7);
   assert.equal(d.espera.personas, 2);
-  assert.deepEqual(d.espera.leyes.map((l) => [l.slug, l.esperan, l.aLaVenta]), [...Object.keys(EN_CAMINO).map((l) => [l, l === 'trebep' ? 2 : 0, false]), ['ley-39-2015', 1, true]]);
+  assert.deepEqual(d.espera.leyes.map((l) => [l.slug, l.esperan, l.aLaVenta]), [...Object.keys(EN_CAMINO).map((l) => [l, l === 'regimen-local' ? 2 : 0, false]), ['ley-39-2015', 1, true]]);
   assert.equal(d.web.fichas.constitucion.vieron, 4);
   assert.ok(m.consultas.every((c) => c.desde >= medianoche(d.dias[0])));
 });
@@ -81,9 +81,9 @@ test('avisar de una salida: un correo por persona, con su baja, y solo se le qui
   assert.equal(c.para, 'ana@example.com');
   for (const x of [c.texto, c.html]) { assert.match(x, /29,90 €/); assert.match(x, new RegExp(`/baja\\?a=${codigoDeBaja(id('b'), ENV)}`)); }
   assert.match(c.cabeceras['List-Unsubscribe'], /\/api\/baja\?a=b{40}[0-9a-f]{24}>$/);
-  assert.deepEqual(m.avisos().map((a) => [a.correo, a.leyes]), [['ana@example.com', ['trebep']], ['leo@example.com', ['trebep']]]);
+  assert.deepEqual(m.avisos().map((a) => [a.correo, a.leyes]), [['ana@example.com', ['regimen-local']], ['leo@example.com', ['regimen-local']]]);
   assert.deepEqual(await (await pide('ley-39-2015')).json(), { enviados: 0, fallidos: 0, quedan: 0, lleno: false }); // repetir no repite
-  for (const ley of ['trebep', '__proto__', undefined]) assert.equal((await pide(ley)).status, 400); // aún no está a la venta
+  for (const ley of ['regimen-local', '__proto__', undefined]) assert.equal((await pide(ley)).status, 400); // aún no está a la venta
 });
 const avisa = async (m) => (await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'ley-39-2015' }, galleta()))).json();
 const darseDeBaja = (m, a) => baja(m.d)(new Request(`https://tienda.test/api/baja?a=${encodeURIComponent(a)}`, { method: 'POST' }));

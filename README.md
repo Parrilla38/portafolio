@@ -31,7 +31,7 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 ## Añadir un libro
 
 1. Genera el PDF en `parrilla-packs` (`npx tsx libros/<ley>/libro.ts`) y súbelo al almacén privado como `libros/<slug>.pdf`.
-2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». Cada ley en camino tiene ya su página: `ley-39-2015.html`, `ley-40-2015.html` y `trebep.html`.
+2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». A la venta están `constitucion.html`, `ley-39-2015.html` y `trebep.html`; `ley-40-2015.html` es la única página en camino.
 
 ## Avisar cuando sale una ley
 
@@ -62,8 +62,8 @@ Solo opina quien compró, desde `/gracias` con su enlace, una vez por pedido y h
 ## Enlaces
 
 - `/ig` y `/tt` llevan a la portada y guardan el origen (`ref`). `/pack`, `/empieza` y `/enlaces` también van a la portada.
-- `/tt/constitucion` o `/ig/constitucion` llevan directos a la compra; también valen `ley-39-2015`, `ley-40-2015`, `trebep` y `muestra`.
-- `/regalo/<slug>`: material gratis de los vídeos. Se añade en `assets/regalos/regalos.js`. `/muestra` es la muestra del libro.
+- `/tt/constitucion` o `/ig/constitucion` llevan directos a la compra; también valen `ley-39-2015`, `ley-40-2015`, `trebep`, `muestra`, `muestra-ley-39` y `muestra-trebep`.
+- `/regalo/<slug>`: material gratis de los vídeos. Se añade en `assets/regalos/regalos.js`. `/muestra`, `/muestra-ley-39` y `/muestra-trebep` son las muestras de los libros.
 - Lista de espera de la plataforma: `https://www.coposita.es/proximamente`, con el origen en `ref`.
 
 ## Pruebas
