@@ -6,6 +6,13 @@
 // libro (opcional): el libro que se ofrece debajo; si falta, el de la Constitución.
 // Campos: titulo, descripcion (nada que el PDF no diga), archivo, paginas y fecha (AAAA-MM-DD, ordena la lista).
 window.REGALOS = {
+  "bachiller": {
+    titulo: "2.165 plazas con Bachiller: todo para apuntarte",
+    descripcion: "Hacienda y Seguridad Social comparadas: requisitos, examen, solicitud paso a paso, papeles, calendario hasta el 26 de enero y los dos temarios.",
+    archivo: "2165-plazas-bachiller.pdf",
+    paginas: 10,
+    fecha: "2026-12-29"
+  },
   "muestra": {
     titulo: "Muestra del libro de la Constitución",
     descripcion: "Mira el libro por dentro: el edificio entero y el principio de la Corona, con la ley en claro y sus trucos.",
