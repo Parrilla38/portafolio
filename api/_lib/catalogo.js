@@ -52,7 +52,7 @@ export const LIBROS = {
     descripcion: 'La Ley de Igualdad y la de Violencia de Género enteras, en claro y con trucos para el test. Libro digital en PDF.',
     precio: 2990,
     moneda: 'eur',
-    aLaVentaDesde: '2026-12-30T12:00:00+01:00', // Ajustar a la hora real al publicar
+    aLaVentaDesde: '2026-12-29T20:07:00+01:00',
     archivo: 'libros/igualdad.pdf',
     descarga: 'Igualdad y Violencia de Género, calle a calle · Parrilla_Opos.pdf',
     espera: ['igualdad', 'violencia-de-genero'], // Se podía pedir aviso de cada ley por separado

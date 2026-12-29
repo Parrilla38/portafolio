@@ -56,7 +56,9 @@
   }
   // Los botones de comprar que están lejos del pago llevan a la casilla que falta. Si ya está marcada, pagan
   function alPago(f){
-    var acepta=f.elements.acepta;evento('barra_comprar');
+    var acepta=f.elements.acepta;
+    if(f.querySelector('[type=submit]').disabled)return; // ya se está abriendo el pago
+    evento('barra_comprar');
     acepta.closest('.acepto').scrollIntoView({block:'center'});
     if(acepta.checked)f.requestSubmit();else acepta.focus({preventScroll:true});
   }
