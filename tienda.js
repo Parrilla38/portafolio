@@ -62,7 +62,7 @@
   if(pack){
     var marcados=function(){return[].slice.call(pack.querySelectorAll('[name=libros]:checked')).map(function(c){return c.value;});};
     // «64,90 €» en céntimos, y al revés sin decimales si no hacen falta
-    var centimos=function(li){return Number(li.querySelector('b').textContent.replace(/\D/g,''));},euros=function(c){return(c%100?(c/100).toFixed(2).replace('.',','):c/100)+' €';};
+    var centimos=function(li){return Number(li.querySelector('b').textContent.replace(/\D/g,''));},euros=function(c){return(c%100?(c/100).toFixed(2).replace('.',','):c/100)+'\u00a0€';};
     var cuenta=function(){
       var n=marcados().length,dice=pack.querySelector('.elegido');
       pack.querySelectorAll('.tarifas li').forEach(function(li){li.classList.toggle('va',Number(li.getAttribute('data-n'))===n);});
