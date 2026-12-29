@@ -17,6 +17,8 @@ El libro solo se entrega al navegador que compró (cookie) o con el enlace firma
 
 Un pack es una sola compra con varios libros. Los precios están en `PACK` (`api/_lib/catalogo.js`): 2 libros, 49,90 €; 3 libros, 64,90 €. `/api/comprar` acepta `slugs` y el precio lo pone siempre el servidor. El pedido guarda sus libros en la metadata de Stripe (`slug` unido con `+`), y cada uno se descarga con `/api/descarga?pedido=…&libro=<slug>`. Llega un solo correo y se puede dejar una opinión por libro. `/pack`, `/tt/pack` e `/ig/pack` abren «Monta tu pack».
 
+En la portada, cada libro tiene 2 toques: «Ver por dentro» abre su ficha y «Añadir» lo mete en el pack. En el móvil, una barra abajo enseña el total y «Comprar» siempre que no se vea el botón de pagar; nunca salta la casilla de aceptación.
+
 ## Abrir o cerrar la venta
 
 `/api/venta` solo dice «abierta» si están estas variables en Vercel. Si falta una, el botón pasa a «Muy pronto a la venta».
@@ -35,7 +37,7 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 ## Añadir un libro
 
 1. Genera el PDF en `parrilla-packs` (`npx tsx libros/<ley>/libro.ts`) y súbelo al almacén privado como `libros/<slug>.pdf`.
-2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». A la venta están `constitucion.html`, `ley-39-2015.html`, `ley-40-2015.html`, `igualdad.html` (2 leyes en 1 libro) y `trebep.html`; las leyes en camino solo tienen casilla y enlace corto. Suma también el libro a la tarifa del pack en `index.html`.
+2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, añádelo a la lista de «Monta tu pack» (enlace a su ficha y botón «Añadir»), a las muestras, a «Cada ley tiene su historia» y al pie, y quita su casilla de los avisos. A la venta están `constitucion.html`, `ley-39-2015.html`, `ley-40-2015.html`, `igualdad.html` (2 leyes en 1 libro) y `trebep.html`; las leyes en camino solo tienen casilla y enlace corto. Suma también el libro a la tarifa del pack en `index.html`.
 
 ## Avisar cuando sale una ley
 
@@ -71,6 +73,8 @@ Solo opina quien compró, desde `/gracias` con su enlace, una vez por pedido y h
 - `/tt/constitucion` o `/ig/constitucion` llevan directos a la compra; también valen `ley-39-2015`, `ley-40-2015`, `igualdad`, `trebep`, `muestra`, `muestra-ley-39`, `muestra-ley-40`, `muestra-igualdad` y `muestra-trebep`.
 - `/regalo/<slug>`: material gratis de los vídeos. Se añade en `assets/regalos/regalos.js`. `/muestra`, `/muestra-ley-39` y `/muestra-trebep` son las muestras de los libros.
 - Lista de espera de la plataforma: `https://www.coposita.es/proximamente`, con el origen en `ref`.
+
+Cada ficha tiene su imagen para compartir (`og-<slug>.png`, 1200 × 630) y la portada, `og-portada.png`, con los 5 libros: hay que rehacerla al sumar uno. No llevan cifras, para que no caduquen.
 
 ## Pruebas
 

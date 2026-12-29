@@ -317,6 +317,17 @@ test('la portada ofrece en el pack los libros a la venta, con sus precios', () =
   const tarifas = Object.fromEntries([...portada.matchAll(/<li data-n="(\d)"><span>[^<]*<\/span><b>([^<]+)<\/b>/g)].map((m) => [m[1], m[2]]));
   assert.deepEqual(tarifas, Object.fromEntries(Object.keys(LIBROS).map((_, i) => [i + 1, euros(precioDe(i + 1) || SUELTO)])));
 });
+test('la portada deja ver cada libro por dentro sin marcarlo, y cada ficha lleva a su contenido y al pack', () => {
+  const lee = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), portada = lee('index.html');
+  const filas = [...portada.matchAll(/<li class="tomo"><a href="\/([^"]+)"[^>]*>.*?<\/a><label[^>]*><input type="checkbox" name="libros" value="([^"]+)"/g)];
+  assert.deepEqual(filas.map((m) => m[1]).sort(), Object.keys(LIBROS).sort());
+  for (const [, enlace, valor] of filas) assert.equal(enlace, valor);
+  for (const slug of Object.keys(LIBROS)) {
+    const ficha = lee(`${slug}.html`);
+    assert.ok(ficha.includes(`href="/?libros=${slug}#pack"`) && ficha.includes('href="#trae"') && ficha.includes('id="trae"'), slug);
+    assert.ok(ficha.includes(`/og-${slug}.png`) && existsSync(new URL(`../og-${slug}.png`, import.meta.url)), slug);
+  }
+});
 test('el precio escrito en la web es el que se cobra', async () => {
   for (const f of ['index.html', 'constitucion.html', 'ley-39-2015.html', 'ley-40-2015.html', 'igualdad.html', 'trebep.html', 'regalo.html', 'regalo.js']) {
     const precios = (await readFile(new URL(`../${f}`, import.meta.url), 'utf8')).match(/\d+,\d\d €/g);

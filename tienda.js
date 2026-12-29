@@ -34,7 +34,7 @@
 
   // El pago, igual para un libro que para un pack. `que` dice qué se compra, o nada si aún falta elegir
   function pago(forma,que,clic){
-    var acepta=forma.elements.acepta,caja=acepta.closest('.acepto'),boton=forma.querySelector('[type=submit]'),aviso=forma.querySelector('.aviso'),rotulo=boton.textContent,codigo=forma.elements.codigo;
+    var acepta=forma.elements.acepta,caja=acepta.closest('.acepto'),boton=forma.querySelector('[type=submit]'),aviso=forma.querySelector('.aviso'),de=boton.textContent,rotulo=function(){return boton.dataset.rotulo||de;},codigo=forma.elements.codigo;
     codigo.addEventListener('input',function(){aviso.textContent='';codigo.classList.remove('falta');codigo.removeAttribute('aria-invalid');});
     acepta.addEventListener('change',function(){caja.classList.remove('falta');aviso.textContent='';});
     forma.addEventListener('submit',function(e){
@@ -46,36 +46,53 @@
       fetch('/api/comprar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pide)})
         .then(function(r){return r.json();})
         .then(function(d){if(!d.url)throw new Error(d.error||'');location.href=d.url;})
-        .catch(function(err){boton.disabled=false;boton.textContent=rotulo;aviso.textContent=err.message&&!(err instanceof TypeError)&&!(err instanceof SyntaxError)?err.message:'No se ha podido abrir el pago. Prueba otra vez.';
+        .catch(function(err){boton.disabled=false;boton.textContent=rotulo();aviso.textContent=err.message&&!(err instanceof TypeError)&&!(err instanceof SyntaxError)?err.message:'No se ha podido abrir el pago. Prueba otra vez.';
           // Si lo que falla es el código, se enseña cuál es aunque su desplegable esté cerrado
           if(pide.codigo&&/código/.test(aviso.textContent)){codigo.closest('details').open=true;codigo.classList.add('falta');codigo.setAttribute('aria-invalid','true');codigo.focus();}else boton.focus();
         });
     });
     // Al volver atrás desde el pago, el botón vuelve a estar listo
-    window.addEventListener('pageshow',function(){boton.disabled=false;boton.textContent=rotulo;});
+    window.addEventListener('pageshow',function(){boton.disabled=false;boton.textContent=rotulo();});
+  }
+  // Los botones de comprar que están lejos del pago llevan a la casilla que falta. Si ya está marcada, pagan
+  function alPago(f){
+    var acepta=f.elements.acepta;evento('barra_comprar');
+    acepta.closest('.acepto').scrollIntoView({block:'center'});
+    if(acepta.checked)f.requestSubmit();else acepta.focus({preventScroll:true});
   }
   var forma=document.querySelector('form[data-libro]');
   if(forma){
-    var acepta=forma.elements.acepta;
     pago(forma,function(){return{slug:forma.getAttribute('data-libro')};},function(){return'comprar';});
-    document.querySelectorAll('[data-barra]').forEach(function(b){b.addEventListener('click',function(){evento('barra_comprar');forma.scrollIntoView({block:'center'});if(acepta.checked)forma.requestSubmit();else acepta.focus({preventScroll:true});});});
+    document.querySelectorAll('[data-barra]').forEach(function(b){b.addEventListener('click',function(){alPago(forma);});});
   }
 
   // Monta tu pack: se enciende la tarifa que toca. El precio que se cobra lo pone el servidor
-  var pack=document.querySelector('form[data-pack]');
+  var pack=document.querySelector('form[data-pack]'),barra=document.querySelector('.barra'),pinta;
   if(pack){
     var marcados=function(){return[].slice.call(pack.querySelectorAll('[name=libros]:checked')).map(function(c){return c.value;});};
     // «64,90 €» en céntimos, y al revés sin decimales si no hacen falta
     var centimos=function(li){return Number(li.querySelector('b').textContent.replace(/\D/g,''));},euros=function(c){return(c%100?(c/100).toFixed(2).replace('.',','):c/100)+'\u00a0€';};
     var cuenta=function(){
-      var n=marcados().length,dice=pack.querySelector('.elegido');
+      var n=marcados().length,boton=pack.querySelector('[type=submit]'),dice=pack.querySelector('.elegido');
       pack.querySelectorAll('.tarifas li').forEach(function(li){li.classList.toggle('va',Number(li.getAttribute('data-n'))===n);});
       var li=pack.querySelector('.tarifas .va'),mas=pack.querySelector('.tarifas [data-n="'+(n+1)+'"]');
       dice.textContent=!li?'Marca los libros que quieras.':(n===1?'Has marcado 1 libro: ':'Has marcado '+n+' libros: ')+li.querySelector('b').textContent+' en total.'+(mas?' Añade otro por solo '+euros(centimos(mas)-centimos(li))+' más'+(n===2?' y te llevas un 30\u00a0% para otra compra.':'.'):'');
+      // El botón y la barra del móvil dicen cuánto es
+      var total=li?li.querySelector('b').textContent:'29,90 €',otro=mas?euros(centimos(mas)-centimos(li||mas)):'';
+      boton.dataset.rotulo=n?'Comprar '+(n===1?'1 libro':n+' libros')+' · '+total:'';
+      if(!boton.disabled)boton.textContent=boton.dataset.rotulo||'Comprar y descargar';
+      barra.querySelector('b').textContent=total;
+      barra.querySelector('small').textContent=!n?'Cada libro':(n===1?'1 libro':n+' libros')+(otro?'. Otro, +'+otro:'');
+      barra.querySelector('.boton').textContent=n?'Comprar':'Elegir libros';
+      if(pinta)pinta();
     };
     (new URLSearchParams(location.search).get('libros')||'').split(',').forEach(function(s){pack.querySelectorAll('[name=libros]').forEach(function(c){if(c.value===s)c.checked=true;});});
     pack.addEventListener('change',function(e){if(e.target.name==='libros'){pack.querySelector('.aviso').textContent='';cuenta();}});
     window.addEventListener('pageshow',cuenta);cuenta();
+    barra.querySelector('.boton').addEventListener('click',function(){
+      if(marcados().length)return alPago(pack);
+      evento('clic: Elegir libros');pack.scrollIntoView();pack.querySelector('[name=libros]').focus({preventScroll:true});
+    });
     pago(pack,function(){var m=marcados();return m.length?{slugs:m}:null;},function(p){return p.slugs.length>1?'comprar_pack':'comprar';});
   }
 
@@ -107,14 +124,16 @@
   var pedida=new URLSearchParams(location.search).get('ley');
   if(pedida)document.querySelectorAll('form[data-avisar] [name=leyes]').forEach(function(c){if(c.value===pedida){c.checked=true;document.getElementById('avisame').scrollIntoView();}});
 
-  // La barra del móvil sale cuando el sitio de comprar ya ha quedado arriba
-  var barra=document.querySelector('.barra'),vigila=forma||document.querySelector('[data-vigila]');
-  if(barra&&vigila&&'IntersectionObserver' in window){
-    var bb=barra.querySelector('.boton');
-    // Mientras se monta el pack, la barra se quita: enseña otro precio
-    var pasado=false,enPack=false,pon=function(){var ver=pasado&&!enPack;barra.classList.toggle('ver',ver);barra.setAttribute('aria-hidden',ver?'false':'true');bb.tabIndex=ver?0:-1;};
-    new IntersectionObserver(function(es){pasado=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;pon();}).observe(vigila);
-    if(pack)new IntersectionObserver(function(es){enPack=es[0].isIntersecting;pon();}).observe(pack);
+  // La barra del móvil sale siempre que no se vea un botón de comprar. En la portada, al marcar un libro o al pasar la lista
+  if(barra&&(forma||pack)&&'IntersectionObserver' in window){
+    var bb=barra.querySelector('.boton'),aLaVista=new Set(),listaPasada=false;
+    pinta=function(){
+      var ver=!aLaVista.size&&(!pack||listaPasada||marcados().length>0);
+      barra.classList.toggle('ver',ver);barra.setAttribute('aria-hidden',ver?'false':'true');bb.tabIndex=ver?0:-1;
+    };
+    var ojoPago=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)aLaVista.add(e.target);else aLaVista.delete(e.target);});pinta();},{rootMargin:'0px 0px -76px'});
+    document.querySelectorAll('[data-libro] [type=submit],[data-pack] [type=submit],#comprar [data-barra]').forEach(function(b){ojoPago.observe(b);});
+    if(pack)new IntersectionObserver(function(es){listaPasada=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;pinta();}).observe(pack);
   }
 
   // Los trozos de vídeo van sin sonido y solo corren mientras se ven. Un toque los para o los sigue
