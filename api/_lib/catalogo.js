@@ -6,7 +6,7 @@ export const LIBROS = {
     titulo: 'La Constitución, planta por planta',
     resumen: 'Son 848 páginas con la Constitución entera, resumida y ordenada como un edificio, más de 480 trucos y 223 preguntas con solución.',
     descripcion: 'La Constitución entera, resumida y con trucos para el test. Libro digital en PDF.',
-    precio: 2990, // El precio va escrito también en index, constitucion, ley-39-2015, ley-40-2015, trebep, regalo.html y regalo.js: una prueba lo comprueba.
+    precio: 2990, // El precio va escrito también en index, constitucion, ley-39-2015, ley-40-2015, igualdad, trebep, regalo.html y regalo.js: una prueba lo comprueba.
     moneda: 'eur',
     aLaVentaDesde: '2026-12-28T15:30:00+01:00', // El embudo del panel cuenta desde aquí
     archivo: 'libros/constitucion.pdf',
@@ -45,16 +45,26 @@ export const LIBROS = {
     archivo: 'libros/trebep.pdf',
     descarga: 'El TREBEP, cajón a cajón · Parrilla_Opos.pdf',
   },
+  igualdad: {
+    slug: 'igualdad',
+    titulo: 'Igualdad y Violencia de Género, calle a calle',
+    resumen: 'Son 831 páginas con las 2 leyes enteras, contadas como un barrio, más de 510 trucos y 250 preguntas con solución.',
+    descripcion: 'La Ley de Igualdad y la de Violencia de Género enteras, en claro y con trucos para el test. Libro digital en PDF.',
+    precio: 2990,
+    moneda: 'eur',
+    aLaVentaDesde: '2026-12-30T12:00:00+01:00', // Ajustar a la hora real al publicar
+    archivo: 'libros/igualdad.pdf',
+    descarga: 'Igualdad y Violencia de Género, calle a calle · Parrilla_Opos.pdf',
+    espera: ['igualdad', 'violencia-de-genero'], // Se podía pedir aviso de cada ley por separado
+  },
 };
 
 // Leyes en camino: de estas se puede pedir aviso. Al ponerse una a la venta, pasa a LIBROS y sale de aquí.
-// La portada lleva una casilla por cada una y vercel.json su enlace corto (/igualdad, /tt/igualdad): una prueba lo comprueba.
+// La portada lleva una casilla por cada una y vercel.json su enlace corto (/transparencia, /tt/transparencia): una prueba lo comprueba.
 export const EN_CAMINO = {
   'regimen-local': 'Régimen Local (Ley 7/1985)',
   'contratos-publicos': 'Contratos públicos (Ley 9/2017)',
   transparencia: 'Transparencia (Ley 19/2013)',
-  igualdad: 'Igualdad (Ley Orgánica 3/2007)',
-  'violencia-de-genero': 'Violencia de género (Ley Orgánica 1/2004)',
   'proteccion-de-datos': 'Protección de datos (Ley Orgánica 3/2018)',
   'riesgos-laborales': 'Prevención de riesgos laborales (Ley 31/1995)',
   'estatuto-marco': 'Estatuto Marco (Ley 55/2003)',
@@ -64,6 +74,8 @@ export const EN_CAMINO = {
 
 // Versión de /condiciones que acepta quien compra. Cámbiala cuando cambien.
 export const VERSION_CONDICIONES = '2026-12-29-codigos';
+/** El libro que trae la ley de la que se pidió aviso; si aún no está, la misma ley. */
+export const libroConLey = (ley) => Object.values(LIBROS).find((l) => l.espera?.includes(ley))?.slug ?? ley;
 export const libroDe = (slug) => (typeof slug === 'string' && Object.hasOwn(LIBROS, slug) ? LIBROS[slug] : null);
 
 // Pack: quien compra elige los libros y el precio depende de cuántos son. Va escrito también en index y en la ficha de cada libro: una prueba lo comprueba.

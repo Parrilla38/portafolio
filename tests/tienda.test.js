@@ -176,11 +176,11 @@ const apuntar = (cuerpo, tipo = 'application/json') => new Request('https://tien
 function montarAvisos(env = ENV) { const guardados = []; return { guardados, d: { env, guardarAviso: async (archivo, datos) => { guardados.push({ archivo, datos }); } } }; }
 test('avisar: guarda el correo limpio con sus leyes, y repetir no crea otro archivo', async () => {
   const m = montarAvisos();
-  assert.deepEqual(await (await avisar(m.d)(apuntar({ correo: ' Ana@Example.com ', leyes: ['regimen-local', 'igualdad', 'regimen-local'], ref: 'tt' }))).json(), { apuntado: true });
-  await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['igualdad', 'regimen-local'], ref: '<x>' }));
+  assert.deepEqual(await (await avisar(m.d)(apuntar({ correo: ' Ana@Example.com ', leyes: ['regimen-local', 'transparencia', 'regimen-local'], ref: 'tt' }))).json(), { apuntado: true });
+  await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['transparencia', 'regimen-local'], ref: '<x>' }));
   const [a, b] = m.guardados;
   assert.equal(a.datos.correo, 'ana@example.com');
-  assert.deepEqual(a.datos.leyes, ['igualdad', 'regimen-local']);
+  assert.deepEqual(a.datos.leyes, ['regimen-local', 'transparencia']);
   assert.equal(a.datos.ref, 'tt'); assert.equal(b.datos.ref, 'web');
   assert.match(a.archivo, /^avisos\/[0-9a-f]{40}\.json$/);
   assert.equal(a.archivo, b.archivo);
@@ -189,7 +189,7 @@ test('avisar: correo malo, ley que no está en camino o petición rota no guarda
   const m = montarAvisos();
   for (const correo of ['', 'ana', 'ana@', 'ana@example', 'a b@example.com', 'ana@example.com,b@example.com', '`id`@example.com', 'x|calc&@example.com', '-a@example.com', 'a\u0007@example.com', `${'a'.repeat(250)}@example.com`, ['ana@example.com'], null])
     assert.equal((await avisar(m.d)(apuntar({ correo, leyes: ['regimen-local'] }))).status, 400);
-  for (const leyes of [[], undefined, 'trebep', ['constitucion'], ['ley-39-2015'], ['trebep'], ['ley-40-2015'], ['__proto__'], [['igualdad']]])
+  for (const leyes of [[], undefined, 'trebep', ['constitucion'], ['ley-39-2015'], ['trebep'], ['ley-40-2015'], ['igualdad'], ['violencia-de-genero'], ['__proto__'], [['transparencia']]])
     assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes }))).status, 400);
   assert.equal((await avisar(m.d)(apuntar({ correo: 'ana@example.com', leyes: ['regimen-local'] }, 'text/plain'))).status, 415); // otra web
   for (const roto of ['x', 'null']) assert.equal((await avisar(m.d)(apuntar(roto))).status, 400);
@@ -252,14 +252,14 @@ test('pack: el servidor pone el precio según cuántos libros son, en cualquier 
   assert.equal(c.metadata.precio, '4990');
   assert.equal(c.cancel_url, 'https://tienda.test/?ref=tt&libros=constitucion,trebep#pack');
   await comprar(m.d)(post({ slugs: Object.keys(LIBROS), acepta: true }));
-  assert.equal(m.creadas[1].line_items[0].price_data.unit_amount, 7690);
+  assert.equal(m.creadas[1].line_items[0].price_data.unit_amount, 8690);
   await comprar(m.d)(post({ slugs: ['trebep'], acepta: true }));
   assert.equal(m.creadas[2].line_items[0].price_data.unit_amount, 2990);
   assert.equal(m.creadas[2].metadata.slug, 'trebep');
 });
 test('pack: repetidos, inventados, vacíos o de otro tipo no llegan a Stripe', async () => {
   const m = montar();
-  for (const slugs of [[], ['trebep', 'trebep'], ['trebep', 'igualdad'], ['trebep', '__proto__'], [['trebep'], 'constitucion'], ['constitucion+trebep'], [null], 'trebep', { 0: 'trebep' }])
+  for (const slugs of [[], ['trebep', 'trebep'], ['trebep', 'transparencia'], ['trebep', '__proto__'], [['trebep'], 'constitucion'], ['constitucion+trebep'], [null], 'trebep', { 0: 'trebep' }])
     assert.equal((await comprar(m.d)(post({ slugs, acepta: true }))).status, 404, JSON.stringify(slugs));
   assert.equal((await comprar(m.d)(post({ slugs: ['trebep', 'constitucion'] }))).status, 400); // sin aceptar
   assert.equal(m.creadas.length, 0);
@@ -318,7 +318,7 @@ test('la portada ofrece en el pack los libros a la venta, con sus precios', () =
   assert.deepEqual(tarifas, Object.fromEntries(Object.keys(LIBROS).map((_, i) => [i + 1, euros(precioDe(i + 1) || SUELTO)])));
 });
 test('el precio escrito en la web es el que se cobra', async () => {
-  for (const f of ['index.html', 'constitucion.html', 'ley-39-2015.html', 'ley-40-2015.html', 'trebep.html', 'regalo.html', 'regalo.js']) {
+  for (const f of ['index.html', 'constitucion.html', 'ley-39-2015.html', 'ley-40-2015.html', 'igualdad.html', 'trebep.html', 'regalo.html', 'regalo.js']) {
     const precios = (await readFile(new URL(`../${f}`, import.meta.url), 'utf8')).match(/\d+,\d\d €/g);
     assert.ok(precios.length); for (const l of Object.values(LIBROS)) assert.equal(l.precio, SUELTO);
     for (const p of precios) assert.ok(ESCRITOS.includes(p), `${f}: ${p}`);
@@ -329,7 +329,7 @@ test('quien compró a otro precio sigue teniendo su libro', async () => {
   assert.equal((await pedido(montar({ s }).d)(de('pedido'))).status, 200);
 });
 test('devoluciones: las casillas de compra dicen lo mismo que las condiciones', async () => {
-  for (const f of ['index', 'constitucion', 'ley-39-2015', 'ley-40-2015', 'trebep', 'condiciones']) {
+  for (const f of ['index', 'constitucion', 'ley-39-2015', 'ley-40-2015', 'igualdad', 'trebep', 'condiciones']) {
     const h = readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8');
     assert.match(h, /una vez comprados?, (pierdo el derecho a desistir y )?no se admiten devoluciones/i); assert.doesNotMatch(h, /puedo pedir que me devuelvan|si todavía no has descargado/i);
   }
@@ -338,7 +338,7 @@ test('precios: cada libro de más cuesta menos que el anterior, y desde el sexto
   const total = [0, SUELTO, ...[2, 3, 4, 5, 6, 7, 12].map(precioDe)];
   assert.deepEqual(total.slice(1), [2990, 4990, 6490, 7690, 8690, 9690, 10690, 15690]);
   for (let n = 3; n <= 5; n++) assert.ok(total[n] - total[n - 1] < total[n - 1] - total[n - 2]);
-  for (const f of ['constitucion', 'ley-39-2015', 'ley-40-2015', 'trebep', 'index']) assert.match(readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8'), new RegExp(`segundo (libro )?te sale por ${(PACK[2] - SUELTO) / 100} ?(&nbsp;)?€ y el tercero por ${(PACK[3] - PACK[2]) / 100} ?(&nbsp;)?€`));
+  for (const f of ['constitucion', 'ley-39-2015', 'ley-40-2015', 'igualdad', 'trebep', 'index']) assert.match(readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8'), new RegExp(`segundo (libro )?te sale por ${(PACK[2] - SUELTO) / 100} ?(&nbsp;)?€ y el tercero por ${(PACK[3] - PACK[2]) / 100} ?(&nbsp;)?€`));
 });
 
 // Código de descuento: un Stripe y un almacén de mentira que recuerdan lo que pasa.

@@ -188,7 +188,7 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{display:inline-b
   .paginas{margin-inline:0;padding-inline:4px 8px}
   .inicio .saludo,.proxima .saludo{grid-column:1}.inicio .destacado,.proxima .pantalla{grid-column:2}.portada.inicio .ancho,.portada.proxima .ancho{grid-template-columns:1.1fr .9fr}
   .inicio .lema{font-size:1.3rem}.destacado{padding:22px;gap:22px}.destacado strong{font-size:1.7rem}.pantalla{width:320px}
-  .historias{margin-inline:0;padding-inline:0 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;overflow:visible}
+  .historias{margin-inline:0;padding-inline:0 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;overflow:visible}
   .pasos{grid-template-columns:repeat(3,1fr);gap:28px}.pasos li{grid-template-columns:1fr;align-content:start}
   .pares{grid-template-columns:1fr 1fr;gap:64px 56px}.duo{gap:16px}
   .par.grande{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center}.grande h3{font-size:2.1rem;margin-bottom:12px}.grande .dice p{font-size:1.16rem}
@@ -216,6 +216,7 @@ footer .ancho{display:flex;flex-wrap:wrap;gap:8px 22px}footer a{display:inline-b
 /* Monta tu pack */
 #pack{background:var(--azul2);border-block:4px solid var(--tinta)}
 .pack{display:grid;gap:28px}
+.acera{font:800 1.15rem/1.2 var(--t);margin:0 0 10px}.acera:not(:first-child){margin-top:26px}
 .tomos{border:0}.tomos legend{font:800 1.2rem/1.2 var(--t);margin-bottom:14px}
 .tomos .fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
 .tomo{position:relative;display:block;cursor:pointer;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:8px}

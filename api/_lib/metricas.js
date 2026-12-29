@@ -1,4 +1,4 @@
-import { LIBROS } from './catalogo.js';
+import { LIBROS, libroConLey } from './catalogo.js';
 
 // Los números del panel. Visitas y clics salen de Vercel Web Analytics; las ventas, de Stripe. Aquí no se guarda nada.
 const ZONA = 'Europe/Madrid', DIA = 86400000, TOPE_PAGOS = 3000;
@@ -87,8 +87,8 @@ export async function ventasDe({ stripe, env, dias }) {
 /** Quién espera cada ley, solo en números: los correos no salen del almacén. `cuentas`, null si no se han podido leer. */
 export function resumenDeEspera(avisos, nombres, cuentas = {}) {
   const avisadas = cuentas ?? {};
-  const personas = (l) => new Set(avisos.filter((a) => !l || a.leyes.includes(l)).map((a) => a.correo)).size;
-  const leyes = [...new Set([...Object.keys(nombres), ...avisos.flatMap((a) => a.leyes), ...Object.keys(avisadas)])];
+  const personas = (l) => new Set(avisos.filter((a) => !l || a.leyes.some((x) => libroConLey(x) === l)).map((a) => a.correo)).size;
+  const leyes = [...new Set([...Object.keys(nombres), ...avisos.flatMap((a) => a.leyes.map(libroConLey)), ...Object.keys(avisadas)])];
   const porDia = {};
   for (const a of avisos) { const d = diaDe(Date.parse(a.fecha)); porDia[d] = (porDia[d] ?? 0) + 1; }
   return { personas: personas(), porDia, sinCuentas: cuentas === null, leyes: leyes.map((slug) => ({ slug, nombre: nombres[slug] ?? LIBROS[slug]?.titulo ?? slug, esperan: personas(slug), avisadas: avisadas[slug] ?? null, aLaVenta: Object.hasOwn(LIBROS, slug) })) };

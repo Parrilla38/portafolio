@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { claveDeSalida } from './avisos.js';
-import { EN_CAMINO, LIBROS, libroDe } from './catalogo.js';
+import { EN_CAMINO, LIBROS, libroConLey, libroDe } from './catalogo.js';
 import { correoDeSalida } from './correo.js';
 import { diaDe, listaDeDias, resumenDeEspera, ventasDe, visitasYClics } from './metricas.js';
 import { MOTIVOS, decidirOpinion, opinionesDelPanel } from './opiniones.js';
@@ -67,21 +67,22 @@ async function avisarSalida(d, ley, base) {
   const { env, leerAvisos, leerAviso, guardarDeNuevo, borrarAvisos, enviarCorreo, esperar } = d;
   const libro = libroDe(ley), limite = Date.now() + 40000;
   if (!libro) return no('Esa ley todavía no está a la venta.', 400);
+  const espera = (a) => a?.leyes.some((l) => libroConLey(l) === ley);
   const quitar = async ({ archivo, version, ...a }) => {
-    const leyes = a.leyes.filter((l) => l !== ley);
+    const leyes = a.leyes.filter((l) => libroConLey(l) !== ley);
     if (leyes.length) await guardarDeNuevo(archivo, { ...a, leyes }, version); else await borrarAvisos([archivo]);
   };
   let enviados = 0, quitados = 0, fallidos = 0, bajas = 0, lleno = false;
   try {
     const personas = new Map();
-    for (const a of await leerAvisos()) if (a.leyes.includes(ley)) personas.set(a.correo, [...(personas.get(a.correo) ?? []), a.archivo]);
+    for (const a of await leerAvisos()) if (espera(a)) personas.set(a.correo, [...(personas.get(a.correo) ?? []), a.archivo]);
     // Sin orden fijo: unas direcciones que fallen siempre no dejan sin aviso a las de detrás.
     for (const [para, archivos] of [...personas].map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1])) {
       if (enviados >= POR_TANDA || Date.now() > limite) break;
       if (enviados + fallidos) await esperar(600); // Resend limita los envíos por segundo
       // Se vuelve a mirar justo antes: puede haberse dado de baja mientras salían los demás.
       const avisos = [];
-      for (const archivo of archivos) { const a = await leerAviso(archivo); if (a?.leyes.includes(ley)) avisos.push(a); }
+      for (const archivo of archivos) { const a = await leerAviso(archivo); if (espera(a)) avisos.push(a); }
       if (!avisos.length) { bajas++; continue; }
       // Queda un solo aviso con esta ley, y se quita después de enviar: si algo falla, sigue en la lista y no recibe dos correos.
       const suyo = avisos.find((a) => a.leyes.length > 1) ?? avisos[0], codigo = codigoDeBaja(suyo.archivo.slice(7, 47), env);

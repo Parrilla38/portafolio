@@ -36,6 +36,14 @@ window.REGALOS = {
     fecha: "2026-12-29",
     libro: "ley-40-2015"
   },
+  "muestra-igualdad": {
+    titulo: "Muestra del libro de Igualdad y Violencia de Género",
+    descripcion: "Mira el libro por dentro: el plano del barrio, la discriminación directa e indirecta y el acoso sexual, con la ley en claro, sus trucos y su práctica.",
+    archivo: "muestra-igualdad.pdf",
+    paginas: 12,
+    fecha: "2026-12-29",
+    libro: "igualdad"
+  },
   "muestra-trebep": {
     titulo: "Muestra del libro del TREBEP",
     descripcion: "Mira el libro por dentro: el archivador entero y los cuerpos, escalas y grupos, con la ley en claro, sus trucos y su práctica.",

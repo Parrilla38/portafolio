@@ -98,6 +98,20 @@ test('avisar: quien ya ha recibido el aviso sale de la espera, y el panel dice a
   assert.deepEqual(await avisa(n), { enviados: 1, fallidos: 0, quedan: 0, lleno: false }); // si no se puede anotar, el envío vale igual
   assert.ok(!n.avisos().some((a) => a.leyes.includes('ley-39-2015')));
 });
+test('avisar: quien esperaba Igualdad, Violencia de género o las dos recibe un solo correo, y el panel los suma', async () => {
+  const m = montar(), a = (letra, correo, leyes) => ({ ...AVISOS()[0], archivo: `avisos/${id(letra)}.json`, correo, leyes });
+  const vivos = new Map([a('a', 'uno@example.com', ['igualdad']), a('b', 'uno@example.com', ['regimen-local', 'violencia-de-genero']), a('c', 'dos@example.com', ['violencia-de-genero']), a('d', 'tres@example.com', ['igualdad', 'violencia-de-genero']), a('e', 'cuatro@example.com', ['regimen-local'])].map((x) => [x.archivo, x]));
+  m.d.leerAvisos = async () => [...vivos.values()]; m.d.leerAviso = async (f) => vivos.get(f) ?? null;
+  m.d.borrarAvisos = async (fs) => { for (const f of fs) vivos.delete(f); };
+  const guardar = m.d.guardarDeNuevo; m.d.guardarDeNuevo = async (f, x, v) => { if (f.startsWith('avisos/')) vivos.set(f, { ...x, archivo: f }); else return guardar(f, x, v); };
+  const panel = async () => (await (await verPanel(m.d)(ver(galleta()))).json()).espera.leyes;
+  const antes = await panel();
+  assert.equal(antes.find((l) => l.slug === 'igualdad').esperan, 3); assert.ok(antes.find((l) => l.slug === 'igualdad').aLaVenta);
+  assert.ok(!antes.some((l) => l.slug === 'violencia-de-genero'));
+  assert.deepEqual(await (await ordenPanel(m.d)(orden({ orden: 'avisar', ley: 'igualdad' }, galleta()))).json(), { enviados: 3, fallidos: 0, quedan: 0, lleno: false });
+  assert.deepEqual(m.correos.map((c) => c.para).sort(), ['dos@example.com', 'tres@example.com', 'uno@example.com']);
+  assert.deepEqual([...vivos.values()].map((x) => [x.correo, x.leyes]).sort(), [['cuatro@example.com', ['regimen-local']], ['uno@example.com', ['regimen-local']]]);
+});
 test('avisar: si se envía pero no se puede quitar de la lista, no se cuenta y al repetir usa la misma clave', async () => {
   const m = montar(), guardar = m.d.guardarDeNuevo, borrar = m.d.borrarAvisos;
   m.d.guardarDeNuevo = async (a, ...x) => { if (a.startsWith('avisos/')) throw new Error('caído'); return guardar(a, ...x); };

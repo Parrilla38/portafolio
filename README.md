@@ -35,11 +35,13 @@ Ninguna clave ni ningún libro completo se guarda en este repositorio, que es p�
 ## Añadir un libro
 
 1. Genera el PDF en `parrilla-packs` (`npx tsx libros/<ley>/libro.ts`) y súbelo al almacén privado como `libros/<slug>.pdf`.
-2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». A la venta están `constitucion.html`, `ley-39-2015.html`, `ley-40-2015.html` y `trebep.html`; las leyes en camino solo tienen casilla y enlace corto. Suma también el libro a la tarifa del pack en `index.html`.
+2. Añádelo en `api/_lib/catalogo.js` y su página (copia `constitucion.html`). En `index.html`, quítale el «Próximamente». A la venta están `constitucion.html`, `ley-39-2015.html`, `ley-40-2015.html`, `igualdad.html` (2 leyes en 1 libro) y `trebep.html`; las leyes en camino solo tienen casilla y enlace corto. Suma también el libro a la tarifa del pack en `index.html`.
 
 ## Avisar cuando sale una ley
 
-Las páginas de «Próximamente» y la portada recogen correos con `POST /api/avisar`. Se guardan en el almacén privado (`avisos/`), nunca aquí. Las leyes que admiten aviso están en `EN_CAMINO` (`api/_lib/catalogo.js`); cada una lleva su casilla en `index.html`. Las que no tienen página propia van con enlace corto en `vercel.json`: `/igualdad`, `/tt/igualdad` o `/ig/igualdad` abren la lista con esa ley marcada. Al darle página propia, quítala del enlace sin red y mueve las otras 2 al grupo de las páginas.
+Las páginas de «Próximamente» y la portada recogen correos con `POST /api/avisar`. Se guardan en el almacén privado (`avisos/`), nunca aquí. Las leyes que admiten aviso están en `EN_CAMINO` (`api/_lib/catalogo.js`); cada una lleva su casilla en `index.html`. Las que no tienen página propia van con enlace corto en `vercel.json`: `/transparencia`, `/tt/transparencia` o `/ig/transparencia` abren la lista con esa ley marcada. Al darle página propia, quítala del enlace sin red y mueve las otras 2 al grupo de las páginas.
+
+Si un libro trae varias leyes, `espera` en el catálogo dice cuáles: quien esperaba cualquiera de ellas recibe un solo correo.
 
 - Ver los correos de una ley: `node herramientas/avisos.mjs lista ley-39-2015`
 - Dar de baja: `node herramientas/avisos.mjs borrar correo@ejemplo.es`
@@ -66,7 +68,7 @@ Solo opina quien compró, desde `/gracias` con su enlace, una vez por pedido y h
 ## Enlaces
 
 - `/ig` y `/tt` llevan a la portada y guardan el origen (`ref`). `/pack`, `/empieza` y `/enlaces` también van a la portada.
-- `/tt/constitucion` o `/ig/constitucion` llevan directos a la compra; también valen `ley-39-2015`, `ley-40-2015`, `trebep`, `muestra`, `muestra-ley-39`, `muestra-ley-40` y `muestra-trebep`.
+- `/tt/constitucion` o `/ig/constitucion` llevan directos a la compra; también valen `ley-39-2015`, `ley-40-2015`, `igualdad`, `trebep`, `muestra`, `muestra-ley-39`, `muestra-ley-40`, `muestra-igualdad` y `muestra-trebep`.
 - `/regalo/<slug>`: material gratis de los vídeos. Se añade en `assets/regalos/regalos.js`. `/muestra`, `/muestra-ley-39` y `/muestra-trebep` son las muestras de los libros.
 - Lista de espera de la plataforma: `https://www.coposita.es/proximamente`, con el origen en `ref`.
 

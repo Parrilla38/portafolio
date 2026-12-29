@@ -103,17 +103,17 @@
   ],
   "redirects": [
     {
-      "source": "/:ley(regimen-local|contratos-publicos|transparencia|igualdad|violencia-de-genero|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
+      "source": "/:ley(regimen-local|contratos-publicos|transparencia|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
       "destination": "/?ley=:ley",
       "statusCode": 302
     },
     {
-      "source": "/ig/:ley(regimen-local|contratos-publicos|transparencia|igualdad|violencia-de-genero|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
+      "source": "/ig/:ley(regimen-local|contratos-publicos|transparencia|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
       "destination": "/?ref=ig&ley=:ley",
       "statusCode": 302
     },
     {
-      "source": "/tt/:ley(regimen-local|contratos-publicos|transparencia|igualdad|violencia-de-genero|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
+      "source": "/tt/:ley(regimen-local|contratos-publicos|transparencia|proteccion-de-datos|riesgos-laborales|estatuto-marco|autonomia-del-paciente|general-de-sanidad)",
       "destination": "/?ref=tt&ley=:ley",
       "statusCode": 302
     },
@@ -133,17 +133,37 @@
       "statusCode": 302
     },
     {
+      "source": "/violencia-de-genero",
+      "destination": "/igualdad",
+      "statusCode": 302
+    },
+    {
+      "source": "/ig/violencia-de-genero",
+      "destination": "/igualdad?ref=ig",
+      "statusCode": 302
+    },
+    {
+      "source": "/tt/violencia-de-genero",
+      "destination": "/igualdad?ref=tt",
+      "statusCode": 302
+    },
+    {
+      "source": "/muestra-igualdad",
+      "destination": "/regalo/muestra-igualdad",
+      "statusCode": 302
+    },
+    {
       "source": "/muestra-trebep",
       "destination": "/regalo/muestra-trebep",
       "statusCode": 302
     },
     {
-      "source": "/ig/:ley(constitucion|ley-39-2015|ley-40-2015|trebep|muestra|muestra-ley-39|muestra-ley-40|muestra-trebep)",
+      "source": "/ig/:ley(constitucion|ley-39-2015|ley-40-2015|igualdad|trebep|muestra|muestra-ley-39|muestra-ley-40|muestra-igualdad|muestra-trebep)",
       "destination": "/:ley?ref=ig",
       "statusCode": 302
     },
     {
-      "source": "/tt/:ley(constitucion|ley-39-2015|ley-40-2015|trebep|muestra|muestra-ley-39|muestra-ley-40|muestra-trebep)",
+      "source": "/tt/:ley(constitucion|ley-39-2015|ley-40-2015|igualdad|trebep|muestra|muestra-ley-39|muestra-ley-40|muestra-igualdad|muestra-trebep)",
       "destination": "/:ley?ref=tt",
       "statusCode": 302
     },
