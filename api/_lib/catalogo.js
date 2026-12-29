@@ -30,7 +30,7 @@ export const LIBROS = {
     descripcion: 'El TREBEP entero, en claro y con trucos para el test. Libro digital en PDF.',
     precio: 2990,
     moneda: 'eur',
-    aLaVentaDesde: '2026-12-29T12:00:00+01:00', // Ajustar a la hora real al publicar
+    aLaVentaDesde: '2026-12-29T12:20:00+01:00',
     archivo: 'libros/trebep.pdf',
     descarga: 'El TREBEP, cajón a cajón · Parrilla_Opos.pdf',
   },
