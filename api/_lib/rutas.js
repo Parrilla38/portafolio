@@ -137,7 +137,7 @@ export const descarga = ({ env, stripe, leerLibro, personalizar, leerJson, crear
 };
 
 /** POST /api/stripe-webhook: al confirmarse el pago, manda el enlace por correo. */
-export const webhook = ({ env, stripe, enviarCorreo, leerJson, crearJson }) => async (peticion) => {
+export const webhook = ({ env, stripe, enviarCorreo, leerJson, crearJson, topeNota = 3000 }) => async (peticion) => {
   let evento;
   try {
     evento = await stripe().webhooks.constructEventAsync(await peticion.text(), peticion.headers.get('stripe-signature') ?? '', env.STRIPE_WEBHOOK_SECRET ?? '');
@@ -152,8 +152,8 @@ export const webhook = ({ env, stripe, enviarCorreo, leerJson, crearJson }) => a
   try {
     const regalo = regaloDe(p, env), c = correoDeCompra(p, { base: baseDe(env, peticion), clave: claveDe(p.id, env), regalo });
     await enviarCorreo({ para, asunto: c.asunto, texto: c.texto, html: c.html, clave: `libro-${p.id}` }, env);
-    // Después del correo: los libros van primero. Si falla, Stripe repite el aviso y Resend no manda el correo 2 veces.
-    if (regalo) await apuntarCodigo(p, regalo.codigo, { leerJson, crearJson });
+    // Después del correo: los libros van primero. Si falla, Stripe repite el aviso; Resend no repite el correo durante 24 horas.
+    if (regalo) await conTope(apuntarCodigo(p, regalo.codigo, { leerJson, crearJson }), topeNota);
   } catch (e) {
     console.error('correo', e?.message ?? e);
     return json({ error: 'El correo no ha salido.' }, 500); // Stripe lo reintenta

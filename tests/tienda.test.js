@@ -430,3 +430,17 @@ test('código: no se confunde al copiarlo y cambia con cada pedido', () => {
   assert.match(CODIGO, /^PARRA-[A-HJKMNP-TV-Z2-9]{5}-[A-HJKMNP-TV-Z2-9]{5}$/);
   assert.equal(limpiarCodigo(CODIGO.toLowerCase()), CODIGO); assert.notEqual(codigoDe('cs_test_otroPedido123', ENV), CODIGO);
 });
+test('código: si el almacén se queda colgado, el aviso de Stripe no espera para siempre', async () => {
+  const m = conCodigo(); m.d.leerJson = () => new Promise(() => {}); m.d.topeNota = 20;
+  assert.equal((await webhook(m.d)(await aviso(evento(tres({ payment_intent: 'pi_1' }))))).status, 500); assert.equal(m.correos.length, 1);
+});
+test('código: ninguna página lo manda a la analítica', async () => {
+  const { readdirSync } = await import('node:fs'), raiz = new URL('../', import.meta.url); let n = 0;
+  for (const f of readdirSync(raiz).filter((x) => x.endsWith('.html'))) {
+    const t = readFileSync(new URL(f, raiz), 'utf8'); if (!t.includes('/_vercel/insights/')) continue; n++;
+    const w = {}; new Function('window', t.match(/<script>(window\.va=.*?)<\/script>/)[1])(w);
+    const [nombre, limpia] = w.vaq[0]; assert.equal(nombre, 'beforeSend', f);
+    assert.deepEqual(limpia({ type: 'pageview', url: `https://x.es/?ref=tt&codigo=${CODIGO}#pack` }), { type: 'pageview', url: 'https://x.es/?ref=tt#pack' }, f);
+  }
+  assert.ok(n >= 9);
+});

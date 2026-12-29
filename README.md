@@ -26,7 +26,7 @@ Un pack es una sola compra con varios libros. Los precios están en `PACK` (`api
 | `VENTA_ABIERTA` | `si` para vender |
 | `STRIPE_SECRET_KEY` | Clave restringida de Stripe |
 | `STRIPE_WEBHOOK_SECRET` | Firma del webhook |
-| `SECRETO_ENLACES` | Firma de los enlaces del correo: 32 caracteres al azar o más. Si se cambia, dejan de valer los enlaces ya enviados |
+| `SECRETO_ENLACES` | Firma de los enlaces del correo: 32 caracteres al azar o más. Si se cambia, dejan de valer los enlaces y los códigos de descuento ya enviados, y cada pedido de 3 libros o más recibe un código nuevo. Tampoco hay que borrar `codigos/` del almacén: es lo único que recuerda qué códigos se han usado |
 | `RESEND_API_KEY`, `CORREO_DESDE` | Envío del correo |
 | `BLOB_READ_WRITE_TOKEN` | Almacén privado de Vercel con los PDF |
 
