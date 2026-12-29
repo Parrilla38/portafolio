@@ -30,7 +30,7 @@ export const LIBROS = {
     descripcion: 'La Ley 40/2015 entera, en claro y con trucos para el test. Libro digital en PDF.',
     precio: 2990,
     moneda: 'eur',
-    aLaVentaDesde: '2026-12-30T12:00:00+01:00', // Ajustar a la hora real al publicar
+    aLaVentaDesde: '2026-12-29T17:45:00+01:00',
     archivo: 'libros/ley-40-2015.pdf',
     descarga: 'La Ley 40-2015, puerta a puerta · Parrilla_Opos.pdf',
   },
