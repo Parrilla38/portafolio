@@ -18,7 +18,7 @@ export function limpiarLeyes(v) {
   return [...new Set(v)].sort();
 }
 
-/** Una clave fija por persona y ley: si el envío se repite, Resend no manda un segundo correo. */
+/** Una clave fija por persona y ley: si el envío se repite, Resend no manda un segundo correo. Resend solo recuerda la clave un tiempo: un envío a medias se repite el mismo día. */
 export const claveDeSalida = (correo, ley, env) => `salida-${ley}-${createHmac('sha256', env.SECRETO_ENLACES).update(JSON.stringify(['salida', correo, ley])).digest('hex').slice(0, 40)}`;
 
 /** Mismo correo y mismas leyes, mismo archivo: apuntarse 2 veces no duplica. El correo no se ve en el nombre. */

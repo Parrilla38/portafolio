@@ -90,16 +90,21 @@ export const pedido = ({ env, stripe }) => async (peticion) => {
   }
 };
 
+/** Lo que tarde más de `ms` se da por fallido: el almacén puede pasarse minutos reintentando. */
+const conTope = (promesa, ms) => { let reloj; return Promise.race([promesa, new Promise((_, no) => { reloj = setTimeout(() => no(new Error('tarda demasiado')), ms); })]).finally(() => clearTimeout(reloj)); };
+/** Anota la primera descarga de cada libro. Mira antes si ya está: cada escritura cuenta en la cuota de Vercel. */
+const anotarDescarga = async (archivo, { leerJson, crearJson }) => { if (!(await leerJson(archivo))) await crearJson(archivo, { fecha: new Date().toISOString() }); };
+
 /** GET /api/descarga?pedido=…&libro=…: el libro, con el nombre de quien lo compró. */
-export const descarga = ({ env, stripe, leerLibro, personalizar, crearJson }) => async (peticion) => {
+export const descarga = ({ env, stripe, leerLibro, personalizar, leerJson, crearJson, topeNota = 3000 }) => async (peticion) => {
   try {
     const p = await leerPedido(stripe(), credencial(peticion, env), env);
     if (!p.ok) { const [estado, error] = MENSAJES[p.motivo]; return json({ error, motivo: p.motivo }, estado); }
     const libro = libroPedido(p, peticion);
     if (!libro) { const [estado, error] = MENSAJES['otro-libro']; return json({ error }, estado); }
     const pdf = await personalizar(await leerLibro(libro.archivo), p.comprador);
-    // La primera descarga de cada libro queda anotada: desde ahí no se puede desistir de ese libro. Si no se puede anotar, se entrega igual.
-    try { await crearJson(`descargas/${p.comprador.pedido}-${libro.slug}.json`, { fecha: new Date().toISOString() }); } catch (e) { console.error('anotar descarga', e?.message ?? e); }
+    // La primera descarga de cada libro queda anotada: desde ahí no se puede desistir de ese libro. Si no se puede anotar en 3 segundos, se entrega igual.
+    try { await conTope(anotarDescarga(`descargas/${p.comprador.pedido}-${libro.slug}.json`, { leerJson, crearJson }), topeNota); } catch (e) { console.error('anotar descarga', e?.message ?? e); }
     // En trozos: una respuesta normal de Vercel no puede pasar de 4,5 MB.
     let i = 0;
     const cuerpo = new ReadableStream({ pull(c) { if (i >= pdf.length) return c.close(); c.enqueue(pdf.subarray(i, i + 65536)); i += 65536; } });

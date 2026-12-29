@@ -28,7 +28,7 @@ function montar({ s = sesion(), env = ENV } = {}) {
     } }, webhooks: real.webhooks,
   });
   const notas = new Map();
-  return { creadas, correos, notas, d: { env, stripe, crearJson: async (a, datos) => { if (notas.has(a)) return false; notas.set(a, datos); return true; }, leerLibro: async () => pdfDe(3), personalizar, enviarCorreo: async (c) => { correos.push(c); } } };
+  return { creadas, correos, notas, d: { env, stripe, leerJson: async (a) => (notas.has(a) ? { datos: notas.get(a) } : null), crearJson: async (a, datos) => { if (notas.has(a)) return false; notas.set(a, datos); return true; }, leerLibro: async () => pdfDe(3), personalizar, enviarCorreo: async (c) => { correos.push(c); } } };
 }
 const post = (cuerpo) => new Request('https://tienda.test/api/comprar', { method: 'POST', body: JSON.stringify(cuerpo) });
 const de = (ruta, id = ID, cookie = COOKIE) => new Request(`https://tienda.test/api/${ruta}?pedido=${id}`, { headers: { cookie } });
@@ -285,16 +285,18 @@ test('pack: devolver un libro corta solo ese, y sin ninguno el pedido está devu
   assert.equal((await descarga(con('trebep'))(deLibro('descarga', 'trebep'))).status, 404);
   assert.equal((await descarga(con('trebep'))(deLibro('descarga', 'constitucion'))).status, 200);
   assert.deepEqual((await (await pedido(con('trebep'))(de('pedido'))).json()).libros.map((l) => l.slug), ['constitucion']);
-  for (const todos of ['constitucion+trebep', 'trebep, constitucion']) assert.equal((await descarga(con(todos))(deLibro('descarga', 'constitucion'))).status, 403);
+  for (const todos of ['constitucion+trebep', 'trebep, constitucion', 'TREBEP; Constitucion']) assert.equal((await descarga(con(todos))(deLibro('descarga', 'constitucion'))).status, 403);
   assert.equal((await descarga(con(''))(deLibro('descarga', 'trebep'))).status, 200);
 });
 test('descarga: se anota la primera de cada libro, sin datos personales, y si no se puede anotar se entrega igual', async () => {
   const m = montar({ s: pack() }), nota = `descargas/${ID.slice(-8).toUpperCase()}-trebep.json`;
   await descarga(m.d)(deLibro('descarga', 'trebep')); const primera = m.notas.get(nota);
-  await descarga(m.d)(deLibro('descarga', 'trebep'));
+  let escrituras = 0; const crear = m.d.crearJson; m.d.crearJson = (...x) => { escrituras++; return crear(...x); };
+  await descarga(m.d)(deLibro('descarga', 'trebep')); assert.equal(escrituras, 0); // repetir no gasta cuota
   assert.deepEqual([...m.notas.keys()], [nota]); assert.deepEqual(Object.keys(primera), ['fecha']); assert.equal(m.notas.get(nota), primera);
-  m.d.crearJson = async () => { throw new Error('caído'); };
-  assert.equal((await descarga(m.d)(deLibro('descarga', 'constitucion'))).status, 200);
+  m.d.topeNota = 20;
+  for (const falla of ['leerJson', 'crearJson']) for (const f of [async () => { throw new Error('caído'); }, () => new Promise(() => {})]) // cae al momento o no contesta nunca
+    assert.equal((await descarga({ ...m.d, [falla]: f })(deLibro('descarga', 'constitucion'))).status, 200);
 });
 test('correo: en un pack se desiste libro a libro; con un solo libro, de la compra', async () => {
   for (const [s, dice] of [[pack({ payment_intent: 'pi_1' }), 'ya no se puede desistir de ese libro'], [sesion({ payment_intent: 'pi_1' }), 'ya no se puede desistir de la compra']]) {

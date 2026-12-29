@@ -22,7 +22,7 @@ export function juzgar(sesion, env = {}) {
   // Para cortar un enlace que se ha compartido: en Stripe, metadata del pago «bloqueado» = «si».
   if (sesion.payment_intent?.metadata?.bloqueado === 'si') return { ok: false, motivo: 'bloqueado' };
   // Si se devuelve solo una parte de un pack: en Stripe, metadata del pago «retirados» = los libros devueltos, unidos con «+».
-  const retirados = (sesion.payment_intent?.metadata?.retirados ?? '').split(/[+,\s]+/).filter(Boolean), quedan = libros.filter((l) => !retirados.includes(l.slug));
+  const retirados = (sesion.payment_intent?.metadata?.retirados ?? '').toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean), quedan = libros.filter((l) => !retirados.includes(l.slug));
   if (retirados.some((s) => !libros.some((l) => l.slug === s))) console.error('retirados', referencia(sesion.id), 'hay un libro que no está en el pedido');
   if (!quedan.length) return { ok: false, motivo: 'devuelto' };
   const correo = sesion.customer_details?.email?.trim() || '';
