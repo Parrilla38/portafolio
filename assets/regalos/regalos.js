@@ -16,16 +16,16 @@ window.REGALOS = {
   "muestra": {
     titulo: "Muestra del libro de la Constitución",
     descripcion: "Mira el libro por dentro: el edificio entero y el principio de la Corona, con la ley en claro y sus trucos.",
-    archivo: "muestra-constitucion.pdf",
+    archivo: "libro-constitucion-muestra.pdf",
     paginas: 12,
-    fecha: "2026-12-28"
+    fecha: "2026-12-29"
   },
   "muestra-ley-39": {
     titulo: "Muestra del libro de la Ley 39/2015",
     descripcion: "Mira el libro por dentro: la ruta entera y cómo se cuentan los plazos, con la ley en claro y sus trucos.",
-    archivo: "muestra-ley-39.pdf",
+    archivo: "libro-ley-39-muestra.pdf",
     paginas: 12,
-    fecha: "2026-12-28",
+    fecha: "2026-12-29",
     libro: "ley-39-2015"
   },
   "muestra-trebep": {

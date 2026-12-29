@@ -103,7 +103,7 @@ export const descarga = ({ env, stripe, leerLibro, personalizar, leerJson, crear
     const libro = libroPedido(p, peticion);
     if (!libro) { const [estado, error] = MENSAJES['otro-libro']; return json({ error }, estado); }
     const pdf = await personalizar(await leerLibro(libro.archivo), p.comprador);
-    // La primera descarga de cada libro queda anotada: desde ahí no se puede desistir de ese libro. Si no se puede anotar en 3 segundos, se entrega igual.
+    // La primera descarga de cada libro queda anotada, por si hay una reclamación. Si no se puede anotar en 3 segundos, se entrega igual.
     try { await conTope(anotarDescarga(`descargas/${p.comprador.pedido}-${libro.slug}.json`, { leerJson, crearJson }), topeNota); } catch (e) { console.error('anotar descarga', e?.message ?? e); }
     // En trozos: una respuesta normal de Vercel no puede pasar de 4,5 MB.
     let i = 0;

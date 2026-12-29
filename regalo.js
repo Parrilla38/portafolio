@@ -12,7 +12,7 @@
     if(!/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok/i.test(navigator.userAgent))b.setAttribute('download',g.archivo);
     b.addEventListener('click',function(){$('r-hecho').hidden=false;});
     $('r-meta').textContent='PDF de '+paginas(g.paginas)+'.';$('r-caja').hidden=false;
-    var O={'ley-39-2015':{cifras:['503','+190','175'],img:'ley-39-2015-libro',muestra:'muestra-ley-39',venta:'La Ley 39/2015 entera, con mis trucos'},
+    var O={'ley-39-2015':{cifras:['848','+530','175'],img:'ley-39-2015-libro',muestra:'muestra-ley-39',venta:'La Ley 39/2015 entera, con mis trucos'},
       trebep:{cifras:['810','+450','145'],img:'trebep-libro',muestra:'muestra-trebep',venta:'El TREBEP entero, con mis trucos'}};
     if(Object.prototype.hasOwnProperty.call(O,g.libro||'')){
       var o=O[g.libro],l=$('libro');l.querySelector('img').src='/assets/libros/'+o.img+'.webp';

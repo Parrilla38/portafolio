@@ -183,13 +183,23 @@
       "statusCode": 302
     },
     {
+      "source": "/assets/regalos/muestra-constitucion.pdf",
+      "destination": "/assets/regalos/libro-constitucion-muestra.pdf",
+      "statusCode": 302
+    },
+    {
+      "source": "/assets/regalos/muestra-ley-39.pdf",
+      "destination": "/assets/regalos/libro-ley-39-muestra.pdf",
+      "statusCode": 302
+    },
+    {
       "source": "/assets/regalos/muestra-pack-parrilla-opos.pdf",
-      "destination": "/assets/regalos/muestra-constitucion.pdf",
+      "destination": "/assets/regalos/libro-constitucion-muestra.pdf",
       "statusCode": 302
     },
     {
       "source": "/assets/regalos/muestra-pack-completo.pdf",
-      "destination": "/assets/regalos/muestra-constitucion.pdf",
+      "destination": "/assets/regalos/libro-constitucion-muestra.pdf",
       "statusCode": 302
     }
   ],

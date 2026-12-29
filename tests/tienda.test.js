@@ -298,10 +298,10 @@ test('descarga: se anota la primera de cada libro, sin datos personales, y si no
   for (const falla of ['leerJson', 'crearJson']) for (const f of [async () => { throw new Error('caído'); }, () => new Promise(() => {})]) // cae al momento o no contesta nunca
     assert.equal((await descarga({ ...m.d, [falla]: f })(deLibro('descarga', 'constitucion'))).status, 200);
 });
-test('correo: en un pack se desiste libro a libro; con un solo libro, de la compra', async () => {
-  for (const [s, dice] of [[pack({ payment_intent: 'pi_1' }), 'ya no se puede desistir de ese libro'], [sesion({ payment_intent: 'pi_1' }), 'ya no se puede desistir de la compra']]) {
+test('correo: confirma que, una vez comprado, no hay devoluciones, en libro suelto y en pack', async () => {
+  for (const s of [pack({ payment_intent: 'pi_1' }), sesion({ payment_intent: 'pi_1' })]) {
     const m = montar({ s }); await webhook(m.d)(await aviso(evento(s)));
-    for (const x of [m.correos[0].texto, m.correos[0].html]) assert.ok(x.includes(dice));
+    for (const x of [m.correos[0].texto, m.correos[0].html]) assert.match(x, /pierdes el derecho a desistir y no se admiten devoluciones\. Si el archivo falla, lo arreglamos/);
   }
 });
 test('pack: un solo correo con todos los títulos', async () => {
@@ -326,4 +326,10 @@ test('el precio escrito en la web es el que se cobra', async () => {
 test('quien compró a otro precio sigue teniendo su libro', async () => {
   const s = sesion({ amount_total: 2490, metadata: { ...META, precio: '2490' } });
   assert.equal((await pedido(montar({ s }).d)(de('pedido'))).status, 200);
+});
+test('devoluciones: las 4 casillas de compra dicen lo mismo que las condiciones', async () => {
+  for (const f of ['index', 'constitucion', 'ley-39-2015', 'trebep', 'condiciones']) {
+    const h = readFileSync(new URL(`../${f}.html`, import.meta.url), 'utf8');
+    assert.match(h, /una vez comprados?, (pierdo el derecho a desistir y )?no se admiten devoluciones/i); assert.doesNotMatch(h, /puedo pedir que me devuelvan|si todavía no has descargado/i);
+  }
 });
