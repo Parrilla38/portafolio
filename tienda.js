@@ -78,11 +78,11 @@
       var li=pack.querySelector('.tarifas .va'),mas=pack.querySelector('.tarifas [data-n="'+(n+1)+'"]');
       dice.textContent=!li?'Marca los libros que quieras.':(n===1?'Has marcado 1 libro: ':'Has marcado '+n+' libros: ')+li.querySelector('b').textContent+' en total.'+(mas?' Añade otro por solo '+euros(centimos(mas)-centimos(li))+' más'+(n===2?' y te llevas un 30\u00a0% para otra compra.':'.'):'');
       // El botón y la barra del móvil dicen cuánto es
-      var total=li?li.querySelector('b').textContent:'29,90 €',otro=mas?euros(centimos(mas)-centimos(li||mas)):'';
+      var total=(li||mas).querySelector('b').textContent,otro=li&&mas?euros(centimos(mas)-centimos(li)):'';
       boton.dataset.rotulo=n?'Comprar '+(n===1?'1 libro':n+' libros')+' · '+total:'';
       if(!boton.disabled)boton.textContent=boton.dataset.rotulo||'Comprar y descargar';
       barra.querySelector('b').textContent=total;
-      barra.querySelector('small').textContent=!n?'Cada libro':(n===1?'1 libro':n+' libros')+(otro?'. Otro, +'+otro:'');
+      barra.querySelector('small').textContent=(n<2?'1 libro':n+' libros')+(otro?'. Otro, +'+otro:'');
       barra.querySelector('.boton').textContent=n?'Comprar':'Elegir libros';
       if(pinta)pinta();
     };
