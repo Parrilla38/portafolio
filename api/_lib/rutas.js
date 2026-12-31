@@ -24,7 +24,7 @@ export const venta = ({ env }) => async () => json({ abierta: ventaAbierta(env) 
 
 /** POST /api/comprar: crea el pago y devuelve su dirección. */
 export const comprar = ({ env, stripe, leerJson, guardarDeNuevo }) => async (peticion) => {
-  if (!ventaAbierta(env)) return json({ error: 'La venta se abre muy pronto.' }, 503);
+  if (!ventaAbierta(env)) return json({ error: 'Ahora mismo no se puede pagar. Prueba en un rato.' }, 503);
   let datos;
   try { datos = await peticion.json(); } catch { return json({ error: 'Petición no válida.' }, 400); }
   const esPack = datos?.slugs !== undefined, compra = compraDe(esPack ? datos.slugs : [datos?.slug]);
