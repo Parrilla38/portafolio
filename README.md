@@ -21,7 +21,7 @@ La portada carga `portada.css` y `portada.js` después de `tienda.css` y `tienda
 
 ## Abrir o cerrar la venta
 
-`/api/venta` solo dice «abierta» si están estas variables en Vercel. Si falta una, el botón pasa a «Muy pronto a la venta».
+`/api/venta` solo dice «abierta» si están estas variables en Vercel. Si falta una, como en las vistas previas de Vercel, no se puede comprar: las fichas dicen «Ahora mismo no se puede pagar» y ofrecen la muestra gratis.
 
 | Variable | Qué es |
 |---|---|
