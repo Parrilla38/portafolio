@@ -13,114 +13,195 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fuentes/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tienda.css">
+<link rel="stylesheet" href="/portada.css">
 <script>(function(r){if(r==='tt'||r==='ig')document.documentElement.dataset.viene=r})(new URLSearchParams(location.search).get('ref'))</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(e){var u=new URL(e.url);u.searchParams.delete('codigo');return Object.assign({},e,{url:u.href})});</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/tienda.js"></script>
+<script defer src="/portada.js"></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
+
+<!-- Los opositores del libro: mismo trazo, con la ropa y el pelo que diga el CSS -->
+<svg class="moldes" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="corto" viewBox="0 0 100 112">
+    <path d="M35 88Q13 62 17 17M65 88Q87 62 83 17" fill="none" stroke="#14161a" stroke-width="16" stroke-linecap="round"/><path d="M35 88Q13 62 17 17M65 88Q87 62 83 17" fill="none" stroke="var(--ropa)" stroke-width="8.500" stroke-linecap="round"/>
+    <path d="M25 116V98C25 83 36 77 50 77S75 83 75 98V116Z" fill="var(--ropa)" stroke="#14161a" stroke-width="4.200"/>
+    <circle cx="50" cy="52" r="21" fill="#D9A47C" stroke="#14161a" stroke-width="4.200"/>
+    <path d="M28.500 47C27 33 38 28 50 28S73 33 71.500 47C62 39.500 38 39.500 28.500 47Z" fill="var(--pelo)"/>
+    <circle cx="42.500" cy="53" r="2.700" fill="#14161a"/><circle cx="57.500" cy="53" r="2.700" fill="#14161a"/><path d="M42 60.500Q50 67.500 58 60.500" fill="none" stroke="#14161a" stroke-width="3.400" stroke-linecap="round"/>
+    <circle cx="17" cy="14" r="7.600" fill="#D9A47C" stroke="#14161a" stroke-width="3.800"/><circle cx="83" cy="14" r="7.600" fill="#D9A47C" stroke="#14161a" stroke-width="3.800"/>
+  </symbol>
+  <symbol id="largo" viewBox="0 0 100 112">
+    <path d="M26 86V50C26 34 37 27 50 27S74 34 74 50V86Z" fill="var(--pelo)" stroke="#14161a" stroke-width="4.200" stroke-linejoin="round"/>
+    <path d="M35 88Q13 62 17 17M65 88Q87 62 83 17" fill="none" stroke="#14161a" stroke-width="16" stroke-linecap="round"/><path d="M35 88Q13 62 17 17M65 88Q87 62 83 17" fill="none" stroke="var(--ropa)" stroke-width="8.500" stroke-linecap="round"/>
+    <path d="M25 116V98C25 83 36 77 50 77S75 83 75 98V116Z" fill="var(--ropa)" stroke="#14161a" stroke-width="4.200"/>
+    <circle cx="50" cy="52" r="20" fill="#D9A47C" stroke="#14161a" stroke-width="4.200"/>
+    <path d="M29 48C27.500 34 38 29 50 29S72.500 34 71 48C63 40 37 40 29 48Z" fill="var(--pelo)"/>
+    <circle cx="42.500" cy="53" r="2.700" fill="#14161a"/><circle cx="57.500" cy="53" r="2.700" fill="#14161a"/><path d="M42 60.500Q50 67.500 58 60.500" fill="none" stroke="#14161a" stroke-width="3.400" stroke-linecap="round"/>
+    <circle cx="17" cy="14" r="7.600" fill="#D9A47C" stroke="#14161a" stroke-width="3.800"/><circle cx="83" cy="14" r="7.600" fill="#D9A47C" stroke="#14161a" stroke-width="3.800"/>
+  </symbol>
+</svg>
+
 <header class="cabecera"><div class="ancho">
   <a class="marca" href="/"><i><img src="/assets/libros/cabeza.svg" alt="" width="26" height="32"></i><span>Parrilla_Opos</span></a>
   <a class="pastilla" href="#muestra">Muestra gratis</a>
 </div></header>
 
 <main id="contenido">
-<div class="portada inicio"><div class="ancho">
-  <div class="saludo">
-    <h1>Estudia la ley<br><span>como en mis vídeos</span></h1>
-    <p class="lema"><span class="de-web">Cada ley entera, en un libro PDF con dibujos, trucos y test.</span><span class="de-tt">Lo que te cuento en TikTok, en libros PDF: la ley entera, con trucos y test.</span><span class="de-ig">Lo que te cuento en Instagram, en libros PDF: la ley entera, con trucos y test.</span></p>
-  </div>
-  <form class="pack" id="pack" data-pack novalidate>
-    <fieldset class="tomos"><legend><span class="solo-abierta">Monta tu pack</span><span class="solo-cerrada">Muy pronto a la venta</span></legend>
-      <p class="solo-abierta"><b>1 libro, 29,90 €.</b> El segundo te sale por 20&nbsp;€ y el tercero por 15&nbsp;€.</p>
-      <ul class="fila">
-        <li class="tomo"><a href="/constitucion" data-evento="portada_constitucion"><img src="/assets/libros/constitucion.webp" width="420" height="592" alt=""><span><b>La Constitución</b><small>848 páginas</small> <u>Ver por dentro</u></span></a><label class="solo-abierta"><input type="checkbox" name="libros" value="constitucion" aria-label="Añadir La Constitución"><span aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
-        <li class="tomo"><a href="/ley-39-2015" data-evento="portada_ley_39"><img src="/assets/libros/ley-39-2015-libro.webp" width="420" height="592" alt=""><span><b>Ley 39/2015</b><small>Procedimiento · 848 páginas</small> <u>Ver por dentro</u></span></a><label class="solo-abierta"><input type="checkbox" name="libros" value="ley-39-2015" aria-label="Añadir Ley 39/2015"><span aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
-        <li class="tomo"><a href="/ley-40-2015" data-evento="portada_ley_40"><img src="/assets/libros/ley-40-2015-libro.webp" width="420" height="592" alt=""><span><b>Ley 40/2015</b><small>Sector público · 1.114 páginas</small> <u>Ver por dentro</u></span></a><label class="solo-abierta"><input type="checkbox" name="libros" value="ley-40-2015" aria-label="Añadir Ley 40/2015"><span aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
-        <li class="tomo"><a href="/trebep" data-evento="portada_trebep"><img src="/assets/libros/trebep-libro.webp" width="420" height="592" alt=""><span><b>TREBEP</b><small>Empleo público · 810 páginas</small> <u>Ver por dentro</u></span></a><label class="solo-abierta"><input type="checkbox" name="libros" value="trebep" aria-label="Añadir TREBEP"><span aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
-        <li class="tomo"><a href="/igualdad" data-evento="portada_igualdad"><img src="/assets/libros/igualdad-libro.webp" width="420" height="592" alt=""><span><b>Igualdad y Violencia de Género</b><small>2 leyes · 831 páginas</small> <u>Ver por dentro</u></span></a><label class="solo-abierta"><input type="checkbox" name="libros" value="igualdad" aria-label="Añadir Igualdad y Violencia de Género"><span aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
+
+<!-- 1. La ley de siempre, rota, y debajo el truco. Todo en la primera pantalla -->
+<div class="heroe">
+  <svg class="ciudad" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path d="M0 260V120H96V60H214V150H300V260ZM360 260V90H470V40H560V170H640V260ZM700 260V130H790V74H905V260ZM960 260V30H1064V110H1160V260ZM1210 260V84H1310V146H1440V260Z" fill="#14161a" opacity=".09"/></svg>
+  <div class="ancho">
+    <div class="gancho">
+      <h1>¿No te entra la ley? <span>Te la dibujo</span></h1>
+      <p class="lema"><span class="de-web">Libros en PDF para opositores: la ley entera, con dibujos, trucos y test.</span><span class="de-tt">Como en mi TikTok, pero la ley entera: libros en PDF para opositores, con trucos y test.</span><span class="de-ig">Como en mi Instagram, pero la ley entera: libros en PDF para opositores, con trucos y test.</span></p>
+      <img class="tapa" src="/assets/libros/constitucion.webp" width="640" height="907" alt="Libro «La Constitución, planta por planta»" fetchpriority="high">
+    </div>
+
+    <figure class="prueba">
+      <div class="hoja">
+        <svg class="roto" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fibra" d="M2 2H358V190L346 183L333 193L318 185L305 196L291 187L277 194L262 184L249 195L233 186L219 197L204 188L190 194L175 185L161 196L146 187L132 193L117 184L103 195L88 186L74 196L59 187L45 194L30 185L16 195L2 188Z"/><path class="papel" d="M3.500 3.500H356.500V180L346 174L333 184L318 176L305 186L291 178L277 185L262 175L249 185L233 177L219 187L204 179L190 185L175 176L161 186L146 178L132 184L117 175L103 185L88 177L74 186L59 178L45 184L30 176L16 185L3.500 179Z"/></svg>
+        <p class="de">Constitución, artículo 1.1</p>
+        <blockquote>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la <mark class="v1">libertad</mark>, la <mark class="v2">justicia</mark>, la <mark class="v3">igualdad</mark> y el <mark class="v4">pluralismo político</mark>.</blockquote>
+      </div>
+      <b class="etiqueta">Truco</b>
+      <ul class="cuatro">
+        <li class="v1"><b><i>L</i>o</b><svg aria-hidden="true"><use href="#corto"/></svg><span>Libertad</span></li>
+        <li class="v2"><b><i>J</i>usto</b><svg aria-hidden="true"><use href="#largo"/></svg><span>Justicia</span></li>
+        <li class="v3"><b><i>I</i>guala</b><svg aria-hidden="true"><use href="#corto"/></svg><span>Igualdad</span></li>
+        <li class="v4"><b><i>P</i>ueblos</b><svg aria-hidden="true"><use href="#corto"/></svg><span>Pluralismo político</span></li>
       </ul>
+    </figure>
+
+    <div class="oferta">
+      <p class="precio-tag solo-abierta"><small>1 libro</small><b>29,90 €</b></p>
+      <a class="boton solo-abierta" href="#pack" data-evento="elegir_arriba">Elegir mis libros</a>
+      <a class="boton solo-cerrada" href="#muestra" data-evento="muestra_arriba">Ver una muestra gratis</a>
+      <p class="promesa">PDF al momento y 1&nbsp;año de actualizaciones</p>
+    </div>
+  </div>
+</div>
+
+<!-- Las pestañas del libro: siempre se sabe dónde se está -->
+<nav class="pestanas" aria-label="En esta página"><div class="ancho">
+  <ul><li><a href="#trae">Qué trae</a></li><li><a href="#pack">Leyes</a></li><li class="solo-abierta"><a href="#precio">Precio</a></li><li><a href="#muestra">Muestra</a></li><li><a href="#dudas">Dudas</a></li></ul>
+  <button class="boton solo-abierta" type="button" data-comprar data-barra><b>29,90 €</b><span>Elegir mis libros</span></button>
+</div></nav>
+
+<!-- 2. El visitante se lo pregunta a sí mismo -->
+<section class="reto" id="reto"><div class="ancho">
+  <div class="dice">
+    <h2>¿Se te ha quedado?</h2>
+    <p class="entrada">Sin subir a mirar.</p>
+    <img class="parra" src="/assets/libros/parra-senala.svg" alt="" width="380" height="670" loading="lazy">
+  </div>
+  <div class="pregunta" data-reto>
+    <p class="enunciado" id="enunciado">¿Cuál <strong>no</strong> es un valor superior del artículo 1.1?</p>
+    <ul aria-labelledby="enunciado">
+      <li><button type="button" data-evento="reto_a"><i>A</i>La libertad</button></li>
+      <li><button type="button" data-evento="reto_b" data-bien><i>B</i>La dignidad de la persona</button></li>
+      <li><button type="button" data-evento="reto_c"><i>C</i>La igualdad</button></li>
+      <li><button type="button" data-evento="reto_d"><i>D</i>El pluralismo político</button></li>
+    </ul>
+    <div class="respuesta" role="status" tabindex="-1"></div>
+    <template data-mal><p><b>Esa sí está.</b> Dilo otra vez: «Lo Justo Iguala Pueblos». ¿Cuál sobra?</p></template>
+    <template data-acierto><div class="acierto"><button type="button" class="pagina" data-evento="pagina_ampliada" data-pagina="/assets/libros/con-valores-g.webp"><img src="/assets/libros/con-valores.webp" width="480" height="680" alt="Página 9 del libro: los 4 valores del artículo 1.1 y el truco «Lo Justo Iguala Pueblos»"></button><div><p><b>Eso es.</b> La dignidad es del artículo 10.1.</p><p class="con">Se acierta con: Lo Justo Iguala Pueblos</p><p>Así, los 169 artículos.</p><a class="boton solo-abierta" href="/?libros=constitucion#pack" data-marca="constitucion" data-evento="reto_comprar">Quiero este libro</a></div></div></template>
+  </div>
+</div></section>
+
+<!-- 3. Lo que hay dentro, con páginas de verdad -->
+<section class="dentro" id="trae"><div class="ancho">
+  <h2>Qué te llevas</h2>
+  <p class="entrada">Toca una página para leerla.</p>
+  <div class="cual" role="group" aria-label="Libro de ejemplo"><button type="button" data-libro-ver="constitucion" data-evento="dentro_constitucion" aria-pressed="true">Constitución</button><button type="button" data-libro-ver="ley-39-2015" data-evento="dentro_ley_39" aria-pressed="false">39/2015</button><button type="button" data-libro-ver="ley-40-2015" data-evento="dentro_ley_40" aria-pressed="false">40/2015</button><button type="button" data-libro-ver="trebep" data-evento="dentro_trebep" aria-pressed="false">TREBEP</button><button type="button" data-libro-ver="igualdad" data-evento="dentro_igualdad" aria-pressed="false">Igualdad (2 leyes)</button></div>
+  <ul class="mesa">
+    <li class="v1"><button type="button" data-grande="/assets/libros/con-ley-g.webp"><img src="/assets/libros/con-ley.webp" width="480" height="680" loading="lazy" alt="Página del artículo 57.1: quién va primero en la sucesión a la Corona, con su dibujo y su truco"></button><p><b>169</b> artículos, en claro</p></li>
+    <li class="v2"><button type="button" data-grande="/assets/libros/con-bandera-g.webp"><img src="/assets/libros/con-bandera.webp" width="480" height="680" loading="lazy" alt="Página del artículo 4: la bandera, dibujada como un bocadillo con el doble de relleno que cada pan"></button><p><b>+480</b> trucos</p></li>
+    <li class="v3"><button type="button" data-grande="/assets/libros/con-practica-g.webp"><img src="/assets/libros/con-practica.webp" width="480" height="680" loading="lazy" alt="Página de práctica: las frases que te cambian en el test y verdadero o falso"></button><p><b>+500</b> trampas de test</p></li>
+    <li class="v4"><button type="button" data-grande="/assets/libros/con-soluciones-g.webp"><img src="/assets/libros/con-soluciones.webp" width="480" height="680" loading="lazy" alt="Página de soluciones: cada respuesta con su artículo y el truco que te la daba"></button><p><b>223</b> preguntas, con solución</p></li>
+  </ul>
+</div></section>
+
+<!-- 4. El año de actualizaciones, en un dibujo -->
+<section class="anual" id="actualizado"><div class="ancho">
+  <div class="dice">
+    <h2>Si cambia la ley, cambia tu libro</h2>
+    <p class="cartel">1 año incluido</p>
+  </div>
+  <div class="linea">
+    <ol>
+      <li><span class="dibujo"><img src="/assets/libros/constitucion.webp" width="640" height="907" loading="lazy" alt=""></span>Hoy compras</li>
+      <li><span class="dibujo"><svg viewBox="0 0 84 104" aria-hidden="true" focusable="false"><path d="M4 4H62L80 22V100H4Z" fill="#fff" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/><path d="M62 4V22H80" fill="#E4E4DE" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/><path d="M14 40H68M14 78H68M14 89H48" stroke="#A9ABA6" stroke-width="5" stroke-linecap="round"/><path d="M14 53H62" stroke="#C9252C" stroke-width="5" stroke-linecap="round"/><path d="M10 57L66 48" stroke="#14161a" stroke-width="3.500" stroke-linecap="round"/><path d="M14 65H68" stroke="#00C853" stroke-width="6" stroke-linecap="round"/><text x="13" y="28" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="19" fill="#14161a">BOE</text></svg></span>Cambia la ley</li>
+      <li><span class="dibujo nuevo"><img src="/assets/libros/constitucion.webp" width="640" height="907" loading="lazy" alt=""><b>0 €</b></span>PDF al día</li>
+    </ol>
+    <div class="meses" aria-hidden="true"><i data-m="1"></i><i data-m="2"></i><i data-m="3"></i><i data-m="4"></i><i data-m="5"></i><i data-m="6"></i><i data-m="7"></i><i data-m="8"></i><i data-m="9"></i><i data-m="10"></i><i data-m="11"></i><i data-m="12"></i></div>
+    <p class="escala" aria-hidden="true"><span>Tu compra</span><span>12 meses</span></p>
+    <p class="pie">Vigilamos el BOE cada día y te avisamos. <a href="/condiciones#actualizaciones">Cómo funciona</a></p>
+  </div>
+</div></section>
+
+<!-- 5. La tienda: se marcan libros y la estantería dice cuánto es -->
+<section class="puesto"><div class="toldo" aria-hidden="true"></div><div class="ancho">
+  <form class="pack" id="pack" data-pack novalidate>
+    <fieldset class="tomos"><legend><h2><span class="solo-abierta">Elige tus libros</span><span class="solo-cerrada">Muy pronto a la venta</span></h2></legend>
+      <p class="solo-abierta">El segundo te sale por 20&nbsp;€ y el tercero por 15&nbsp;€.</p>
+      <ul class="fila">
+        <li class="tomo"><a href="/constitucion" data-evento="portada_constitucion" aria-label="Ver dentro de La Constitución">Ver dentro</a><label><input type="checkbox" name="libros" value="constitucion" data-paginas="848" data-trucos="480" data-preguntas="223" aria-label="Añadir La Constitución"><img src="/assets/libros/constitucion.webp" width="640" height="907" loading="lazy" alt=""><span class="ficha"><b>La Constitución</b><small>La norma principal</small></span><span class="anade solo-abierta" aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
+        <li class="tomo"><a href="/ley-39-2015" data-evento="portada_ley_39" aria-label="Ver dentro de la Ley 39/2015">Ver dentro</a><label><input type="checkbox" name="libros" value="ley-39-2015" data-paginas="848" data-trucos="530" data-preguntas="175" aria-label="Añadir Ley 39/2015"><img src="/assets/libros/ley-39-2015-libro.webp" width="640" height="907" loading="lazy" alt=""><span class="ficha"><b>Ley 39/2015</b><small>Los trámites con la Administración</small></span><span class="anade solo-abierta" aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
+        <li class="tomo"><a href="/ley-40-2015" data-evento="portada_ley_40" aria-label="Ver dentro de la Ley 40/2015">Ver dentro</a><label><input type="checkbox" name="libros" value="ley-40-2015" data-paginas="1114" data-trucos="690" data-preguntas="325" aria-label="Añadir Ley 40/2015"><img src="/assets/libros/ley-40-2015-libro.webp" width="640" height="907" loading="lazy" alt=""><span class="ficha"><b>Ley 40/2015</b><small>Cómo funciona la Administración</small></span><span class="anade solo-abierta" aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
+        <li class="tomo"><a href="/trebep" data-evento="portada_trebep" aria-label="Ver dentro del TREBEP">Ver dentro</a><label><input type="checkbox" name="libros" value="trebep" data-paginas="810" data-trucos="450" data-preguntas="145" aria-label="Añadir TREBEP"><img src="/assets/libros/trebep-libro.webp" width="640" height="907" loading="lazy" alt=""><span class="ficha"><b>TREBEP</b><small>El estatuto del empleado público</small></span><span class="anade solo-abierta" aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
+        <li class="tomo"><a href="/igualdad" data-evento="portada_igualdad" aria-label="Ver dentro de Igualdad y Violencia de Género">Ver dentro</a><label><input type="checkbox" name="libros" value="igualdad" data-paginas="831" data-trucos="510" data-preguntas="250" aria-label="Añadir Igualdad y Violencia de Género"><img src="/assets/libros/igualdad-libro.webp" width="640" height="907" loading="lazy" alt=""><span class="ficha"><b>Igualdad y Violencia de Género</b><small>2 leyes en 1 libro</small></span><span class="anade solo-abierta" aria-hidden="true"><i>Añadir</i><i>Añadido</i></span></label></li>
+      </ul>
+      <button class="todos solo-abierta" type="button" data-todos data-evento="los_cinco">Los 5 por 86,90 €<small>Ahorras 62,60 €</small></button>
     </fieldset>
-    <div class="cobro solo-abierta">
+    <div class="cobro solo-abierta" id="precio" tabindex="-1">
       <ul class="tarifas" aria-label="Precios">
         <li data-n="1"><span>1 libro</span><b>29,90 €</b></li>
         <li data-n="2"><span>2 libros</span><b>49,90 €</b><small>Ahorras 9,90 €</small></li>
         <li data-n="3"><span>3 libros</span><b>64,90 €</b><small>Ahorras 24,80 €</small></li>
         <li data-n="4"><span>4 libros</span><b>76,90 €</b><small>Ahorras 42,70 €</small></li>
-        <li data-n="5"><span>Los 5 libros</span><b>86,90 €</b><small>Ahorras 62,60 €</small></li>
+        <li data-n="5"><span>5 libros</span><b>86,90 €</b><small>Ahorras 62,60 €</small></li>
       </ul>
-      <p class="regala">Desde 3 libros te llevas un código del 30&nbsp;% para otra compra.</p>
-      <p class="sello-act"><b>1 año de actualizaciones incluidas.</b> Si cambia la ley en el BOE, actualizamos tu libro, te avisamos por correo y lo descargas otra vez sin pagar nada más.</p>
+      <ul class="suma" hidden><li><b data-suma="paginas"></b>páginas</li><li><b data-suma="trucos"></b>trucos</li><li><b data-suma="preguntas"></b>preguntas</li></ul>
       <p class="elegido" role="status">Marca los libros que quieras.</p>
+      <p class="regala">Con 3 o más, código del 30&nbsp;% para otra compra.</p>
+      <p class="sello-act">Con 1 año de actualizaciones</p>
       <label class="acepto"><input type="checkbox" name="acepta"><span>Quiero recibir los libros nada más pagar. <b>Sé que, una vez comprados, pierdo el derecho a desistir y no se admiten devoluciones.</b></span></label>
-      <details class="codigo"><summary>¿Tienes tu código de un pedido anterior?</summary><label class="campo">Tu código<input type="text" name="codigo" aria-describedby="ayuda-codigo" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PARRA-"></label><p id="ayuda-codigo">El descuento sale en la página de pago.</p></details>
+      <noscript><p>Para comprar, activa JavaScript en tu navegador.</p></noscript>
       <button class="boton" type="submit">Comprar y descargar</button>
       <p class="aviso" role="alert"></p>
-      <p class="nota"><b>Este botón todavía no cobra nada:</b> abre la página de pago y puedes volver atrás. Un solo pago con Stripe, IVA incluido. Recibes un PDF de cada ley, al momento y también por correo.</p>
+      <p class="nota">Un solo pago seguro con Stripe, IVA incluido.</p>
+      <details class="codigo"><summary>¿Tienes un código?</summary><label class="campo">Tu código<input type="text" name="codigo" aria-describedby="ayuda-codigo" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PARRA-"></label><p id="ayuda-codigo">Es el de un pedido anterior de 3 libros o más. El descuento sale en la página de pago.</p></details>
     </div>
   </form>
-</div></div>
-
-<section class="actualizado" id="actualizado"><div class="ancho">
-  <p class="cartel">1 año de actualizaciones incluidas</p>
-  <h2>Tu temario actualizado durante 1 año, cambie lo que cambie</h2>
-  <p class="entrada">Un temario que se queda viejo a los 2 meses no sirve para opositar. Por eso tu compra cubre 1 año entero de reformas legales en cada libro, sin cuotas ni pagos extra.</p>
-  <ol class="pasos-act">
-    <li><span class="num-act" aria-hidden="true">1</span><h3>Cambia la ley y actualizamos el libro</h3><p>Vigilamos el BOE cada día. Si una reforma afecta a tu libro durante los 12 meses siguientes a tu compra, actualizamos el PDF con la nueva redacción y sus trucos.</p></li>
-    <li><span class="num-act" aria-hidden="true">2</span><h3>Te avisamos por correo con el cambio exacto</h3><p>No tienes que releer cientos de páginas para buscar qué ha cambiado. Te escribimos indicándote exactamente qué artículo y qué página cambian.</p></li>
-    <li><span class="num-act" aria-hidden="true">3</span><h3>Lo descargas otra vez gratis con tu enlace</h3><p>Abres tu mismo enlace personal de compra y bajas la nueva edición al momento, sin pagar de nuevo.</p></li>
-  </ol>
-  <p class="pie-act"><b>Pagas 1 sola vez y tienes 12 meses cubiertos</b>, sea cual sea la reforma. <a href="/condiciones#actualizaciones">Ver cómo funcionan las actualizaciones</a>.</p>
 </div></section>
 
-<section id="metodo"><div class="ancho">
-  <h2>Así se estudia con mis libros</h2>
-  <ol class="pasos">
-    <li><button type="button" class="clip" aria-label="Pausar o seguir el vídeo"><video src="/assets/videos/valores.mp4" poster="/assets/videos/valores.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo sobre la Constitución: Lo Justo Iguala Pueblos"></video></button><div><b>1. Entiendes la historia</b><p>La misma que ves en mis vídeos. Te ayuda a saber en qué parte de la ley estás.</p></div></li>
-    <li><button type="button" data-grande="/assets/libros/con-valores-g.webp"><img src="/assets/libros/con-valores.webp" width="480" height="680" loading="lazy" alt="Página del artículo 1.1, con sus 4 valores y el truco «Lo Justo Iguala Pueblos»"></button><div><b>2. Te quedas con el truco</b><p>Un dibujo y una frase para acordarte. Después, lo que te cambian en el test para que falles.</p></div></li>
-    <li><button type="button" data-grande="/assets/libros/con-test-g.webp"><img src="/assets/libros/con-test.webp" width="480" height="680" loading="lazy" alt="Página de test sobre el Tribunal Constitucional"></button><div><b>3. Lo compruebas</b><p>Con test al final de cada parte. La solución te dice el artículo y el truco.</p></div></li>
-  </ol>
-</div></section>
-
-<div class="cuenta" id="muestra"><div class="ancho">
-  <img src="/assets/libros/constitucion.webp" width="640" height="907" loading="lazy" alt="">
-  <div><h2>Pruébalo antes de comprar</h2>
-  <p class="entrada">Unas páginas de cada libro, gratis y sin dejar tu correo. ¿Cuál quieres ver?</p>
-  <ul class="muestras">
-    <li><a class="boton" href="/regalo/muestra" data-evento="muestra">La Constitución</a></li>
-    <li><a class="boton" href="/regalo/muestra-ley-39" data-evento="muestra_ley_39">Ley 39/2015</a></li>
-    <li><a class="boton" href="/regalo/muestra-ley-40" data-evento="muestra_ley_40">Ley 40/2015</a></li>
-    <li><a class="boton" href="/regalo/muestra-trebep" data-evento="muestra_trebep">TREBEP</a></li>
-    <li><a class="boton" href="/regalo/muestra-igualdad" data-evento="muestra_igualdad">Igualdad y Violencia de Género</a></li>
-  </ul></div>
-</div></div>
-
-<section id="leyes"><div class="ancho">
-  <h2>Cada ley tiene su historia</h2>
-  <p class="entrada">La Constitución es un edificio, la Ley 39/2015 un viaje en tren, la Ley 40/2015 un hotel, el TREBEP un archivador, e Igualdad y Violencia de Género, un barrio con 2 aceras. Toca una y mira todo lo que trae su libro.</p>
-  <ul class="historias" tabindex="0" aria-label="Leyes">
-    <li><a href="/constitucion" data-evento="portada_constitucion"><span class="clip"><video src="/assets/videos/valores.mp4" poster="/assets/videos/valores.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo sobre la Constitución: Lo Justo Iguala Pueblos"></video></span><em class="cartel verde solo-abierta">Ya a la venta</em><em class="cartel solo-cerrada">Muy pronto</em><b>La Constitución</b><span>La norma principal. 848 páginas, más de 480 trucos y 223 preguntas.</span></a></li>
-    <li><a href="/ley-39-2015" data-evento="portada_ley_39"><span class="clip"><video src="/assets/videos/ley-39.mp4" poster="/assets/videos/ley-39.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo de la Ley 39/2015: la estación de tren"></video></span><em class="cartel verde solo-abierta">Ya a la venta</em><em class="cartel solo-cerrada">Muy pronto</em><b>Ley 39/2015</b><span>Procedimiento administrativo. 848 páginas, más de 530 trucos y 175 preguntas.</span></a></li>
-    <li><a href="/ley-40-2015" data-evento="portada_ley_40"><span class="clip"><video src="/assets/videos/ley-40.mp4" poster="/assets/videos/ley-40.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo de la Ley 40/2015: la delegación se presta, no se regala"></video></span><em class="cartel verde solo-abierta">Ya a la venta</em><em class="cartel solo-cerrada">Muy pronto</em><b>Ley 40/2015</b><span>Régimen jurídico del sector público. 1.114 páginas, más de 690 trucos y 325 preguntas.</span></a></li>
-    <li><a href="/trebep" data-evento="portada_trebep"><span class="clip"><video src="/assets/videos/trebep.mp4" poster="/assets/videos/trebep.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo del TREBEP: cada figura, su palabra"></video></span><em class="cartel verde solo-abierta">Ya a la venta</em><em class="cartel solo-cerrada">Muy pronto</em><b>TREBEP</b><span>Estatuto del empleado público. 810 páginas, más de 450 trucos y 145 preguntas.</span></a></li>
-    <li><a href="/igualdad" data-evento="portada_igualdad"><span class="clip"><video src="/assets/videos/igualdad.mp4" poster="/assets/videos/igualdad.webp" width="540" height="792" muted loop playsinline preload="none" aria-label="Fragmento del vídeo de la Ley de Igualdad: fundadas, objetivas y motivadas"></video></span><em class="cartel verde solo-abierta">Ya a la venta</em><em class="cartel solo-cerrada">Muy pronto</em><b>Igualdad y Violencia de Género</b><span>2 leyes en 1 libro. 831 páginas, más de 510 trucos y 250 preguntas.</span></a></li>
+<!-- 6. Para quien aún duda -->
+<section class="gratis" id="muestra"><div class="ancho">
+  <div class="dice"><h2>Mira 12 páginas gratis</h2>
+  <p class="entrada">Sin pedirte el correo.</p></div>
+  <ul class="balda">
+    <li><a href="/regalo/muestra" data-evento="muestra" aria-label="Muestra gratis de La Constitución"><img src="/assets/libros/constitucion.webp" width="640" height="907" loading="lazy" alt=""><span>Constitución</span></a></li>
+    <li><a href="/regalo/muestra-ley-39" data-evento="muestra_ley_39" aria-label="Muestra gratis de la Ley 39/2015"><img src="/assets/libros/ley-39-2015-libro.webp" width="640" height="907" loading="lazy" alt=""><span>39/2015</span></a></li>
+    <li><a href="/regalo/muestra-ley-40" data-evento="muestra_ley_40" aria-label="Muestra gratis de la Ley 40/2015"><img src="/assets/libros/ley-40-2015-libro.webp" width="640" height="907" loading="lazy" alt=""><span>40/2015</span></a></li>
+    <li><a href="/regalo/muestra-trebep" data-evento="muestra_trebep" aria-label="Muestra gratis del TREBEP"><img src="/assets/libros/trebep-libro.webp" width="640" height="907" loading="lazy" alt=""><span>TREBEP</span></a></li>
+    <li><a href="/regalo/muestra-igualdad" data-evento="muestra_igualdad" aria-label="Muestra gratis de Igualdad y Violencia de Género"><img src="/assets/libros/igualdad-libro.webp" width="640" height="907" loading="lazy" alt=""><span>Igualdad</span></a></li>
   </ul>
 </div></section>
 
-<section id="dudas"><div class="ancho">
-  <h2>Dudas rápidas</h2>
+<!-- 7. Dudas. La última es para quien no encuentra su ley -->
+<section class="dudas" id="dudas"><div class="ancho">
+  <h2>Dudas</h2>
+  <div class="lista">
   <details><summary>¿Me sirve para mi oposición?</summary><p>Si esa ley entra en tu programa, sí. Cada libro lleva la ley entera y no está hecho para una oposición concreta, así que estudias la parte que te pidan.</p></details>
   <details><summary>¿Es un libro de papel?</summary><p>No, es un PDF. Lo abres en el móvil, la tableta o el ordenador, y si lo prefieres en papel puedes imprimirlo para ti.</p></details>
-  <details class="solo-abierta"><summary>¿Puedo comprar varios a la vez?</summary><p>Sí. En <a href="#pack">Monta tu pack</a> marcas los que quieras y pagas una sola vez: 2 libros por 49,90 €, 3 por 64,90 €, 4 por 76,90 € o los 5 por 86,90 €. Descargas cada uno en su PDF.</p></details>
   <details><summary>¿Cómo me llega?</summary><p>Al pagar se abre una página con el botón de descarga. También te mandamos el enlace por correo.</p></details>
-  <details><summary>¿Qué pasa si cambia una ley después de comprar?</summary><p>Tienes 1 año de actualizaciones incluidas desde tu compra, cambie lo que cambie. Si el BOE publica una reforma que afecta a tu libro durante esos 12 meses, actualizamos el PDF, te avisamos por correo diciéndote exactamente qué artículo y qué página cambian, y vuelves a descargarlo desde tu mismo enlace personal sin pagar nada más.</p></details>
-  <details><summary>¿Cuándo salen las demás leyes?</summary><p>Todavía no hay fecha. <a href="#avisame">Deja tu correo</a> y te aviso el día que salgan. También lo iré contando en <a href="https://instagram.com/parrilla_opos">Instagram</a> y <a href="https://www.tiktok.com/@parrilla_opos">TikTok</a>.</p></details>
-</div></section>
-
-<section id="avisame"><div class="ancho">
-  <h2>Te aviso cuando salgan las demás</h2>
-  <p class="entrada">Estas son las que quiero sacar. Marca las que esperas y así sé cuál hacer antes.</p>
+  <details><summary>¿Qué pasa si cambia una ley después de comprar?</summary><p>Tienes 1 año de actualizaciones incluidas desde tu compra. Si el BOE publica una reforma que afecta a tu libro durante esos 12 meses, actualizamos el PDF, te avisamos por correo diciéndote exactamente qué artículo y qué página cambian, y vuelves a descargarlo desde tu mismo enlace personal sin pagar nada más.</p></details>
+  <details><summary>¿Puedo devolverlo?</summary><p>No: recibes el libro al momento, así que una vez comprado no se admiten devoluciones. Por eso puedes ver antes <a href="#muestra">12 páginas gratis</a> de cada uno. Si el archivo falla, lo arreglamos sin coste y, si no se puede, te devolvemos el dinero.</p></details>
+  <details id="avisame"><summary>¿No está tu ley? Te aviso cuando salga</summary>
     <form class="avisame todas" data-avisar novalidate>
       <fieldset><legend>¿Cuáles esperas?</legend>
         <div role="group" aria-label="Administración"><p class="tema">Administración</p>
@@ -143,19 +224,30 @@
       <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="boton" type="submit">Avísame cuando salga</button>
       <p class="aviso" role="alert"></p>
-      <p class="nota">Solo te escribo para avisarte de que ha salido. Te borras cuando quieras. <a href="/privacidad">Privacidad</a></p>
+      <p class="nota">Todavía no hay fecha. Solo te escribo para avisarte de que ha salido y te borras cuando quieras. <a href="/privacidad">Privacidad</a></p>
     </form>
+  </details>
+  </div>
 </div></section>
 
-<section class="plataforma" id="espera"><div class="ancho">
-  <div><h2>Y viene una plataforma entera para estudiar</h2>
-  <p>La estamos preparando en Coposita. Deja tu correo y te avisamos el día que abra.</p>
-  <a class="boton ambar" data-espera="bloque" href="https://www.coposita.es/proximamente">Unirme a la lista de espera</a></div>
-  <div class="parra"><img src="/assets/libros/parra-senala.svg" alt="" width="380" height="670" loading="lazy"></div>
+<!-- 8. El truco vuelve: quien lo completa ya sabe que funciona -->
+<section class="cierre"><div class="ancho">
+  <div class="dice">
+    <h2>¿Te sale la que falta?</h2>
+    <p class="entrada">Pues así, la ley entera.</p>
+    <a class="boton solo-abierta" href="#pack" data-evento="elegir_abajo">Elegir mis libros</a>
+    <a class="boton solo-cerrada" href="#muestra" data-evento="muestra_abajo">Ver una muestra gratis</a>
+  </div>
+  <ul class="cuatro">
+    <li class="v1"><b><i>L</i>o</b><svg aria-hidden="true"><use href="#corto"/></svg></li>
+    <li class="v2"><b><i>J</i>usto</b><svg aria-hidden="true"><use href="#largo"/></svg></li>
+    <li class="v3"><b><i>I</i>guala</b><svg aria-hidden="true"><use href="#corto"/></svg></li>
+    <li class="v4"><button type="button" data-falta data-evento="completa_truco" aria-label="Ver la palabra que falta"><i>P</i><span>…</span></button><svg aria-hidden="true"><use href="#corto"/></svg></li>
+  </ul>
 </div></section>
 </main>
 
-<footer><div class="ancho"><span style="padding:8px 0"><b>Parrilla_Opos</b></span><a href="/constitucion">La Constitución</a><a href="/ley-39-2015">Ley 39/2015</a><a href="/ley-40-2015">Ley 40/2015</a><a href="/trebep">TREBEP</a><a href="/igualdad">Igualdad y Violencia de Género</a><a href="https://www.tiktok.com/@parrilla_opos">TikTok</a><a href="https://instagram.com/parrilla_opos">Instagram</a><a href="/condiciones">Condiciones de compra</a><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a></div></footer>
+<footer><div class="ancho"><span style="padding:8px 0"><b>Parrilla_Opos</b></span><a href="/constitucion">La Constitución</a><a href="/ley-39-2015">Ley 39/2015</a><a href="/ley-40-2015">Ley 40/2015</a><a href="/trebep">TREBEP</a><a href="/igualdad">Igualdad y Violencia de Género</a><a href="https://www.tiktok.com/@parrilla_opos">TikTok</a><a href="https://instagram.com/parrilla_opos">Instagram</a><a href="/condiciones">Condiciones de compra</a><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a data-espera="bloque" href="https://www.coposita.es/proximamente">Plataforma: lista de espera</a></div></footer>
 <div class="barra solo-abierta" aria-hidden="true"><span><b>29,90 €</b><small>1 libro</small></span><button class="boton" type="button" tabindex="-1" data-barra>Elegir libros</button></div>
 <dialog class="visor" aria-label="Página en grande"><button type="button">Cerrar</button><img alt=""></dialog>
 </body>

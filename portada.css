@@ -1,0 +1,287 @@
+/* Portada: enseña un truco, lo pregunta y vende. Va después de tienda.css y usa sus colores y sus letras. */
+:root{--beige:#F1E6CF;--madera:#8B5A34;--hoja:#EDECE6;--tarde:#FFC95C;--gris:#565a61}
+html{scroll-padding-top:57px}
+.moldes{position:absolute}
+.cabecera .ancho{padding-block:5px}
+main h2,.pack legend{font:900 clamp(1.8rem,8.7vw,3rem)/1 var(--t);letter-spacing:-.04em;text-wrap:balance;margin:0}
+main .entrada{font-size:1.18rem;line-height:1.35;margin:8px 0 0}
+.v1{--c:var(--verde);--pelo:#C8B27A}.v2{--c:var(--azul);--pelo:#6B3A22}.v3{--c:var(--ambar);--pelo:#3B2A20}.v4{--c:var(--morado);--pelo:#1F1F22}
+
+/* 1. La ley, rota, y debajo su truco */
+.heroe{position:relative;isolation:isolate;overflow:hidden;background:var(--cielo)}
+.heroe .ancho{position:relative}
+.ciudad{position:absolute;z-index:-2;left:0;bottom:118px;width:100%;height:210px;max-width:none}
+.gancho{position:relative;padding-top:4px}
+.heroe h1{font-size:min(9.55vw,3rem);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.heroe h1 span{display:block;width:max-content;font-size:1.32em;line-height:1;background:var(--verde);border:.07em solid var(--tinta);border-radius:.24em;padding:.04em .22em .13em;margin-top:.14em;transform:rotate(-2deg);box-shadow:.1em .1em 0 var(--tinta)}
+.heroe .lema{font-size:1.1rem;line-height:1.28;margin-top:14px;padding-right:98px;min-height:4.35em;text-wrap:balance}
+.tapa{position:absolute;z-index:2;right:2px;bottom:-26px;width:84px;border:3px solid var(--tinta);border-radius:4px 9px 9px 4px;box-shadow:4px 4px 0 var(--tinta);transform:rotate(5deg)}
+.prueba{position:relative;z-index:1;margin-top:8px}
+.hoja{position:relative;padding:13px 17px 38px;filter:drop-shadow(4px 5px 0 var(--tinta));transform:rotate(-.7deg)}
+.roto{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible}
+.roto path{vector-effect:non-scaling-stroke}
+.fibra{fill:#fff;stroke:var(--tinta);stroke-width:3px;stroke-linejoin:round}.papel{fill:var(--hoja)}
+.hoja .de{font:700 .95rem/1 Georgia,"Times New Roman",serif;color:var(--gris);margin-bottom:7px}
+.hoja blockquote{font:400 1.02rem/1.38 Georgia,"Times New Roman",serif;color:var(--gris);hyphens:auto;hyphenate-limit-chars:12 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}
+.hoja mark{background:linear-gradient(var(--c),var(--c)) 0 0/100% 100% no-repeat;color:var(--tinta);border:0;border-radius:4px;padding:.05em .18em;white-space:nowrap}
+.etiqueta{position:relative;z-index:3;display:block;width:max-content;font:900 .92rem/1 var(--t);letter-spacing:.05em;text-transform:uppercase;background:var(--ambar);border:3px solid var(--tinta);border-radius:20px;padding:5px 12px 6px;margin:-32px 0 0 9px;transform:rotate(-3deg)}
+.cuatro{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;position:relative}
+.cuatro li{display:grid;grid-template-rows:auto auto 1fr;justify-items:center;--ropa:var(--c)}
+.cuatro b,.cuatro button{display:block;width:100%;background:#fff;border:3px solid var(--tinta);border-radius:9px;font:900 clamp(.86rem,4.5vw,1.25rem)/1 var(--t);letter-spacing:-.035em;text-align:center;white-space:nowrap;padding:9px 0 13px}
+.cuatro i{font-style:normal;background:var(--c);border-radius:4px;padding:.03em .07em;margin-left:-.07em}
+.cuatro svg{position:relative;width:min(100%,96px);height:auto;aspect-ratio:100/112;margin-top:-12px}
+.cuatro span{position:relative;width:100%;background:var(--c);border:2.5px solid var(--tinta);border-radius:8px;font:800 clamp(.72rem,3.45vw,.92rem)/1.05 var(--t);letter-spacing:-.02em;display:grid;place-items:center;text-align:center;padding:5px 1px 6px;margin-top:-22px}
+.oferta{position:relative;display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:center;margin-top:-20px;padding:29px 0 12px}
+.oferta::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--acera);border-top:4px solid var(--tinta)}
+.precio-tag{background:#fff;border:3px solid var(--tinta);border-radius:10px;padding:5px 11px 8px;transform:rotate(-2.5deg);white-space:nowrap}
+.precio-tag small{display:block;font:700 .92rem/1.1 var(--x)}.precio-tag b{font:900 1.65rem/1 var(--t);letter-spacing:-.04em}
+.promesa{grid-column:1/-1;text-align:center;text-wrap:balance;font-weight:700;font-size:clamp(.9rem,4.1vw,1rem);line-height:1.3}
+.oferta .boton{padding-inline:8px}
+.solo-cerrada.boton{grid-column:1/-1}
+
+/* Las pestañas del libro */
+.pestanas{position:sticky;z-index:9;top:0;background:var(--papel);border-block:3px solid var(--tinta)}
+.pestanas .ancho{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1080px,100% - 16px)}
+.pestanas ul{list-style:none;display:flex;gap:clamp(3px,1.1vw,7px);padding:5px 0;overflow-x:auto;scrollbar-width:none;flex:1}
+.pestanas li{flex:1 0 auto}
+.pestanas a{display:grid;place-items:center;min-height:44px;padding:0 clamp(4px,1.75vw,10px);font:800 clamp(.8rem,3.95vw,1.02rem)/1 var(--t);letter-spacing:-.025em;text-decoration:none;white-space:nowrap;background:#fff;border:2.5px solid var(--tinta);border-radius:11px}
+.pestanas a:hover{background:var(--marca)}.pestanas a[aria-current]{background:var(--verde)}
+.pestanas a:focus-visible{outline-offset:-5px}
+.pestanas .boton{display:none}
+
+/* 2. ¿Se te ha quedado? */
+.reto{padding:36px 0 44px}
+.reto .dice{position:relative;min-height:122px;padding:6px 92px 16px 0}
+.reto .parra{position:absolute;right:0;bottom:-9px;width:76px;height:auto;transform:scaleX(-1)}
+.pregunta{position:relative;background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:18px 16px 16px;box-shadow:6px 6px 0 var(--tinta)}
+.enunciado{font:800 1.3rem/1.18 var(--t);letter-spacing:-.02em;text-wrap:balance;margin-bottom:13px}.enunciado strong{text-transform:uppercase}
+.pregunta ul{list-style:none;display:grid;gap:8px}
+.pregunta ul button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;text-align:left;font-size:1.12rem;line-height:1.2;background:#fff;border:2.5px solid #878069;border-radius:12px;padding:7px 12px;transition:border-color .15s,background .15s}
+@media(hover:hover){.pregunta ul button:hover{border-color:var(--tinta);background:var(--papel)}}
+.pregunta ul i{flex:none;display:grid;place-items:center;width:32px;height:32px;border:3px solid var(--tinta);border-radius:50%;background:#fff;font:900 1rem/1 var(--t)}
+.pregunta ul .mal,.pregunta ul .mal:hover{background:var(--rojo2);border-color:var(--rojo)}.pregunta .mal i{border-color:var(--rojo);color:var(--rojo)}
+.pregunta ul .bien,.pregunta ul .bien:hover{background:var(--truco);border-color:var(--tinta)}.pregunta .bien i{background:var(--verde)}
+.pregunta[data-hecho] ul button{pointer-events:none}
+.respuesta:not(:empty){margin-top:14px}
+.respuesta p{line-height:1.35}.respuesta .con{color:var(--verde-osc);font-weight:700}
+.acierto{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
+.acierto .boton{margin-top:12px;font-size:1.1rem;min-height:52px;padding:10px}
+.pagina{display:block;padding:0;border:3px solid var(--tinta);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:3px 3px 0 var(--tinta);transform:rotate(-2deg)}
+
+/* 3. Lo que hay dentro: cuatro páginas de verdad, cada una con su cartel */
+#trae{background:var(--beige);border-block:4px solid var(--tinta);padding:36px 0 32px}
+.cual{display:flex;flex-wrap:wrap;gap:8px 6px;margin-top:4px}
+.cual button{min-height:44px;font:800 clamp(.86rem,3.75vw,1rem)/1 var(--t);letter-spacing:-.02em;background:#fff;border:2.5px solid var(--tinta);border-radius:10px;padding:0 clamp(7px,2.1vw,16px)}
+.cual [aria-pressed=true]{background:var(--verde)}
+.mesa{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-top:20px}
+.mesa button{display:block;width:100%;aspect-ratio:1.13;padding:0;background:#fff;border:3px solid var(--tinta);border-radius:10px;overflow:hidden;cursor:zoom-in;box-shadow:4px 4px 0 var(--tinta);transform:rotate(-1.2deg);transition:transform .18s}
+.mesa li:nth-child(even) button{transform:rotate(1.2deg)}.mesa button:hover{transform:rotate(0) translateY(-4px)}
+.mesa img{width:100%}
+.mesa p{position:relative;font:800 1.1rem/1.1 var(--t);letter-spacing:-.02em;margin-top:-22px}
+.mesa b{display:block;width:max-content;font:900 2.05rem/1 var(--t);letter-spacing:-.05em;background:var(--c);border:3px solid var(--tinta);border-radius:10px;padding:1px 11px 5px 10px;margin:0 0 7px 8px;transform:rotate(-3deg)}
+.mesa li:nth-child(even) b{transform:rotate(2deg)}
+
+/* 4. Un año al día */
+.anual{background:var(--marca);padding:38px 0 34px}
+.anual .cartel{font-size:1.25rem;margin-top:14px;padding:7px 12px 8px}
+.linea{margin-top:22px}
+.linea ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.linea li{position:relative;text-align:center;font:800 clamp(.86rem,4.15vw,1.02rem)/1.1 var(--t);letter-spacing:-.015em}
+.linea .dibujo{position:relative;display:grid;place-items:center;width:78px;aspect-ratio:78/109;margin:0 auto 9px}
+.linea .dibujo img{border:3px solid var(--tinta);border-radius:4px 9px 9px 4px;box-shadow:3px 3px 0 var(--tinta)}
+.linea li+li::before{content:"";position:absolute;left:-20px;top:42px;width:30px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cpath d='M3 12h22M16 3.500l9.500 8.500-9.500 8.500' fill='none' stroke='%2314161a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.nuevo b{position:absolute;right:-23px;top:-29px;display:grid;place-items:center;width:54px;height:54px;border:3px solid var(--tinta);border-radius:50%;background:var(--ambar);font:900 1.2rem/1 var(--t);letter-spacing:-.03em;transform:rotate(9deg)}
+.meses{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:15px}
+.meses i{display:grid;place-items:center;height:28px;border:2.5px solid var(--tinta);border-radius:5px;background:var(--verde);font:900 .86rem/1 var(--t)}.meses i::before{content:attr(data-m)}
+.escala{display:flex;justify-content:space-between;font:800 .95rem/1.1 var(--t);margin-top:7px}
+.linea .pie{line-height:1.35;margin-top:12px}.linea a{display:inline-block;font-weight:700;padding:11px 0;margin:-11px 0}
+
+/* 5. La tienda, con su toldo */
+.puesto{position:relative;background:var(--cielo);padding:0 0 46px}
+.toldo{height:44px;border-top:4px solid var(--tinta);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 42'%3E%3Cpath d='M0 0h36v23a18 17 0 0 1-36 0z' fill='%2300C853' stroke='%2314161a' stroke-width='3.500'/%3E%3Cpath d='M36 0h36v23a18 17 0 0 1-36 0z' fill='%23fff' stroke='%2314161a' stroke-width='3.500'/%3E%3C/svg%3E") 50% 0/72px 42px repeat-x}
+.pack{gap:16px;padding-top:16px;scroll-margin-top:46px}
+.pack legend{padding:0}.pack .tomos>p{font-size:1.12rem;line-height:1.3;text-wrap:balance;margin-top:7px}
+.fila{gap:9px;margin-top:13px}
+.tomo{position:relative;display:block;padding:0;border-width:3px;border-radius:14px;overflow:hidden;transition:background .15s}
+.tomo label{display:grid;grid-template-columns:77px 1fr;gap:0 10px;align-items:center;padding-right:8px;min-height:106px}
+.tomo label>img{grid-row:1/3;align-self:stretch;width:77px;height:100%;min-height:106px;object-fit:cover;object-position:50% 100%;border:0;border-right:3px solid var(--tinta);border-radius:0}
+.tomo label .ficha{display:block;place-items:normal;min-width:0;min-height:0;background:none;border:0;border-radius:0;padding:9px 0 4px}
+.tomo .ficha b{font:900 1.24rem/1.05 var(--t);letter-spacing:-.035em}
+.tomo .ficha small{display:block;font:400 1rem/1.2 var(--x);color:var(--suave);margin-top:3px}
+.tomo a{position:absolute;z-index:1;left:78px;bottom:9px;display:flex;align-items:center;min-height:44px;padding:0 9px;font:700 1rem/1 var(--x);text-decoration:underline;text-underline-offset:3px;border-radius:6px}
+.tomo a:hover{text-decoration-thickness:3px}
+.tomo label .anade{grid-column:2;justify-self:end;min-width:112px;min-height:46px;margin-bottom:8px;font-size:1.02rem;border-width:3px;border-radius:12px}
+.tomo input:checked~.anade{background:#fff}
+.tomo input:checked~.anade i:first-child{display:none}.tomo input:checked~.anade i:last-child{display:block}
+.tomo:has(input:checked) .ficha small{color:var(--tinta)}
+.tomo:has(input:focus-visible){outline:3px solid var(--tinta);outline-offset:3px}
+html[data-venta=cerrada] .tomo input{display:none}html[data-venta=cerrada] .tomo label{cursor:default}
+.todos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;white-space:nowrap;width:100%;min-height:54px;margin-top:9px;font:900 clamp(1.08rem,4.9vw,1.2rem)/1.1 var(--t);letter-spacing:-.02em;text-align:left;background:var(--ambar);border:3px solid var(--tinta);border-radius:14px;padding:8px 14px}
+.todos small{font:700 1rem/1.2 var(--x);letter-spacing:0}.todos:hover{background:#ffc04d}.todos[hidden]{display:none}
+.otra-ley{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:3px}
+
+.cobro{padding:18px 16px 8px;scroll-margin-top:12px}
+.tarifas{position:relative;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-bottom:28px}
+.tarifas li{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;justify-items:center;border:0;border-radius:0;padding:0;background:none}
+.tarifas li::before{content:"";width:calc(100% - 8px);aspect-ratio:420/592;border:2.5px dashed #8b8f96;border-bottom:0;border-radius:4px 7px 0 0;background:var(--papel) center/cover no-repeat}
+.tarifas li::after{content:"";order:1;width:100%;height:11px;background:var(--madera);border-block:3px solid var(--tinta)}
+.tarifas li.lleno::before{border:2.5px solid var(--tinta);border-bottom:0;background-image:var(--tapa)}
+.tarifas b,.tarifas .va b{order:2;grid-column:1;width:calc(100% - 3px);text-align:center;font:900 clamp(.72rem,3.55vw,.98rem)/1 var(--t);letter-spacing:-.045em;background:#fff;border:2.5px solid var(--tinta);border-top:0;border-radius:0 0 8px 8px;padding:7px 0 8px}
+.tarifas .va{background:none}.tarifas .va b{background:var(--verde)}
+.tarifas span{order:3;font:700 clamp(.76rem,3.5vw,.88rem)/1 var(--x);color:var(--suave);margin-top:6px}.tarifas .va span{color:var(--tinta)}
+.tarifas small{display:none}.tarifas .va small{display:block;grid-area:auto;position:absolute;inset:auto 0 0;text-align:center;font:800 1.08rem/1.2 var(--t);color:var(--verde-osc)}
+.suma{list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin:10px 0 11px;padding:10px 2px;border-block:2.5px solid var(--tinta)}
+.suma li{font:700 1rem/1.1 var(--x)}.suma b{display:block;font:900 1.7rem/1 var(--t);letter-spacing:-.045em}
+.elegido{line-height:1.35;margin-top:0}.cobro .regala{font-size:1rem;line-height:1.35;margin-top:4px}.suma:not([hidden])+.elegido{font-weight:400}
+.sello-act{display:flex;align-items:center;gap:10px;font:800 clamp(.94rem,4.25vw,1.04rem)/1.15 var(--t);letter-spacing:-.01em;margin-top:12px;padding:8px 12px}
+.sello-act::before{content:"";flex:none;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M22 13a9 9 0 1 1-3-6.700M22 2.500V8h-5.500' fill='none' stroke='%2314161a' stroke-width='3.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.cobro .acepto{margin:14px 0 13px}
+.cobro .nota{text-align:center;margin-top:13px}
+.cobro .codigo{margin:0}.cobro .codigo summary{padding-block:12px}
+
+/* 6. La muestra, en una balda */
+.gratis{background:var(--truco);border-block:4px solid var(--tinta);padding:36px 0 24px;overflow:hidden}
+.balda{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:22px calc(50% - 50vw) 0;padding:0 9px}
+.balda a{display:grid;grid-template:auto 14px auto/minmax(0,1fr);text-align:center;font:800 clamp(.7rem,3.25vw,1.05rem)/1 var(--t);letter-spacing:-.045em;text-decoration:none}
+.balda img{grid-row:1;width:100%;border:2.5px solid var(--tinta);border-bottom:0;border-radius:3px 7px 0 0;transition:transform .16s;transform-origin:50% 100%}
+.balda a::before{content:"";grid-row:2;margin-inline:-3px;background:var(--madera);border-block:3px solid var(--tinta)}
+.balda li:first-child a::before{margin-left:-9px}.balda li:last-child a::before{margin-right:-9px}
+.balda span{grid-row:3;display:grid;place-items:center;min-height:34px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.balda a:hover img{transform:translateY(-8px)}
+
+/* 7. Dudas */
+.dudas{padding:38px 0 34px}.dudas .lista{margin-top:12px}
+.dudas summary{font-size:1.14rem;line-height:1.2;padding-block:14px}
+.dudas .avisame{margin:4px 0 20px}
+
+/* 8. Cierre: el mismo truco, con la última palabra tapada */
+.cierre{position:relative;background:var(--tarde);border-top:4px solid var(--tinta);padding:36px 0 0;overflow:hidden}
+.cierre .boton{margin-top:16px}
+.cierre .cuatro{margin-top:26px}
+.cierre .cuatro svg{aspect-ratio:100/88}
+.cierre::after{content:"";display:block;height:24px;background:var(--acera);border-top:4px solid var(--tinta)}
+.cuatro button{min-height:44px}.cuatro button span{all:unset}
+.marca{min-height:44px}footer .ancho{gap:0 20px}footer a{padding:9px 0;min-height:44px}
+.barra.sale{transform:none;visibility:visible;transition:transform .22s}
+.barra.sobra{transform:translateY(110%);visibility:hidden}
+
+/* Con la venta cerrada no hay botón: la ficha ocupa las dos filas */
+@media(max-width:559px){html[data-venta=cerrada] .tomo label .ficha{grid-row:1/3;padding-bottom:42px}}
+
+/* Móviles muy estrechos */
+@media(max-width:359px){
+  .heroe .lema{padding-right:80px}.tapa{width:70px;bottom:-13px}
+  .cuatro{gap:5px}.cuatro span{letter-spacing:-.045em}
+  .pestanas a{padding:0 4px;font-size:.77rem}.linea ol{gap:4px}.linea .dibujo{width:66px}.linea li+li::before{left:-14px;top:36px;width:24px;height:20px}
+  .nuevo b{width:48px;height:48px;font-size:1.1rem;right:-21px;top:-26px}
+  .cobro .boton{font-size:1.16rem;padding-inline:8px}.oferta .boton{font-size:1.08rem;padding-inline:4px}
+}
+
+/* Tableta: la misma columna del móvil, sin estirarse */
+@media(min-width:560px) and (max-width:819px){
+  main .ancho{width:min(560px,100% - 36px)}
+  .pestanas .ancho{width:min(720px,100% - 24px)}
+  .balda{margin-inline:0;padding:0}.mesa{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Tableta y ordenador: la ficha, en una fila */
+@media(min-width:560px){
+  .tomo label{grid-template-columns:77px 1fr auto}.tomo label>img{grid-row:auto}.tomo label .ficha{padding:9px 0 37px}
+  .tomo label .anade{grid-column:auto;margin-bottom:0}.tomo a{bottom:0;padding-bottom:4px}
+}
+
+/* Ordenador */
+@media(min-width:820px){
+  main h2,.pack legend{font-size:clamp(2.5rem,4.5vw,3.5rem)}
+  main .entrada{font-size:1.3rem}
+  .heroe .boton,.cierre .boton,.acierto .boton{width:max-content;padding-inline:30px}
+  .heroe .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-rows:1fr auto;column-gap:clamp(34px,5vw,64px);padding-top:18px}
+  .heroe::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:66px;background:var(--acera);border-top:4px solid var(--tinta)}
+  .ciudad{bottom:62px;height:min(56%,380px)}
+  .gancho{position:static;align-self:end;padding:0}
+  .heroe h1{font-size:clamp(3.1rem,6.1vw,5.5rem);line-height:.94;white-space:normal}
+  .heroe h1 span{font-size:1em;margin-top:.17em}
+  .heroe .lema{font-size:clamp(1.2rem,1.8vw,1.42rem);line-height:1.32;max-width:27ch;min-height:0;padding:0;margin-top:26px}
+  .prueba{grid-column:2;grid-row:1/3;align-self:end;margin:92px 0 44px}
+  .tapa{right:-20px;top:16px;bottom:auto;width:clamp(104px,10vw,142px);transform:rotate(6deg)}
+  .hoja{padding:22px 26px 46px}.hoja .de{font-size:1.05rem;margin-bottom:10px}.hoja blockquote{font-size:clamp(1.05rem,1.55vw,1.24rem);line-height:1.42;hyphens:manual}
+  .hoja::before{content:"";float:right;width:clamp(76px,8.2vw,116px);height:56px}
+  .etiqueta{font-size:1.1rem;padding:7px 15px 8px;margin:-41px 0 3px 16px}
+  .cuatro{gap:12px}.cuatro b,.cuatro button{font-size:clamp(1.1rem,2vw,1.55rem);padding:11px 0 16px}
+  .cuatro svg{width:min(100%,122px)}.cuatro span{font-size:clamp(.8rem,1.15vw,1rem);padding:6px 2px 7px}
+  .oferta{grid-template-columns:auto auto;justify-content:start;gap:14px 18px;margin:26px 0 98px;padding:0}.oferta::before{display:none}
+  .precio-tag b{font-size:1.9rem}.promesa{text-align:left}
+
+  .pestanas .ancho{width:min(1080px,100% - 36px)}
+  .pestanas ul{gap:8px;overflow:visible}.pestanas li{flex:none}.pestanas a{padding:0 16px}
+  .pestanas .boton{display:flex;gap:12px;width:auto;min-height:44px;font-size:1.06rem;padding:5px 16px;border-radius:11px;box-shadow:none}
+  .pestanas .boton b{letter-spacing:-.03em}
+
+  .reto{padding:0}
+  .reto .ancho{display:grid;grid-template-columns:.82fr 1fr;gap:clamp(30px,5vw,64px);align-items:end}
+  .reto .dice{align-self:stretch;min-height:470px;padding:62px 0 0}
+  .reto .parra{right:auto;left:42%;bottom:0;width:auto;height:290px;transform:none}
+  .pregunta{align-self:center;margin-block:56px;padding:26px 26px 24px}.enunciado{font-size:1.55rem}
+  .acierto{grid-template-columns:132px 1fr;gap:22px}
+
+  #trae{padding:62px 0 58px}
+  .mesa{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,34px);margin-top:34px}
+  .mesa li:nth-child(even){margin-top:32px}.mesa button{aspect-ratio:480/680;box-shadow:6px 6px 0 var(--tinta)}
+  .mesa p{font-size:1.25rem;margin-top:-34px}.mesa b{font-size:clamp(2.4rem,4.2vw,3.3rem);padding:2px 15px 8px 13px;margin:0 0 10px 12px}
+
+  .anual{padding:66px 0}
+  .anual .ancho{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(34px,6vw,80px);align-items:center}
+  .anual .cartel{font-size:1.5rem;margin-top:22px}
+  .linea{margin:0}.linea li{font-size:1.2rem}.linea .dibujo{width:clamp(92px,9.4vw,122px);margin-bottom:14px}
+  .linea li+li::before{left:-31px;top:64px;width:50px;height:40px}
+  .nuevo b{width:74px;height:74px;font-size:1.65rem;right:-36px;top:-42px}
+  .meses{gap:6px;margin-top:22px}.meses i{height:36px;font-size:1.05rem}
+
+  .toldo{height:62px;background-size:104px 60px}
+  .puesto{padding-bottom:76px}.pack{padding-top:34px;scroll-margin-top:62px}
+  .fila{gap:10px;margin-top:18px}
+  .tomo label{grid-template-columns:86px 1fr auto;gap:0 18px;padding-right:18px}.tomo label>img{width:86px;min-height:122px}
+  .tomo .ficha b{font-size:1.4rem}.tomo a{left:95px}.tomo label .anade{min-width:112px}
+  .cobro{position:sticky;top:84px;padding:24px 24px 12px}
+  html[data-venta=cerrada] .pack{grid-template-columns:minmax(0,1fr)}html[data-venta=cerrada] .fila{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .gratis{padding:54px 0 40px}
+  .gratis .ancho{display:grid;grid-template-columns:.56fr 1fr;gap:clamp(30px,5vw,60px);align-items:center}
+  .balda{margin:0;padding:0 12px;gap:16px}
+  .balda a{grid-template-rows:auto 18px auto}.balda a::before{margin-inline:-8px}
+  .balda li:first-child a::before{margin-left:-16px;border-left:3px solid var(--tinta)}.balda li:last-child a::before{margin-right:-16px;border-right:3px solid var(--tinta)}
+
+  .dudas{padding:66px 0}
+  .dudas .ancho{display:grid;grid-template-columns:.44fr 1fr;gap:clamp(30px,5vw,60px)}.dudas .lista{margin:0}
+
+  .cierre{padding-top:54px}
+  .cierre .ancho{display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(34px,5vw,64px);align-items:end}
+  .cierre .dice{align-self:center;padding-bottom:44px}.cierre .cuatro{margin:0}.cierre .boton{margin-top:24px}
+}
+
+@media(min-width:820px) and (max-width:1159px){
+  .tapa{right:0}.nuevo b{width:62px;height:62px;font-size:1.35rem;right:-24px;top:-36px}.linea li+li::before{left:-24px;top:52px;width:38px}
+  .tarifas b,.tarifas .va b{font-size:clamp(.8rem,1.55vw,.98rem)}
+}
+@media(min-width:820px) and (max-width:959px){.tomo label{gap:0 13px;padding-right:13px}.tomo .ficha b{font-size:1.22rem}.tomo a{left:90px}}
+
+/* Movimiento: las palabras se subrayan y sale su cartel; un libro marcado cae en su hueco */
+@media(prefers-reduced-motion:no-preference){
+  .prueba mark{animation:subraya .3s ease-out backwards}.prueba li{animation:asoma .42s cubic-bezier(.2,1.5,.45,1) backwards}
+  .prueba .v1{animation-delay:.35s}.prueba .v2{animation-delay:.65s}.prueba .v3{animation-delay:.95s}.prueba .v4{animation-delay:1.25s}
+  .respuesta>*{animation:asoma .3s ease-out}
+  .tarifas li.lleno::before{animation:cae .32s cubic-bezier(.3,1.3,.5,1)}
+  .dicha span{display:inline-block;animation:asoma .3s ease-out}
+  .espera .meses i{background:#fff}.espera .nuevo{opacity:0}
+  .mira .meses i{animation:llena .2s backwards}.mira .nuevo{animation:asoma .4s cubic-bezier(.2,1.5,.45,1) .75s backwards}
+  @keyframes subraya{from{background-size:0 100%}}
+  @keyframes asoma{from{opacity:0;transform:translateY(20px)}}
+  @keyframes cae{from{opacity:0;transform:translateY(-26px)}}
+  @keyframes llena{from{background:#fff}}
+}
+
+/* En los móviles más estrechos, «Ver dentro» y «Añadir» caben sin pisarse */
+@media (max-width:359px){.tomo a{padding:0 6px}.tomo label .anade{min-width:0;padding-inline:9px}}
+
+/* El foco del teclado, en tinta: el azul no se distingue sobre estos fondos */
+:focus-visible{outline-color:var(--tinta)}
