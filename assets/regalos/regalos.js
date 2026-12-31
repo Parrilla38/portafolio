@@ -52,6 +52,13 @@ window.REGALOS = {
     fecha: "2026-12-29",
     libro: "trebep"
   },
+  "justicia": {
+    titulo: "Justicia: todo para apuntarte a Tramitación o a Auxilio",
+    descripcion: "1.010 plazas con Bachiller y 335 con la ESO: plazas de cada territorio, examen, solicitud paso a paso, papeles, fechas y los dos temarios. Hasta el viernes 29 de enero de 2027.",
+    archivo: "justicia-tramitacion-auxilio.pdf",
+    paginas: 11,
+    fecha: "2026-12-31"
+  },
   "constitucion": {
     titulo: "La Constitución en trucos para el test",
     descripcion: "Lo que más se pregunta, la trampa con la que te lo preguntan y el truco para no fallarlo. Del Título preliminar a la reforma constitucional.",
