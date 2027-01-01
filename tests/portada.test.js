@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { LIBROS } from '../api/_lib/catalogo.js';
 
 const url = (f) => new URL(`../${f}`, import.meta.url), lee = (f) => readFileSync(url(f), 'utf8');
@@ -30,4 +30,22 @@ test('la portada enseña el valor antes que el formulario, y la casilla legal sa
   const casilla = portada.match(/<input[^>]*name="acepta"[^>]*>/g);
   assert.equal(casilla?.length, 1);
   assert.doesNotMatch(casilla[0], /checked/);
+});
+
+test('la plataforma se ve desde arriba, va después de la tienda y cada enlace lleva a su formulario con el origen', () => {
+  assert.ok(portada.includes('href="#plataforma"') && portada.indexOf('href="#plataforma"') < portada.indexOf('class="heroe"'));
+  assert.ok(portada.indexOf('id="plataforma"') > portada.indexOf('id="pack"'));
+  const paginas = readdirSync(url('.')).filter((f) => f.endsWith('.html'));
+  const enlaces = paginas.flatMap((f) => [...lee(f).matchAll(/<a[^>]*href="(https:\/\/www\.coposita\.es\/proximamente[^"]*)"[^>]*>/g)].map((m) => [f, m[0], m[1]]));
+  assert.ok(enlaces.length >= 8);
+  for (const [f, etiqueta, href] of enlaces) {
+    assert.ok(href.endsWith('#proximamente'), `${f}: no va al formulario`);
+    // Sin tienda.js nadie añade el origen: tiene que venir ya escrito
+    assert.ok((etiqueta.includes('data-espera=') && lee(f).includes('src="/tienda.js"')) || new URL(href).searchParams.get('ref'), `${f}: sin origen`);
+  }
+  // El origen se añade antes del ancla; si fuera detrás, Coposita no lo vería
+  const [pone] = lee('tienda.js').match(/var u=new URL\(a\.href\);u\.searchParams\.set\('ref','parrillaopos-'\+REF\);a\.href=u\.href;/);
+  const a = { href: 'https://www.coposita.es/proximamente#proximamente' };
+  new Function('a', 'REF', pone)(a, 'tt');
+  assert.equal(a.href, 'https://www.coposita.es/proximamente?ref=parrillaopos-tt#proximamente');
 });

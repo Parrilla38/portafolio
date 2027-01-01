@@ -4,7 +4,7 @@
 
   // Los enlaces a la lista de espera dicen de dónde viene la visita
   document.querySelectorAll('[data-espera]').forEach(function(a){
-    a.href+=(a.href.indexOf('?')<0?'?':'&')+'ref=parrillaopos-'+REF;
+    var u=new URL(a.href);u.searchParams.set('ref','parrillaopos-'+REF);a.href=u.href; // el ancla del formulario se queda al final
   });
   // Cada clic se cuenta una vez, con su nombre. Comprar, avisar y ampliar una página ya cuentan por su lado.
   document.addEventListener('click',function(e){

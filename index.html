@@ -46,7 +46,7 @@
 
 <header class="cabecera"><div class="ancho">
   <a class="marca" href="/"><i><img src="/assets/libros/cabeza.svg" alt="" width="26" height="32"></i><span>Parrilla_Opos</span></a>
-  <a class="pastilla" href="#muestra">Muestra gratis</a>
+  <div class="atajos"><a class="pastilla" href="#muestra">Muestra gratis</a><a class="pastilla morada" href="#plataforma" data-evento="plataforma_arriba">Nueva plataforma</a></div>
 </div></header>
 
 <main id="contenido">
@@ -192,7 +192,35 @@
   </ul>
 </div></section>
 
-<!-- 7. Dudas. La última es para quien no encuentra su ley -->
+<!-- 7. Lo que se compra hoy y lo que está por abrir, cada cosa con su color: verde, los libros; morado, la plataforma -->
+<section class="caminos"><div class="ancho">
+  <h2>¿Libros o plataforma?</h2>
+  <p class="entrada solo-abierta">Empieza hoy con los libros y apúntate para cuando abra la plataforma.</p>
+  <div class="par">
+    <article class="camino">
+      <p class="cartel verde solo-abierta">A la venta</p>
+      <h3>Los libros</h3>
+      <p>La ley entera, para estudiarla hoy.</p>
+      <ul class="confia"><li>Dibujos, trucos y test</li><li>PDF al momento</li><li>1 año de actualizaciones</li></ul>
+      <p class="cuesta solo-abierta"><b>29,90 €</b> 1 libro</p>
+      <a class="boton solo-abierta" href="#pack" data-evento="elegir_comparativa">Elegir mis libros</a>
+      <a class="boton solo-cerrada" href="#muestra" data-evento="muestra_comparativa">Ver una muestra gratis</a>
+      <p class="nota solo-abierta">Un solo pago, IVA incluido.</p>
+      <p class="nota solo-cerrada">Sin pedirte el correo.</p>
+    </article>
+    <article class="camino plata" id="plataforma">
+      <p class="cartel">En preparación</p>
+      <h3>La plataforma</h3>
+      <p>Tu oposición, organizada, en Coposita.</p>
+      <ul class="confia"><li>Lo que te toca estudiar cada día</li><li>Test y simulacros</li><li>Cómo vas, tema a tema</li></ul>
+      <p class="cuesta"><b>Gratis</b> apuntarte a la lista</p>
+      <a class="boton morado" data-espera="comparativa" href="https://www.coposita.es/proximamente#proximamente">Apuntarme a la lista</a>
+      <p class="nota">Todavía no hay fecha. Te avisamos por correo cuando abra.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- 8. Dudas. La última es para quien no encuentra su ley -->
 <section class="dudas" id="dudas"><div class="ancho">
   <h2>Dudas</h2>
   <div class="lista">
@@ -230,7 +258,7 @@
   </div>
 </div></section>
 
-<!-- 8. El truco vuelve: quien lo completa ya sabe que funciona -->
+<!-- 9. El truco vuelve: quien lo completa ya sabe que funciona -->
 <section class="cierre"><div class="ancho">
   <div class="dice">
     <h2>¿Te sale la que falta?</h2>
@@ -247,7 +275,7 @@
 </div></section>
 </main>
 
-<footer><div class="ancho"><span style="padding:8px 0"><b>Parrilla_Opos</b></span><a href="/constitucion">La Constitución</a><a href="/ley-39-2015">Ley 39/2015</a><a href="/ley-40-2015">Ley 40/2015</a><a href="/trebep">TREBEP</a><a href="/igualdad">Igualdad y Violencia de Género</a><a href="https://www.tiktok.com/@parrilla_opos">TikTok</a><a href="https://instagram.com/parrilla_opos">Instagram</a><a href="/condiciones">Condiciones de compra</a><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a data-espera="bloque" href="https://www.coposita.es/proximamente">Plataforma: lista de espera</a></div></footer>
+<footer><div class="ancho"><span style="padding:8px 0"><b>Parrilla_Opos</b></span><a href="/constitucion">La Constitución</a><a href="/ley-39-2015">Ley 39/2015</a><a href="/ley-40-2015">Ley 40/2015</a><a href="/trebep">TREBEP</a><a href="/igualdad">Igualdad y Violencia de Género</a><a href="https://www.tiktok.com/@parrilla_opos">TikTok</a><a href="https://instagram.com/parrilla_opos">Instagram</a><a href="/condiciones">Condiciones de compra</a><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a data-espera="bloque" href="https://www.coposita.es/proximamente#proximamente">Plataforma: lista de espera</a></div></footer>
 <div class="barra solo-abierta" aria-hidden="true"><span><b>29,90 €</b><small>1 libro</small></span><button class="boton" type="button" tabindex="-1" data-barra>Elegir libros</button></div>
 <dialog class="visor" aria-label="Página en grande"><button type="button">Cerrar</button><img alt=""></dialog>
 </body>
