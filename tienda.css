@@ -3,7 +3,7 @@
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fuentes/schibsted-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(/assets/fuentes/atkinson-400.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(/assets/fuentes/atkinson-700.woff2) format("woff2")}
-:root{--tinta:#14161a;--suave:#4a505c;--papel:#FFFDF6;--verde:#00C853;--verde-osc:#007a34;--truco:#86F5AC;--marca:#BDF3CF;--ambar:#FFB224;--azul:#3D9BFF;--azul2:#DCECFF;--morado:#A47BFF;--rojo:#C9252C;--rojo2:#FFE6E6;--cielo:#9FD3F0;--acera:#CFC8B4;
+:root{--tinta:#14161a;--suave:#4a505c;--papel:#FFFDF6;--verde:#00C853;--verde-osc:#007a34;--truco:#86F5AC;--marca:#BDF3CF;--ambar:#FFB224;--azul:#3D9BFF;--azul2:#DCECFF;--morado:#A47BFF;--morado2:#E6DBFF;--rojo:#C9252C;--rojo2:#FFE6E6;--cielo:#9FD3F0;--acera:#CFC8B4;
 --t:"Schibsted Grotesk",system-ui,sans-serif;--x:"Atkinson Hyperlegible",system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -46,7 +46,7 @@ mark{background:linear-gradient(transparent 8%,var(--marca) 8%);color:inherit;fo
 .boton:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}.boton:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
 .boton[disabled]{background:#e4e4de;box-shadow:none;transform:none;cursor:default}
 .plataforma .boton{font-size:1.18rem}
-.boton.ambar{background:var(--ambar)}
+.boton.ambar{background:var(--ambar)}.boton.morado,.pastilla.morada{background:var(--morado)}.pastilla.morada:hover{background:var(--morado2)}
 .incluye{font-size:1.02rem;line-height:1.35;margin-top:8px}.pronto{margin-top:14px}.pronto p{margin-bottom:12px;line-height:1.35}
 .confia{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:1.02rem;line-height:1.35}
 .confia li{position:relative;padding-left:32px}

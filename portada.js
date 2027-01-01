@@ -96,16 +96,16 @@
       if(bb.tabIndex!==(ver?0:-1))bb.tabIndex=ver?0:-1;
     };
     var ojo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6)vistos.add(e.target);else vistos.delete(e.target);});ajusta();},bajoPestanas);
-    $$('.oferta .boton,.cierre .boton').forEach(function(b){ojo.observe(b);});
+    $$('.oferta .boton,.camino .boton,.cierre .boton').forEach(function(b){ojo.observe(b);});
     new IntersectionObserver(function(es){var e=es[es.length-1];llegado=e.isIntersecting||e.boundingClientRect.top<0;ajusta();},{rootMargin:'0px 0px -30%'}).observe(pack);
     new IntersectionObserver(function(es){var e=es[es.length-1];pagoAtras=e.intersectionRatio<.6&&e.boundingClientRect.top<57;ajusta();},bajoPestanas).observe($('[type=submit]',pack));
     pack.addEventListener('change',ajusta);
     new MutationObserver(ajusta).observe(barra,{attributes:true,attributeFilter:['class','aria-hidden']});
 
-    // La pestaña de la parte que se está viendo, en verde
+    // La pestaña de la parte que se está viendo, en verde. «¿Libros o plataforma?» no tiene pestaña: al verla no se señala la anterior
     var pestanas=$$('.pestanas a'),partes=pestanas.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
     var espera,senala=function(){
-      var altos=partes.map(function(p){return p&&p.offsetParent?p.getBoundingClientRect().top:Infinity;}),aqui=Math.max.apply(null,altos.filter(function(y){return y<=innerHeight*.35;}));
+      var altos=partes.map(function(p){return p&&p.offsetParent?p.getBoundingClientRect().top:Infinity;}),aqui=Math.max.apply(null,altos.concat($('.caminos').getBoundingClientRect().top).filter(function(y){return y<=innerHeight*.35;}));
       // En el ordenador, las leyes y el precio están a la misma altura: se señalan las dos
       pestanas.forEach(function(a,i){if(altos[i]<=innerHeight*.35&&aqui-altos[i]<40)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
     };

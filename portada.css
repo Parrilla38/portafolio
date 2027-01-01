@@ -149,12 +149,24 @@ html[data-venta=cerrada] .tomo input{display:none}html[data-venta=cerrada] .tomo
 .balda span{grid-row:3;display:grid;place-items:center;min-height:34px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .balda a:hover img{transform:translateY(-8px)}
 
-/* 7. Dudas */
+/* 7. Los libros en verde y la plataforma en morado: el color dice cuál es cuál en toda la web */
+.caminos{border-bottom:4px solid var(--tinta);padding:36px 0 44px}
+.par{display:grid;gap:36px;margin-top:36px}
+.camino{position:relative;display:flex;flex-direction:column;background:var(--marca);border:3px solid var(--tinta);border-radius:18px;padding:28px 18px 20px;box-shadow:6px 6px 0 var(--tinta)}
+.camino.plata{background:var(--morado2);scroll-margin-top:92px}
+.camino .cartel{position:absolute;left:14px;top:-18px;font-size:1.05rem}
+.camino h3{font-size:1.75rem;letter-spacing:-.04em;margin-bottom:6px}
+.camino p{line-height:1.35}.plata .confia li::before{background:var(--morado)}
+.camino .cuesta{margin:auto 0 12px;padding-top:16px}.cuesta b{font:900 1.65rem/1 var(--t);letter-spacing:-.04em;margin-right:5px}
+.camino .nota{color:var(--tinta)}
+.atajos{display:flex;gap:8px}
+
+/* 8. Dudas */
 .dudas{padding:38px 0 34px}.dudas .lista{margin-top:12px}
 .dudas summary{font-size:1.14rem;line-height:1.2;padding-block:14px}
 .dudas .avisame{margin:4px 0 20px}
 
-/* 8. Cierre: el mismo truco, con la última palabra tapada */
+/* 9. Cierre: el mismo truco, con la última palabra tapada */
 .cierre{position:relative;background:var(--tarde);border-top:4px solid var(--tinta);padding:36px 0 0;overflow:hidden}
 .cierre .boton{margin-top:16px}
 .cierre .cuatro{margin-top:26px}
@@ -168,9 +180,13 @@ html[data-venta=cerrada] .tomo input{display:none}html[data-venta=cerrada] .tomo
 /* Con la venta cerrada no hay botón: la ficha ocupa las dos filas */
 @media(max-width:559px){html[data-venta=cerrada] .tomo label .ficha{grid-row:1/3;padding-bottom:42px}}
 
+/* En el móvil solo cabe un atajo: la muestra ya tiene su pestaña */
+@media(max-width:559px){.atajos .pastilla:not(.morada){display:none}}
+
 /* Móviles muy estrechos */
 @media(max-width:359px){
   .heroe .lema{padding-right:80px}.tapa{width:70px;bottom:-13px}
+  .atajos .pastilla{padding:8px;font-size:.78rem}
   .cuatro{gap:5px}.cuatro span{letter-spacing:-.045em}
   .pestanas a{padding:0 4px;font-size:.77rem}.linea ol{gap:4px}.linea .dibujo{width:66px}.linea li+li::before{left:-14px;top:36px;width:24px;height:20px}
   .nuevo b{width:48px;height:48px;font-size:1.1rem;right:-21px;top:-26px}
@@ -250,6 +266,10 @@ html[data-venta=cerrada] .tomo input{display:none}html[data-venta=cerrada] .tomo
   .balda{margin:0;padding:0 12px;gap:16px}
   .balda a{grid-template-rows:auto 18px auto}.balda a::before{margin-inline:-8px}
   .balda li:first-child a::before{margin-left:-16px;border-left:3px solid var(--tinta)}.balda li:last-child a::before{margin-right:-16px;border-right:3px solid var(--tinta)}
+
+  .caminos{padding:64px 0 72px}.par{grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,44px);margin-top:44px}
+  .camino{padding:36px 28px 26px}.camino h3{font-size:2.2rem}
+  .camino.plata{scroll-margin-top:240px}
 
   .dudas{padding:66px 0}
   .dudas .ancho{display:grid;grid-template-columns:.44fr 1fr;gap:clamp(30px,5vw,60px)}.dudas .lista{margin:0}
