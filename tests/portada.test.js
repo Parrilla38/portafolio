@@ -40,7 +40,8 @@ test('la plataforma se ve desde arriba, va después de la tienda y cada enlace l
   assert.ok(enlaces.length >= 8);
   for (const [f, etiqueta, href] of enlaces) {
     assert.ok(href.endsWith('#proximamente'), `${f}: no va al formulario`);
-    assert.ok(etiqueta.includes('data-espera=') || new URL(href).searchParams.get('ref'), `${f}: sin origen`);
+    // Sin tienda.js nadie añade el origen: tiene que venir ya escrito
+    assert.ok((etiqueta.includes('data-espera=') && lee(f).includes('src="/tienda.js"')) || new URL(href).searchParams.get('ref'), `${f}: sin origen`);
   }
   // El origen se añade antes del ancla; si fuera detrás, Coposita no lo vería
   const [pone] = lee('tienda.js').match(/var u=new URL\(a\.href\);u\.searchParams\.set\('ref','parrillaopos-'\+REF\);a\.href=u\.href;/);

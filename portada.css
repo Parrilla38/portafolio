@@ -153,11 +153,11 @@ html[data-venta=cerrada] .tomo input{display:none}html[data-venta=cerrada] .tomo
 .caminos{border-bottom:4px solid var(--tinta);padding:36px 0 44px}
 .par{display:grid;gap:36px;margin-top:36px}
 .camino{position:relative;display:flex;flex-direction:column;background:var(--marca);border:3px solid var(--tinta);border-radius:18px;padding:28px 18px 20px;box-shadow:6px 6px 0 var(--tinta)}
-.camino.plata{background:var(--morado2);scroll-margin-top:92px}
+.camino.plata{background:var(--morado2);scroll-margin-top:34px}
 .camino .cartel{position:absolute;left:14px;top:-18px;font-size:1.05rem}
 .camino h3{font-size:1.75rem;letter-spacing:-.04em;margin-bottom:6px}
 .camino p{line-height:1.35}.plata .confia li::before{background:var(--morado)}
-.camino .cuesta{margin:auto 0 12px;padding-top:16px}.cuesta b{font:900 1.65rem/1 var(--t);letter-spacing:-.04em;margin-right:5px}
+.camino .confia{margin-bottom:16px}.camino .cuesta{margin:auto 0 12px}.camino .solo-cerrada.boton{margin-top:auto}.cuesta b{font:900 1.65rem/1 var(--t);letter-spacing:-.04em;margin-right:5px}
 .camino .nota{color:var(--tinta)}
 .atajos{display:flex;gap:8px}
 
@@ -269,7 +269,7 @@ html[data-venta=cerrada] .tomo input{display:none}html[data-venta=cerrada] .tomo
 
   .caminos{padding:64px 0 72px}.par{grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,44px);margin-top:44px}
   .camino{padding:36px 28px 26px}.camino h3{font-size:2.2rem}
-  .camino.plata{scroll-margin-top:240px}
+  .camino.plata{scroll-margin-top:165px}
 
   .dudas{padding:66px 0}
   .dudas .ancho{display:grid;grid-template-columns:.44fr 1fr;gap:clamp(30px,5vw,60px)}.dudas .lista{margin:0}
