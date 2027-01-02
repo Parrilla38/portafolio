@@ -16,7 +16,7 @@ test('las cifras y páginas de «Qué te llevas» y de la suma son las de cada f
     for (const [img] of paginas) for (const f of [img, `${img}-g`]) assert.ok(existsSync(url(`assets/libros/${f}.webp`)), f);
     assert.ok(paginas.every(([img]) => img.startsWith(PREFIJO[slug])), `${slug}: página de otro libro`);
     const articulos = slug === 'igualdad' ? n(/Los (\d+) artículos de Igualdad/) + n(/los (\d+) de Violencia de Género/) : n(/Los (\d+) artículos/);
-    const trucos = n(/Más de (\d+) trucos/), preguntas = n(/<b>(\d+) preguntas de test/), hojas = n(/<p class="incluye">([\d.]+) páginas/);
+    const trucos = n(/Más de (\d+) trucos/), preguntas = n(/<b>(\d+) preguntas de test/), hojas = n(/<b>Un PDF de ([\d.]+) páginas<\/b>/);
     assert.deepEqual(paginas.map((p) => p[1]), [`${articulos}`, `+${trucos}`, `+${n(/Más de (\d+) frases cambiadas/)}`, `${preguntas}`], slug);
     assert.ok(portada.includes(`value="${slug}" data-paginas="${hojas}" data-trucos="${trucos}" data-preguntas="${preguntas}"`), slug);
     assert.ok(portada.includes(`data-libro-ver="${slug}"`), slug);
@@ -48,4 +48,20 @@ test('la plataforma se ve desde arriba, va después de la tienda y cada enlace l
   const a = { href: 'https://www.coposita.es/proximamente#proximamente' };
   new Function('a', 'REF', pone)(a, 'tt');
   assert.equal(a.href, 'https://www.coposita.es/proximamente?ref=parrillaopos-tt#proximamente');
+});
+
+test('cada página que vende ofrece la muestra de su ley, la garantía justo antes de la casilla y la duda del BOE la primera', () => {
+  const MUESTRA = { constitucion: 'muestra', 'ley-39-2015': 'muestra-ley-39', 'ley-40-2015': 'muestra-ley-40', trebep: 'muestra-trebep', igualdad: 'muestra-igualdad' };
+  assert.deepEqual(Object.keys(MUESTRA).sort(), Object.keys(LIBROS).sort());
+  const regalos = {};
+  new Function('window', lee('assets/regalos/regalos.js'))(regalos);
+  for (const [f, s] of [['index', portada], ...Object.keys(MUESTRA).map((x) => [x, lee(`${x}.html`)])]) {
+    assert.match(s, /te devuelvo el dinero\.<\/p>\s*<label class="acepto[^>]*><input type="checkbox" name="acepta">/, f);
+    assert.match(s, /<summary>¿Por qué pagar si la ley es gratis en el BOE\?<\/summary>.*<\/details>\s*<details><summary>¿Me sirve para mi oposición\?/, f);
+    if (f === 'index') continue;
+    assert.equal(regalos.REGALOS[MUESTRA[f]].paginas, 12);
+    assert.equal(s.split(`<a href="/regalo/${MUESTRA[f]}" data-evento="${MUESTRA[f].replaceAll('-', '_')}">12 páginas gratis</a>`).length - 1, 3, f);
+    // Lo que se ve sin opiniones, y guardado al lado lo que vuelve con la primera
+    assert.match(s, /data-opiniones="[^"]+">\s*<h2>Pruébalo antes de comprar<\/h2>[\s\S]*?<template>\s*<h2>Qué dicen quienes lo han comprado<\/h2>\s*<p class="resumen"><\/p>\s*<p class="nota">Solo puede opinar/, f);
+  }
 });
