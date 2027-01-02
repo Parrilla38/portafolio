@@ -16,7 +16,7 @@ test('las cifras y páginas de «Qué te llevas» y de la suma son las de cada f
     for (const [img] of paginas) for (const f of [img, `${img}-g`]) assert.ok(existsSync(url(`assets/libros/${f}.webp`)), f);
     assert.ok(paginas.every(([img]) => img.startsWith(PREFIJO[slug])), `${slug}: página de otro libro`);
     const articulos = slug === 'igualdad' ? n(/Los (\d+) artículos de Igualdad/) + n(/los (\d+) de Violencia de Género/) : n(/Los (\d+) artículos/);
-    const trucos = n(/Más de (\d+) trucos/), preguntas = n(/<b>(\d+) preguntas de test/), hojas = n(/<p class="incluye">([\d.]+) páginas/);
+    const trucos = n(/Más de (\d+) trucos/), preguntas = n(/<b>(\d+) preguntas de test/), hojas = n(/<b>Un PDF de ([\d.]+) páginas<\/b>/);
     assert.deepEqual(paginas.map((p) => p[1]), [`${articulos}`, `+${trucos}`, `+${n(/Más de (\d+) frases cambiadas/)}`, `${preguntas}`], slug);
     assert.ok(portada.includes(`value="${slug}" data-paginas="${hojas}" data-trucos="${trucos}" data-preguntas="${preguntas}"`), slug);
     assert.ok(portada.includes(`data-libro-ver="${slug}"`), slug);
@@ -48,4 +48,42 @@ test('la plataforma se ve desde arriba, va después de la tienda y cada enlace l
   const a = { href: 'https://www.coposita.es/proximamente#proximamente' };
   new Function('a', 'REF', pone)(a, 'tt');
   assert.equal(a.href, 'https://www.coposita.es/proximamente?ref=parrillaopos-tt#proximamente');
+});
+
+test('cada página que vende ofrece la muestra de su ley, la garantía justo antes de la casilla y la duda del BOE la primera', () => {
+  const MUESTRA = { constitucion: 'muestra', 'ley-39-2015': 'muestra-ley-39', 'ley-40-2015': 'muestra-ley-40', trebep: 'muestra-trebep', igualdad: 'muestra-igualdad' };
+  assert.deepEqual(Object.keys(MUESTRA).sort(), Object.keys(LIBROS).sort());
+  const regalos = {};
+  new Function('window', lee('assets/regalos/regalos.js'))(regalos);
+  for (const [f, s] of [['index', portada], ...Object.keys(MUESTRA).map((x) => [x, lee(`${x}.html`)])]) {
+    assert.match(s, /te devuelvo el dinero\.<\/p>\s*<label class="acepto[^>]*><input type="checkbox" name="acepta">/, f);
+    assert.match(s, /<summary>¿Por qué pagar si la ley es gratis en el BOE\?<\/summary>.*<\/details>\s*<details><summary>¿Me sirve para mi oposición\?/, f);
+    assert.equal(s.match(/<details[^>]*><summary>([^<]*)/g).filter((x) => !x.includes('código'))[0], '<details><summary>¿Por qué pagar si la ley es gratis en el BOE?', f);
+    if (f === 'index') {
+      assert.match(s, /Mira antes <a href="#muestra">12 páginas gratis<\/a>/);
+      assert.match(s, /Descarga <a href="#muestra">12 páginas gratis<\/a>/);
+      continue;
+    }
+    assert.equal(regalos.REGALOS[MUESTRA[f]].paginas, 12);
+    assert.equal(s.split(`<a href="/regalo/${MUESTRA[f]}" data-evento="${MUESTRA[f].replaceAll('-', '_')}">12 páginas gratis</a>`).length - 1, 3, f);
+    // Lo que se ve sin opiniones, y guardado al lado lo que vuelve con la primera
+    assert.ok(s.includes(`data-opiniones="${f}"`), f);
+    assert.match(s, /data-opiniones="[^"]+">\s*<h2>Pruébalo antes de comprar<\/h2>[\s\S]*?<template>\s*<h2>Qué dicen quienes lo han comprado<\/h2>\s*<p class="resumen"><\/p>\s*<p class="nota">Solo puede opinar/, f);
+  }
+});
+
+test('sin opiniones se queda la invitación a probar; con alguna de ese libro vuelve la sección normal', async () => {
+  // Lo justo de un navegador para ejecutar opiniones.js: apunta qué se pone en la caja y en el resumen
+  const prueba = async (libros) => {
+    const nodo = () => ({ setAttribute() {}, append() {}, after() {}, addEventListener() {}, replaceChildren(...x) { this.dentro = x; } });
+    const resumen = nodo(), caja = { ...nodo(), getAttribute: () => 'trebep', querySelector: (q) => (q === 'template' ? { content: { cloneNode: () => 'sección normal' } } : resumen) };
+    const document = { querySelector: () => caja, createElement: nodo, createTextNode: (x) => x };
+    new Function('document', 'fetch', lee('opiniones.js'))(document, async () => ({ json: async () => ({ libros }) }));
+    await new Promise((r) => setTimeout(r, 5));
+    return [caja.dentro?.[0], resumen.dentro?.[1]];
+  };
+  const una = [{ estrellas: 4, texto: 'Prueba', nombre: '', fecha: '2027-01-02' }];
+  assert.deepEqual(await prueba({}), [undefined, undefined]);
+  assert.deepEqual(await prueba({ constitucion: una }), [undefined, undefined]);
+  assert.deepEqual(await prueba({ trebep: una }), ['sección normal', ' · 1 opinión']);
 });
