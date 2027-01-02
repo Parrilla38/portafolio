@@ -274,3 +274,14 @@ details.codigo{border:0;margin:0 0 10px}.codigo summary{font:700 1rem/1.3 var(--
   .pasos-act p{grid-column:auto}
   .pie-act{max-width:none}
 }
+
+/* Las fichas en el móvil: el texto rodea al libro en vez de ir en una columna estrecha */
+@media(max-width:819px){
+  .portada>.ancho:has(>[data-libro]){--tapa:clamp(84px,25vw,126px);align-items:start}
+  :has(>[data-libro])>.izda .lema{grid-area:2/1/auto/-1;max-width:none;font-size:1.1rem;line-height:1.34}
+  :has(>[data-libro])>.izda .lema::before{content:"";float:right;width:calc(var(--tapa) + 20px);height:calc(var(--tapa)*1.4 + 20px)}
+  :has(>[data-libro])>.dcha{grid-area:2/2}
+  :has(>[data-libro])>.dcha .libro3d{width:var(--tapa);margin:4px 6px 0 0}
+}
+/* En los más estrechos, «Administraciones» cabe entera en el índice dibujado */
+@media(max-width:359px){.bloque li{grid-template-columns:42px 1fr auto;gap:8px;padding-inline:7px}.bloque .placa{max-width:42px}.que strong{font-size:.92rem}}

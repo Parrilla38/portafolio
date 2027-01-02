@@ -61,7 +61,7 @@ test('cada página que vende ofrece la muestra de su ley, la garantía justo ant
     assert.equal(s.match(/<details[^>]*><summary>([^<]*)/g).filter((x) => !x.includes('código'))[0], '<details><summary>¿Por qué pagar si la ley es gratis en el BOE?', f);
     if (f === 'index') {
       assert.match(s, /Mira antes <a href="#muestra">12 páginas gratis<\/a>/);
-      assert.match(s, /Descarga <a href="\/regalo">12 páginas gratis<\/a>/);
+      assert.match(s, /Descarga <a href="#muestra">12 páginas gratis<\/a>/);
       continue;
     }
     assert.equal(regalos.REGALOS[MUESTRA[f]].paginas, 12);
