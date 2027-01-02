@@ -58,10 +58,32 @@ test('cada página que vende ofrece la muestra de su ley, la garantía justo ant
   for (const [f, s] of [['index', portada], ...Object.keys(MUESTRA).map((x) => [x, lee(`${x}.html`)])]) {
     assert.match(s, /te devuelvo el dinero\.<\/p>\s*<label class="acepto[^>]*><input type="checkbox" name="acepta">/, f);
     assert.match(s, /<summary>¿Por qué pagar si la ley es gratis en el BOE\?<\/summary>.*<\/details>\s*<details><summary>¿Me sirve para mi oposición\?/, f);
-    if (f === 'index') continue;
+    assert.equal(s.match(/<details[^>]*><summary>([^<]*)/g).filter((x) => !x.includes('código'))[0], '<details><summary>¿Por qué pagar si la ley es gratis en el BOE?', f);
+    if (f === 'index') {
+      assert.match(s, /Mira antes <a href="#muestra">12 páginas gratis<\/a>/);
+      assert.match(s, /Descarga <a href="\/regalo">12 páginas gratis<\/a>/);
+      continue;
+    }
     assert.equal(regalos.REGALOS[MUESTRA[f]].paginas, 12);
     assert.equal(s.split(`<a href="/regalo/${MUESTRA[f]}" data-evento="${MUESTRA[f].replaceAll('-', '_')}">12 páginas gratis</a>`).length - 1, 3, f);
     // Lo que se ve sin opiniones, y guardado al lado lo que vuelve con la primera
+    assert.ok(s.includes(`data-opiniones="${f}"`), f);
     assert.match(s, /data-opiniones="[^"]+">\s*<h2>Pruébalo antes de comprar<\/h2>[\s\S]*?<template>\s*<h2>Qué dicen quienes lo han comprado<\/h2>\s*<p class="resumen"><\/p>\s*<p class="nota">Solo puede opinar/, f);
   }
+});
+
+test('sin opiniones se queda la invitación a probar; con alguna de ese libro vuelve la sección normal', async () => {
+  // Lo justo de un navegador para ejecutar opiniones.js: apunta qué se pone en la caja y en el resumen
+  const prueba = async (libros) => {
+    const nodo = () => ({ setAttribute() {}, append() {}, after() {}, addEventListener() {}, replaceChildren(...x) { this.dentro = x; } });
+    const resumen = nodo(), caja = { ...nodo(), getAttribute: () => 'trebep', querySelector: (q) => (q === 'template' ? { content: { cloneNode: () => 'sección normal' } } : resumen) };
+    const document = { querySelector: () => caja, createElement: nodo, createTextNode: (x) => x };
+    new Function('document', 'fetch', lee('opiniones.js'))(document, async () => ({ json: async () => ({ libros }) }));
+    await new Promise((r) => setTimeout(r, 5));
+    return [caja.dentro?.[0], resumen.dentro?.[1]];
+  };
+  const una = [{ estrellas: 4, texto: 'Prueba', nombre: '', fecha: '2027-01-02' }];
+  assert.deepEqual(await prueba({}), [undefined, undefined]);
+  assert.deepEqual(await prueba({ constitucion: una }), [undefined, undefined]);
+  assert.deepEqual(await prueba({ trebep: una }), ['sección normal', ' · 1 opinión']);
 });
